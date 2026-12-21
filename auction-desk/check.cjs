@@ -1,0 +1,26 @@
+// Run the actual offline demo's calculation functions without a browser.
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const source = html.split('<script>')[1].split('</script>')[0];
+const desk = vm.runInNewContext(source + '\nsampleDesk()', {});
+const close = desk.screen(1200);
+assert.equal(close.median, 3240000);
+assert.equal(close.keep.length, 5);
+assert.equal(close.keep.find(r => r.serial === 'S-012').day, 25);
+assert.ok(close.drop.some(r => r.reason === 'Target itself'));
+assert.equal(desk.screen(1850).median, null);
+const row = desk.rows[0];
+const future = {...row, day: 31, serial: 'S-090'};
+const same = {...row, day: 29, serial: ' ｓ-０２４　'};
+const check = desk.screen(1200, [future, same, ...desk.rows]);
+assert.equal(check.median, close.median);
+assert.ok(check.drop.some(r => r.reason === 'Not earlier'));
+assert.ok(check.drop.some(r => r.serial === same.serial && r.reason === 'Target itself'));
+assert.equal(desk.screen(1200, close.keep.map(r => ({...r, day: 2}))).median, null);
+assert.equal(desk.quote(0).ceiling, 3180000);
+assert.equal(desk.quote(15000).ceiling, 2890000);
+assert.equal(desk.quote(15000).pass, true);
+console.log('Auction Desk passed. Five comparables. Repairs lower the bid limit from ¥3,180,000 to ¥2,890,000.');

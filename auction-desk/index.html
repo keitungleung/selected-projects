@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auction Desk · Synthetic walkthrough</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0b0e;color:#f5f5f7;font:16px -apple-system,Arial,sans-serif;min-height:100svh;display:grid;align-content:center;justify-items:center}
+#surface{width:min(100vw,177.77svh);min-width:740px;aspect-ratio:16/9}svg{width:100%;height:auto;display:block}
+[data-act],button{cursor:pointer;user-select:none;touch-action:manipulation} [data-act]:hover{filter:brightness(1.25)}[data-act]:focus-visible,button:focus-visible{outline:3px solid #e5c363;outline-offset:3px}
+#controls{position:fixed;top:0;background:#15171aeb;box-shadow:0 3px 18px #0006;left:50%;transform:translateX(-50%);border-radius:0 0 18px 18px;padding:8px 18px;white-space:nowrap}
+button{padding:9px 18px;background:#302b1f;color:#f9de90;border:1px solid #534b33;border-radius:40px;font:inherit}time{margin:0 18px;font-variant-numeric:tabular-nums}
+#desc{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:740px){body{justify-items:start}}
+</style></head>
+<body><main id="surface"></main><div id="desc" aria-live="polite"></div>
+<div id="controls" hidden><button id="pause">Pause</button><time id="time"></time><button id="end">Explore</button></div>
+<script>function sampleDesk() {
+  // Entirely fictional. Each row is a separate auction appearance. Dates are day-of-month in June.
+  const target = { model: 'EX-32', serial: 'S-024', year: 2022, day: 30, offer: 3000000 };
+  const rows = [
+    [28,'S-039',2022,1140,3280,'k'], [26,'S-024',2022,1080,2.65,'m'],
+    [25,'S-012',2021,1350,3120,'k'], [22,'S-063',2023, 860,3.41,'m'],
+    [20,'S-018',2022,1490,   0,'k'], [18,'S-044',2021,2060,2.56,'m'],
+    [16,'S-036',2022,1200,3240,'k'], [13,'S-071',2020,1580,2.98,'m'],
+    [11,'S-012',2021,1290,2850,'k'], [ 8,'S-048',2016, 950,2.24,'m']
+  ].map(([day,serial,year,hours,amount,unit]) => ({
+    model:'EX-32',day,serial,year,hours,amount,unit,price:Math.round(amount*(unit==='k'?1000:1000000))
+  }));
+  function screen(hours, history=rows) {
+    const used = new Set(), keep = [], drop = [];
+    const key = r => [r.model,r.year,r.serial.normalize('NFKC').replace(/\s/g,'').toUpperCase()].join('/');
+    for(const r of [...history].sort((a,b)=>b.day-a.day)){
+      let reason = '';
+      if (r.day >= target.day) reason='Not earlier';
+      else if (r.model!==target.model) reason='Other model';
+      else if (!r.price) reason='Unsold';
+      else if (key(r)===key(target)) reason='Target itself';
+      else if (Math.abs(r.year-target.year)>4) reason='Year gap';
+      else if (Math.abs(r.hours-hours)>Math.max(500,hours*0.25)) reason='Meter gap';
+      else if (used.has(key(r))) reason='Older repeat';
+      if(reason) drop.push({...r,reason});
+      else { used.add(key(r)); keep.push(r); }
+    }
+    keep.sort((a,b)=>a.price-b.price);
+    const n=keep.length, dates=new Set(keep.map(r=>r.day)).size;
+    const median = n>=5 && dates>=2 ? (keep[Math.floor(n/2)].price+keep[Math.floor((n-1)/2)].price)/2 : null;
+    return {keep,drop,median,dates};
+  }
+  // One yen costs five HK cents and the buyer's fee is 5%. Use integer increments.
+  function quote(repairs) {
+    const resale=210000, base=18000, goal=25000, step=10000;
+    const costPerStep=step*5*105/10000;
+    const ceiling = Math.max(0,Math.floor((resale-base-goal-repairs)/costPerStep))*step;
+    const profit=resale-base-repairs-target.offer/step*costPerStep;
+    return {resale,base,goal,ceiling,profit,pass:ceiling<target.offer};
+  }
+  const scenes=[
+    [0,0,'Would you bid three million yen for this used excavator?'],
+    [4,0,'I built Auction Desk to compare past sales and set a bid limit.'],
+    [8,0,'One auction quotes thousands of yen. Another uses millions.'],
+    [12,1,'I standardize prices and match the model, year and hours.'],
+    [17,2,'I rule out the same machine, duplicate appearances and unsold lots.'],
+    [22,1,'Five machines make the cut. Their median sale price is ¥3.24 million.'],
+    [27,3,'At ¥3 million, it looks like a bargain. But how much can I actually pay?'],
+    [32,3,'After shipping, fees and my profit target, I can bid up to ¥3.18 million.'],
+    [37,4,'Now suppose the excavator needs another HK$15,000 in repairs.'],
+    [42,4,'My limit falls to ¥2.89 million. At ¥3 million, I’d walk away.']
+  ];
+  const duration=48;
+  const gold='#E5C363',ink='#F5F5F7',dim='#B3B4BB',mute='#9A9BA3',hair='#34353B',dark='#0A0B0E',panel='#16171B',good='#94D5B5',warn='#FFA488';
+  const num=n=>n.toLocaleString('en-US'), yen=n=>'¥'+num(n), hk=n=>'HK$'+num(n);
+  const rect=(x,y,w,h,fill,r=0,stroke='none',sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const line=(x,y,X,Y,c=hair,w=1)=>`<path d="M${x} ${y}L${X} ${Y}" stroke="${c}" stroke-width="${w}"/>`;
+  const txt=(x,y,s,size=20,col=ink,weight=400,anchor='start',space=0,mono=false)=>`<text x="${x}" y="${y}" font-family="${mono?'Menlo,monospace':'Helvetica Neue,Arial,sans-serif'}" font-size="${size}" font-weight="${weight}" letter-spacing="${space}" fill="${col}" text-anchor="${anchor}">${s}</text>`;
+  const label=(x,y,s,c=dim,anchor='start')=>txt(x,y,s,15,c,500,anchor,1.4,true);
+  const dot=(x,y,r,c,stroke='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${stroke}" stroke-width="${w}"/>`;
+  const exc=()=>{
+    let g='';
+    for(let i=0;i<=18;i++)g+=line(10+24*i,0,10+24*i,216,'#27282A');
+    for(let i=0;i<=9;i++)g+=line(10,24*i,442,24*i,'#27282A');
+    return `<g transform="translate(84,263)">${g}
+      <path d="M15 202h430M17 196v12m428-12v12" stroke="#71654B" stroke-width="1.2"/>
+      <ellipse cx="213" cy="197" rx="186" ry="7" fill="#0B0C0E"/>
+      <g stroke-linejoin="round" stroke-linecap="round">
+      ${rect(50,153,207,44,'#17181B',22,'#DBC789',2)}
+      ${rect(57,159,193,32,'#282A2C',16,'#83724B',1.5)}
+      ${Array.from({length:8},(_,i)=>dot(74+i*22.7,175,12,'#18191C','#897B5B',1.2)+dot(74+i*22.7,175,5,'#524B3A')).join('')}
+      <path d="M113 154v-13h88v13M38 123V98q0-10 10-10h79l50 25h53l12 31H53Z" fill="#796336" stroke="#E8CE81" stroke-width="2"/>
+      <path d="M38 121V97Q38 88 47 88H137V121Z" fill="#C9A44E" stroke="#F3D688" stroke-width="1.5"/>
+      <path d="M125 120V55q0-9 11-9h51l29 55v19Z" fill="#1D2024" stroke="#EAD089" stroke-width="3"/>
+      <path d="M134 55h21v39h-21Zm30 0h20l22 42h-42Z" fill="#394248" stroke="#878675" stroke-width="1.5"/>
+      <path d="M132 52h55m-64-10h64M52 96v17m6-17v17m6-17v17m6-17v17m6-17v17M171 106h10" stroke="#493F2A" stroke-width="3"/>
+      <path d="M201 127L243 55Q252 38 267 34L348 10L351 23L277 58L231 135Z" fill="#CFAF59" stroke="#F6D986" stroke-width="2.2"/>
+      <path d="M239 76L265 47L342 20M215 131l35-63" stroke="#8B6927" stroke-width="3" fill="none"/>
+      <path d="M337 16l14-11 13 25 31 132-12 4-43-117Z" fill="#BD964B" stroke="#F8D886" stroke-width="2.5"/>
+      <path d="M223 104L239 54L267 24L330 8M261 62L231 130M348 31l17 96 20 29" fill="none" stroke="#E5DBBF" stroke-width="3"/>
+      <path d="M350 45l9 59M235 117l14-32M274 22l39-10" stroke="#8D846C" stroke-width="7"/>
+      <path d="M389 149l14 26q0 21-20 21h-57l12-8 27-8 10-26Z" fill="#58492E" stroke="#F4D481" stroke-width="2.6"/>
+      <path d="M385 160l8 14-4 12h-30M36 126h170M219 139h16" stroke="#BD9A4C" stroke-width="2" fill="none"/>
+      ${[[215,128],[347,19],[387,156],[245,68]].map(([x,y])=>dot(x,y,5,'#252525','#F4D88C',2)).join('')}
+      </g>
+      ${txt(88,112,'EX',17,'#201F1B',700)}
+      </g>`;
+  };
+  const action=(id,name,s)=>`<g role="button" tabindex="0" data-act="${id}" aria-label="${name}">${s}</g>`;
+  const btn=(id,name,x,y,w,h,active=false,primary=false,size=18)=>action(id,name,
+    rect(x,y,w,h,primary?gold:active?'#342F20':'#202126',h/2,active&&!primary?'#876E34':primary?'none':'#43444B')+
+    txt(x+w/2,y+h/2+size*.33,name,size,primary?dark:active?gold:ink,600,'middle'));
+  const page=p=>p===0?0:p<3?1:2;
+  function art({stage=0,hours=1200,repairs=0,caption='',pointer=null}={}){
+    const s=screen(hours), q=quote(repairs), tab=page(stage);
+    let a=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810" role="group" aria-label="Auction Desk, interactive synthetic example">
+    <defs><linearGradient id="wash" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#29261F"/><stop offset="0.6" stop-color="#17181B"/><stop offset="1" stop-color="#121315"/></linearGradient></defs>`+rect(0,0,1440,810,dark);
+    a+=`<path fill="none" stroke="${gold}" stroke-width="5" d="M65 54v-9l10-8v17m8 0V33l10-8v29"/>`+txt(107,52,'Auction Desk',27,ink,650,'start',-.7);
+    const tabs=['01   History','02   Matches','03   Bid limit'];
+    tabs.forEach((n,i)=>{a+=action('nav'+i,n,rect(490+i*160,18,155,52,tab===i?'#24231F':dark,26)+txt(567+i*160,51,n,19,tab===i?gold:dim,500,'middle'))});
+    a+=dot(1176,43,4,gold)+label(1192,49,'SYNTHETIC DATA',gold)+line(64,86,1376,86);
+    a+=txt(64,149,'Would you bid ¥3,000,000?',48,ink,600,'start',-1.6);
+    a+=txt(1376,145,'Japan   /   Machinery auction',21,dim,400,'end');
+    a+=rect(64,182,494,495,'url(#wash)',24,hair)+rect(578,182,798,495,panel,24,hair);
+    a+=label(94,220,'LOT 024    /    EX-32',gold)+txt(94,256,'Compact excavator',31,ink,600,'start',-.6)+exc();
+    a+=label(94,516,'YEAR')+label(230,516,'SERIAL')+label(368,516,'HOURS');
+    a+=txt(94,552,'2022',26)+txt(230,552,'S-024',26)+txt(368,552,num(hours),26);
+    a+=line(94,577,528,577);
+    if(tab===0){
+      a+=txt(94,611,'Test a different meter reading',19,dim);
+      a+=btn('hours1200','1,200 h',94,623,128,38,hours===1200)+btn('hours1850','1,850 h',235,623,128,38,hours===1850);
+    }else{
+      a+=label(94,612,'COMPARABLE MEDIAN',gold)+txt(94,655,s.median?yen(s.median):'Too few matches',37,s.median?gold:warn,600,'start',-.6);
+    }
+    const right=(s1,s2)=>txt(610,231,s1,30,ink,600,'start',-.5)+txt(1342,229,s2,19,dim,400,'end');
+    if(tab===0){
+      a+=right('Auction history','10 records   /   June');
+      const cols=['DAY','SERIAL','YEAR','HOURS','REPORTED PRICE'],xs=[610,705,856,1044,1340];
+      cols.forEach((x,i)=>a+=label(xs[i],273,x,dim,i>2?'end':'start'));
+      a+=line(610,286,1344,286);
+      rows.forEach((r,i)=>{
+        const y=312+i*29;
+        const sel=['S-024','S-012'].includes(r.serial);
+        if(sel)a+=rect(602,y-20,744,26,'#28251E',5);
+        const arr=[String(r.day).padStart(2,'0'),r.serial,r.year,num(r.hours),r.amount?`${num(r.amount)} × ¥${r.unit==='k'?'1,000':'1,000,000'}`:'Unsold'];
+        arr.forEach((v,j)=>a+=txt(xs[j],y,v,18.5,sel&&j===1?gold:j===0?dim:ink,400,j>2?'end':'start',0,true));
+      });
+      a+=line(610,591,1344,591)+txt(610,640,'Same model. Two price units.',19,dim)+btn('kept','Find comparable sales  →',1050,608,294,50,false,true);
+    }
+    if(tab===1){
+      const skip=stage===2;
+      a+=right('Match by machine',`${s.keep.length} of ${rows.length} qualify`);
+      a+=btn('kept','Kept  '+s.keep.length,610,252,130,42,!skip)+btn('skip','Excluded  '+s.drop.length,752,252,168,42,skip);
+      a+=txt(1342,279,'Same model  /  ±4 years  /  ±500 h',18,dim,400,'end');
+      const rr=skip?s.drop:s.keep, gap=rr.length>5?31:48;
+      a+=line(610,312,1344,312);
+      rr.forEach((r,i)=>{
+        const y=341+i*gap, med=r.price===s.median&&!skip;
+        if(med)a+=rect(600,y-26,755,40,'#302B1F',8);
+        a+=txt(612,y,r.serial,19,med?gold:ink,500,'start',0,true)+txt(757,y,`${r.year}   /   ${num(r.hours)} h`,19,dim);
+        if(skip){
+          a+=txt(1340,y,r.reason,20,r.reason==='Target itself'||r.reason==='Older repeat'?gold:dim,500,'end');
+        }else{
+          const w=150*r.price/3500000;
+          a+=rect(985,y-12,150,8,'#35363C',4)+rect(985,y-12,w,8,med?gold:'#8B8D95',4);
+          a+=txt(1340,y,yen(r.price),21,med?gold:ink,med?700:400,'end',0,true);
+        }
+      });
+      a+=txt(610,578,skip?'Keep the latest qualifying sale per machine.':s.median?`${s.keep.length} machines across ${s.dates} dates. Each gets one vote.`:'A close-match estimate needs five machines across two dates.',19,dim);
+      a+=line(610,596,1344,596);
+      a+=btn('nav0','←  Edit hours',610,610,175,46);
+      a+=btn('nav2','Calculate bid limit  →',1076,608,268,50,false,true);
+    }
+    if(tab===2){
+      a+=right('How high can I go?', 'JPY   /   HKD');
+      const budget=[['Expected resale',hk(q.resale)],['Freight and other costs','− '+hk(q.base)],['Target profit','− '+hk(q.goal)]];
+      budget.forEach(([f,v],i)=>{a+=txt(611,279+i*38,f,21,dim)+txt(1342,279+i*38,v,22,ink,500,'end')});
+      a+=line(610,374,1344,374)+txt(610,412,'Extra repairs',21,ink,500);
+      [0,5000,15000,25000].forEach((r,i)=>a+=btn('cost'+r,r?hk(r):'None',789+i*140,384,134,42,repairs===r,false,17));
+      a+=txt(612,460,'¥100 = HK$5     /     5% buyer fee     /     ¥10,000 increments',18,dim);
+      a+=rect(608,481,738,171,'#0F1013',16,'#393A40')+label(633,518,'MAXIMUM BID',gold);
+      a+=txt(631,579,yen(q.ceiling),55,gold,600,'start',-1.7);
+      a+=txt(633,626,`Profit at ¥3m      ${hk(q.profit)}`,21,dim);
+      const c=q.pass?warn:good;
+      a+=txt(1320,534,q.pass?'Walk away':'Within limit',28,c,600,'end');
+      a+=txt(1320,569,`${yen(Math.abs(target.offer-q.ceiling))} ${q.pass?'over':'under'} limit`,20,ink,400,'end');
+      a+=txt(1320,625,'Reset example',18,dim,500,'end');
+      a+=action('reset','Reset example',rect(1137,588,194,55,'transparent',6));
+    }
+    a+=line(64,707,1376,707);
+    if(caption) a+=txt(720,766,caption,29,ink,500,'middle',-.35);
+    else {
+      const hints=['Find sales, then compare the same machine at 1,850 hours.','Check excluded records to see why they didn’t qualify.','This limit uses your budget even if there are too few sales to estimate a price.'];
+      a+=txt(65,764,tab===2&&s.median?(q.pass?'The market estimate stayed the same. The repair bill changed the bid.':'Try HK$15,000 in repairs. Does the bid still work?'):stage===2?'Each excluded record has a reason. Switch to Kept to see the sales.':hints[tab],21,dim);
+      a+=btn('watch','▶   48s walkthrough',1125,730,250,54,false,true);
+    }
+    if(pointer){
+      const [x,y,k]=pointer;
+      if(k>0)a+=dot(x,y,10+22*k,'none',gold,3);
+      a+=`<path transform="translate(${x},${y})" fill="#fff" stroke="#060709" stroke-width="2" d="M0 0L2 31L9 24L16 38L23 35L16 21L27 21Z"/>`;
+    }
+    return a+'</svg>';
+  }
+  function frame(t) {
+    const [start,stage,caption]=scenes.filter(s=>s[0]<=t).at(-1);
+    const path = [
+      [0,497,185],[2,497,185],[3.5,475,421],[6,475,421],[7.7,1088,307],
+      [9,1088,307],[9.7,1090,345],[10.8,1090,345],[11.87,1241,633],
+      [12.24,1241,633],[13,1125,454],[15.35,1125,454],[16.86,886,278],
+      [17.15,886,278],[18.05,1178,333],[19.2,1178,333],[19.9,1178,478],
+      [20.65,1178,478],[21.88,709,275],[22.15,709,275],[23.2,1156,432],
+      [25.7,1156,432],[26.88,1284,633],[27.12,1284,633],[28.3,435,636],
+      [30.15,435,636],[31.7,1050,347],[33,1050,347],[34,975,568],
+      [35.55,975,568],[36.87,1185,416],[37.25,1185,416],[38,1185,416],
+      [39.2,976,565],[41.8,976,565],[43.25,1114,536],[48,1114,536]
+    ];
+    const i=Math.max(1,path.findIndex(p=>p[0]>=t));
+    const [t0,x,y]=path[i-1], [t1,x1,y1]=path[i];
+    const u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))), v=u*u*(3-2*u);
+    const hit=[12,17,22,27,37].find(c=>t>=c && t<c+.38);
+    const pointer = t<1.4 || t>46.5 ? null : [Math.round(x+(x1-x)*v),Math.round(y+(y1-y)*v),hit?Math.max(.01,(t-hit)/.38):0];
+    return {stage,caption,pointer,repairs:stage===4?15000:0,start};
+  }
+  return {art,scenes,duration,screen,quote,rows,frame};
+}
+if(typeof module!=='undefined')module.exports=sampleDesk;
+</script><script>function playback() {
+  const desk=sampleDesk(), surface=document.getElementById('surface'), controls=document.getElementById('controls');
+  const pause=document.getElementById('pause'),timer=document.getElementById('time'),desc=document.getElementById('desc');
+  let state={stage:0,hours:1200,repairs:0};
+  let playbackOn=false,playing=false,base=0,offset=0,raf=null,lastScene=-1;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  function show(focusAction){
+    surface.innerHTML=desk.art(state);
+    const s=desk.screen(state.hours), q=desk.quote(state.repairs);
+    desc.textContent=state.stage===0?`${state.hours} operating hours`:state.stage<3?`${s.keep.length} matches. ${s.median?'Median '+s.median+' yen.':'Too few matches.'}`:`Bid limit ${q.ceiling} yen. ${q.pass?'Walk away.':'Within limit.'}`;
+    if(focusAction)(surface.querySelector(`[data-act="${focusAction}"]`)||surface.querySelector('[data-act="nav'+(state.stage===0?0:state.stage<3?1:2)+'"]'))?.focus();
+  }
+  function finish(){
+    cancelAnimationFrame(raf);playing=false;playbackOn=false;controls.hidden=true;surface.removeAttribute('inert');show('nav'+(state.stage===0?0:state.stage<3?1:2));
+  }
+  function tick(t){
+    if(!playing)return;
+    const elapsed=Math.max(0,(t-base)/1000);
+    if(elapsed>=desk.duration)return finish();
+    const scene=desk.frame(elapsed);
+    if(lastScene!==scene.start||!reduce.matches){
+      state={stage:scene.stage,hours:1200,repairs:scene.repairs};
+      surface.innerHTML=desk.art({...scene,pointer:reduce.matches?null:scene.pointer});
+    }
+    if(lastScene!==scene.start)desc.textContent=scene.caption;
+    lastScene=scene.start;
+    timer.textContent='0:'+String(Math.floor(elapsed)).padStart(2,'0')+' / 0:48';
+    raf=requestAnimationFrame(tick);
+  }
+  function toggle(){
+    if(playing){offset=performance.now()-base;playing=false;cancelAnimationFrame(raf);pause.textContent='Resume';}
+    else {base=performance.now()-offset;playing=true;pause.textContent='Pause';raf=requestAnimationFrame(tick);}
+  }
+  function act(e){
+    const id=e.target.closest('[data-act]')?.dataset.act;
+    if(!id||playbackOn)return;
+    if(id==='watch'){
+      controls.hidden=false;surface.setAttribute('inert','');playbackOn=true;pause.focus();lastScene=-1;offset=0;toggle();return;
+    }
+    if(id.startsWith('hours'))state.hours=Number(id.slice(5));
+    else if(id.startsWith('cost'))state.repairs=Number(id.slice(4));
+    else if(id==='reset')state={stage:0,hours:1200,repairs:0};
+    else state.stage=({nav0:0,nav1:1,nav2:3,kept:1,skip:2})[id];
+    show(e.type==='keydown'?id:null);
+  }
+  surface.addEventListener('click',act);
+  surface.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e);}});
+  pause.onclick=toggle;document.getElementById('end').onclick=finish;
+  document.addEventListener('keydown',e=>{if(playbackOn&&e.key==='Escape')finish()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)toggle()});
+  show();
+}
+playback();
+</script></body></html>
