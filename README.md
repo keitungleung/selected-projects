@@ -1,14 +1,14 @@
 # Fieldwork · Music and data engineering
 
-**[Open the offline portfolio](index.html)** · [A&R case study](docs/scout.md) · [Engineering guide](docs/engineering.md) · [Ten-run evaluation](docs/experiments.md)
+**[Try all 11 projects in your browser](https://keitungleung.github.io/selected-projects/)** · [A&R discovery map](https://keitungleung.github.io/selected-projects/#scout/map) · [Forecast room](https://keitungleung.github.io/selected-projects/#forecast) · [Engineering guide](docs/engineering.md)
 
 If I had ten listening slots this week, which artists would I put in them? I want to hear who is gaining a repeat audience. I also want to know whether an artist has a recording agreement, a distributor, or a gap in the paperwork.
 
-Fieldwork is a collection of ten working projects. The first six follow the decisions behind artist discovery, audience development, touring, recording offers, metadata and licensing. Every name, deal, audience and outcome is fictional.
+Fieldwork is a collection of eleven working projects. Follow an artist from discovery through touring and recording offers, check a license or try beating a neural network at forecasting audience growth. Every artist, deal, audience and outcome is fictional.
 
-[![Fieldwork gallery with A&R radar and nine related engineering projects](docs/images/fieldwork.png)](index.html)
+[![Fieldwork gallery with A&R radar, Forecast room and nine more projects](docs/images/fieldwork.png)](https://keitungleung.github.io/selected-projects/)
 
-On GitHub, open **[index.html](index.html)**, choose **Download raw file** and open the saved file in a browser. The artwork, calculations and datasets travel in that one file. It works offline without accounts, API keys or tracking.
+Open any card or use **All 11** to switch projects. Share individual views from the project toolbar. Everything runs locally in the browser, including model training. For offline use, save [index.html](index.html). Only the optional reading links require an internet connection.
 
 ## Start in the A&R radar
 
@@ -19,9 +19,17 @@ On GitHub, open **[index.html](index.html)**, choose **Download raw file** and o
 
 ![Changing A&R scoring weights rearranges the prospect list and contribution bars](docs/images/ranking.gif)
 
+## Forecast room
+
+Can a model beat a simple historical rate? In [Forecast room](https://keitungleung.github.io/selected-projects/#forecast/AR-016/36), a neural network gives Yori Velune a 37.5% chance of sustained lift. The 15 nearest historical artists suggest 20%. Enter your forecast and reveal the outcome. Then switch to **Evaluate** and compare every eligible case, including the week when both models lost to the baseline.
+
+[![The fitted model, its activations and training loss](docs/images/forecast.png)](https://keitungleung.github.io/selected-projects/#forecast)
+
+[11 · Model design and results](docs/forecast.md) · [Backpropagation and evaluation](web/learning.js) · [Leakage and attribution tests](tests/learning.test.cjs)
+
 ## Follow one artist
 
-In the default simulation, Yori Velune scores 79. Repeat listening is strong, yet 84% of the audience lives in a single market. The next questions are whether a campaign would help, where to tour, and what terms the receipts can support. Every dossier links to the same artist in the next three tools.
+In the default simulation, Yori Velune scores 79. Repeat listening is strong, yet 84% of the audience lives in a single market. The next questions are whether a campaign would help, where to tour, and what terms the receipts can support. Each dossier opens the same artist in the next three tools. Eligible artists from week 20 onward also have an AI forecast.
 
 | Project | Try this | Implementation |
 | --- | --- | --- |
@@ -72,7 +80,7 @@ make check                                  # run Python, JavaScript and auction
 make study                                  # reproduce the ten-run comparison
 ```
 
-The [engineering guide](docs/engineering.md) covers the data contracts, independent browser tests, build pipeline and limits. I used AI assistance in implementation and testing.
+The [ten-run evaluation](docs/experiments.md) checks how rankings, prices and alerts vary across synthetic histories. The [engineering guide](docs/engineering.md) covers the data contracts, independent browser tests, build pipeline and limits. I used AI assistance in implementation and testing.
 
 ### Smaller studies
 

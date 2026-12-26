@@ -48,9 +48,14 @@ const projects = [
   { id:'compiler', name:'Context compiler', field:'AI tooling', tech:'JavaScript · Optimization',
     description:'Compile a research brief with a byte limit and rules for who can see each claim.',
     question:'Which claims survive a withdrawal and a strict size limit?',
-    scale:`${data.notes.length} revisions` }
+    scale:`${data.notes.length} revisions` },
+  { id:'forecast', name:'Forecast room', field:'Machine learning', tech:'Neural networks',
+    description:'Train a neural network to predict an artist’s next eight weeks. Change the evidence, make your own call and see who was closer.',
+    question:'Can a neural network spot lasting audience growth better than a simple historical average?',
+    scale:'Five artist folds · three test weeks' }
 ]
 const icons = {
+  menu:'M4 5h16M4 12h16M4 19h16', pause:'M8 5v14M16 5v14', play:'M6 4l13 8-13 8z', share:'M5 12v8h14v-8M12 3v12M7 8l5-5 5 5',
   next:'M4 12h16m-7-7 7 7-7 7', arrow:'M5 19 19 5M5 5h14v14',
   back:'M20 12H4m7-7-7 7 7 7', close:'M5 5l14 14M5 19 19 5',
   run:'M4 6l6 6-6 6m9 0h7', download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
@@ -111,7 +116,7 @@ function plot(lines, labels, { label, cutoff, unit='', height=226, rate=false } 
     ${labels.map((l,i) => `<text text-anchor="middle" x="${x(i)}" y="${bottom+24}">${l}</text>`).join('')}
     ${lines.map(({ys, color, dash}) => {
       const d = ys.map((v,i)=> v === null ? '' : `${!i || ys[i-1] === null?'M':'L'}${x(i)} ${y(v)}`).join(' ')
-      return `<path fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" d="${d}" ${dash?'stroke-dasharray="6 5"':''}/>
+      return `<path ${dash?'':'pathLength="1" class="draw"'} fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" d="${d}" ${dash?'stroke-dasharray="6 5"':''}/>
         ${ys.map((v,i) => v === null ? '' : `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" stroke="white" stroke-width="1.5" fill="${color}">
           <title>${labels[i]} · ${unit}${num(v)}${rate?'%':''}</title></circle>`).join('')}`
     }).join('')}</svg>`

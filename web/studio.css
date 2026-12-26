@@ -1,0 +1,211 @@
+/* The two lead projects use paired, full-width illustrations. */
+.ai-feature {background:#9ee5c0; margin-top:22px; grid-template-columns:1.08fr .92fr}
+.ai-feature .cover {grid-area:1/1}
+.ai-feature .feature-text {padding-right:clamp(24px,3vw,48px); padding-left:24px}
+.ai-feature h2 {font-size:clamp(42px,4.5vw,69px)}
+.motion {display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; width:34px; height:34px}
+.motion[hidden] {display:none}
+.motion:hover {background:#e8eae3}
+.resources {display:flex; flex-wrap:wrap; align-items:center; gap:4px 22px; margin:30px 0 16px; padding:18px 0; border-top:1px solid var(--line)}
+.resources small {width:100%; font-size:13px}
+.share-box {display:flex; gap:8px; margin:20px 0 0; flex-wrap:wrap}
+.share-box input {min-width:0; flex:1 1 210px; background:var(--paper); border:1px solid var(--line); padding:10px; border-radius:6px}
+.segments {flex-wrap:wrap}
+.profile-actions,.map-controls {display:flex; align-items:center; gap:3px 18px; flex-wrap:wrap; margin:14px 0 8px}
+.profile-actions {border-block:1px solid var(--line); padding:7px 0}
+.sleeve {width:68px; height:68px; border-radius:7px; flex:none}
+.profile-head>div:nth-child(2) {flex:1}
+.profile-head .eyebrow {font-size:12px}
+.history-grid,.compare-cards {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:13px 0 8px}
+.history-grid button {display:grid; gap:4px; text-align:left; line-height:1.2; font-size:13px; padding:12px 9px; background:var(--paper); border-radius:6px}
+.history-grid button[aria-pressed=true] {background:#fff0a6}
+.history-grid button:hover {outline:1px solid}
+.history-grid button b {font-size:16px; font-weight:550}
+.history-grid small {font-size:12px}
+.market-strip {display:flex; height:22px; border-radius:4px; overflow:hidden; margin-top:15px}
+.star-map {grid-template-columns:minmax(0,1.18fr) minmax(0,1fr); align-items:start}
+.map-controls {justify-content:space-between; gap:10px}
+.constellation {position:relative; padding:24px 17px 61px 64px; margin-top:12px}
+.vertical,.horizontal {position:absolute; font-size:14px; font-weight:500}
+.vertical {top:46%; left:0; writing-mode:vertical-rl; transform:translateY(-50%) rotate(180deg)}
+.horizontal {bottom:3px; left:50%; transform:translateX(-35%)}
+.sky {position:relative; aspect-ratio:1; border:1px solid #c5c8bd;
+  background:linear-gradient(to right,#c5c8bd 1px,transparent 1px) 0 0/25% 100%,
+    linear-gradient(to bottom,#c5c8bd 1px,transparent 1px) 0 0/100% 25%,#f4f4ec}
+.sky:before {content:'';position:absolute; top:0; right:0; width:50%;height:50%; background:#f9d84536}
+.yTick,.xTick {position:absolute; font:12px var(--mono); color:var(--sub)}
+.yTick {right:calc(100% + 13px); transform:translateY(50%)}
+.xTick {top:calc(100% + 14px);transform:translateX(-50%)}
+.blip {position:absolute; width:var(--diam);height:var(--diam);background:var(--tone);
+  transform:translate(-50%,50%); border-radius:50%; opacity:.73; border:1px solid #fff; transition:box-shadow .2s}
+.blip[aria-pressed=true],.blip:hover,.blip:focus-visible {z-index:2;opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 5px #1b1c17}
+.blip:hover,.blip:focus-visible {z-index:3}
+.star-map .hint+.picker {margin-top:18px}
+.compare-cards {grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:20px}
+.compare-cards>div {border-radius:6px; border-top:4px solid var(--color); padding:16px; background:var(--paper); display:grid; gap:12px; min-width:0}
+.compare-cards .picker {min-width:0}
+.compare-cards strong {font-size:34px; font-weight:500}
+.compare-cards .link {justify-content:start}
+.hex,.network,.loss {display:block; width:100%; height:auto; margin-top:14px}
+.ai-room {grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+.neural {background:#16251d; color:#fffde9; border-radius:12px; padding:24px; margin-bottom:16px}
+.neural small,.neural .eyebrow {color:#d2dcce}
+.neural .between {flex-wrap:wrap}
+.ai-room .metric {padding-inline:17px}
+.ai-room .metric strong {font-size:clamp(26px,2.5vw,38px)}
+.training-note {margin-top:26px; padding-top:20px; border-top:1px solid var(--line)}
+.loss {margin-bottom:10px}
+.forecast-guess {background:#e1f4dc}
+.forecast-guess .primary {margin-top:16px}
+.attribution>div,.cal-bin {display:grid; grid-template-columns:116px 1fr 80px; gap:10px; font-size:14px; align-items:center; margin:14px 0}
+.attribution .diverging {margin:0}
+.attribution b,.cal-bin span:last-child {text-align:right; font-weight:500; font-variant-numeric:tabular-nums}
+.cal-bin {grid-template-columns:100px 1fr 116px}
+.cal-bin i {display:block; height:10px; border-radius:3px; background:#225f4c; margin:2px 0}
+.cal-bin i+i {background:#a6502d}
+.cal-bin>div {background:#f3f3ee}
+@keyframes sweep {from{transform:rotate(51deg)}to{transform:rotate(411deg)}}
+@keyframes spin {to{transform:rotate(360deg)}}
+@keyframes pulse {50%{transform:scale(1.32);opacity:.45}}
+@keyframes blink {50%{opacity:.2}}
+@keyframes ride {to{stroke-dashoffset:-180}}
+@keyframes flow {to{stroke-dashoffset:-62}}
+@keyframes swell {50%{transform:translateY(-9px)}}
+@keyframes align {50%{transform:translateX(16px)}}
+@keyframes draw {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rise {from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference) {
+  .sweep {animation:sweep 10s linear infinite}
+  .spin {animation:spin 7s linear infinite}
+  .beacon {transform-origin:center;transform-box:fill-box; animation:pulse 2.8s ease-in-out infinite}
+  .blink {animation:blink 3s ease-in-out infinite}
+  .current,.flow {stroke-dasharray:24 7;animation:flow 2.8s linear infinite}
+  .travel {stroke-dasharray:29 151;animation:ride 2s linear infinite}
+  .float-sheet,.bill,.surf {animation:swell 4s ease-in-out infinite}
+  .align {animation:align 4s ease-in-out infinite}
+  .draw {stroke-dasharray:1;animation:draw .65s ease-out both}
+  .track i,.usage>div,.waterfall i,.market-strip,.cal-bin i {transform-origin:left;animation:rise .48s ease-out}
+  .paused *, .paused *::before {animation:none!important;transition:none!important}
+}
+@media(max-width:1070px){
+  .profile-head .sleeve {width:50px;height:50px}
+  .profile-head {gap:10px}
+  .history-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .star-map,.ai-room {grid-template-columns:minmax(0,1fr);gap:0}
+  .constellation,.network {max-width:620px;margin-inline:auto}
+}
+@media(max-width:875px) {
+  .ai-feature {grid-template-columns:1fr 1.25fr}
+  .ai-feature .cover svg {height:auto;aspect-ratio:1.25}
+  .compare-cards {gap:8px}
+  .compare-cards>div {padding:10px}
+}
+@media(max-width:650px){
+  nav {gap:11px}
+  .motion {width:30px;height:30px}
+  .ai-feature .feature-text {padding:22px}
+  .ai-feature .cover svg {aspect-ratio:700/310}
+  .ai-feature h2 {font-size:clamp(31px,9.75vw,43px)}
+  .crumb>div {gap:10px}
+  .crumb button svg {display:none}
+  .profile-head .sleeve {width:44px;height:44px}
+  .profile-head .eyebrow {font-size:10px}
+  .profile h2 {font-size:24px}
+  .compare-cards {grid-template-columns:1fr}
+  .compare-cards>div {gap:6px}
+  .compare-cards .sleeve {width:45px;height:45px}
+  .compare-cards .between {justify-content:flex-start;gap:15px}
+  .compare-cards strong {font-size:26px}
+  .constellation {padding-left:50px}
+  .yTick,.xTick {font-size:10px}
+  .blip {width:calc(var(--diam)*.68);height:calc(var(--diam)*.68)}
+  .neural {padding:16px}
+  .ai-room .metric {padding-inline:0}
+  .ai-room .metric strong {font-size:22px}
+  .attribution>div,.cal-bin {grid-template-columns:85px 1fr 68px; gap:7px; font-size:12px}
+  .cal-bin {grid-template-columns:84px 1fr 78px}
+  .filters>.secondary {flex:1}
+}
+@media(max-width:385px){
+  .brand svg {width:21px}
+  .brand {font-size:19px;gap:3px}
+  nav {gap:8px;font-size:13px}
+  nav button.primary {padding:5px}
+  .profile-head .sleeve {display:none}
+  .grade {width:50px;height:50px}
+  .grade b {width:40px;height:40px;font-size:20px}
+  .segments button {padding-inline:6px}
+}
+.directory {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 14px; margin:20px 0}
+.directory a {display:flex; align-items:center; gap:10px; padding:10px 0; font-weight:500; letter-spacing:-.02em; border-bottom:1px solid var(--line)}
+.directory a b {font:13px var(--mono);padding:6px 8px;border-radius:4px}
+.directory a svg {margin-left:auto}
+.directory a:hover {color:#246045}
+.filter-toggle {display:none}
+.heatmap {display:grid;grid-template-columns:1.15fr repeat(4,minmax(0,1fr)); gap:7px; align-items:center; font-size:14px;text-align:center; margin-top:18px}
+.heatmap button,.season button,.itinerary-steps button {padding:14px 4px; border-radius:5px;font-variant-numeric:tabular-nums}
+.heatmap button:hover,.heatmap button[aria-pressed=true],.season button:hover {outline:2px solid #171815;outline-offset:1px}
+.heatmap b,.season b {font-weight:500}
+.itinerary-steps,.mix,.queue-tiles {display:flex; gap:6px;flex-wrap:wrap;margin:12px 0}
+.itinerary-steps button,.queue-tiles button {min-width:29px;flex:1;background:#eff1e9;padding:8px;font-size:14px}
+.itinerary-steps [aria-pressed=true],.itinerary-steps button:hover,.queue-tiles [aria-pressed=true] {background:#183f33;color:white}
+.trip-day {margin-bottom:15px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.season {display:grid;grid-template-columns:minmax(170px,2fr) repeat(var(--n),minmax(42px,1fr));min-width:min-content;gap:4px;align-items:center;text-align:center;font-size:14px;padding:4px}
+.season button {padding:10px 4px; background:#f0f0e7}
+.season button.hit {background:#24654b;color:white}
+.season b:first-child {text-align:left}
+.outcomes {display:grid;grid-template-columns:repeat(20,minmax(0,1fr)); gap:3px}
+.outcomes button {width:100%; aspect-ratio:1.4; border-radius:2px}
+.outcomes button:is(:hover,[aria-pressed=true]) {outline:2px solid #111;outline-offset:1px; box-shadow:inset 0 0 0 2px white}
+.deal-grid {margin-top:18px}
+.deal-grid>div {min-width:0}
+.deal-grid h3 {margin-top:0}
+.queue-tiles {margin:0 0 20px; gap:8px}
+.queue-tiles button {min-width:105px; border-radius:6px;padding:10px}
+.queue-tiles button:hover {outline:1px solid var(--ink)}
+.queue-tiles .track {display:block; margin-top:10px; background:#dbdfd6; height:6px}
+.queue-tiles [aria-pressed=true] .track i {background:#96d9ac}
+.mix button {display:flex;gap:8px;align-items:center;padding:9px;border-radius:6px;font-size:14px}
+.mix button:is(:hover,[aria-pressed=true]) {background:#efefe6}
+.mix i {width:14px;height:14px;border-radius:4px}
+.capacity {display:flex;gap:6px; overflow-x:auto; padding:7px 3px; margin-top:16px}
+.capacity button {flex:1;display:flex;flex-direction:column; justify-content:flex-end; align-items:center; height:160px; gap:5px;font-size:13px}
+.capacity i {display:block;width:90%;border-radius:3px 3px 0 0; background:#ab93d3}
+.capacity small {font-size:13px}
+.capacity button:is(:hover,[aria-pressed=true]) i {background:#543d83}
+.rights-map {display:flex;gap:28px;align-items:center;margin:15px 0 23px;padding:12px 18px;background:#f5f5ee;border-radius:9px}
+.rights-map svg[role=img] {display:block;width:min(51%,540px);max-height:210px}
+.rights-map>div {flex:1;display:flex;gap:6px 16px;flex-wrap:wrap}
+.rights-map .link {font-size:13px}
+.asset:focus {outline:3px solid #8053ae;outline-offset:3px}
+@media(max-width:875px){
+  .deal-grid .legend {margin-bottom:14px}
+  .rights-map {flex-direction:column;gap:12px}
+  .rights-map svg[role=img] {width:100%;max-height:170px}
+  .rights-map>div {width:100%}
+}
+@media(max-width:650px){
+  .directory {grid-template-columns:1fr;gap:0}
+  .directory a {padding:6px 0}
+  .heatmap {font-size:12px;gap:4px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .heatmap button {overflow-wrap:anywhere;font-size:12px;padding:8px 1px; min-height:50px}
+  .scout-menu .segments {display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+  .scout-menu .segments button {padding-inline:1px}
+  .scout-controls:not(.expanded) .filters .picker:nth-child(n+3) {display:none}
+  .scout-controls .filter-toggle {display:flex;margin-top:-6px}
+  .scout-controls .tuning {margin-top:10px}
+  .scout-controls .filters .picker:last-child:not(:only-child) {grid-column:auto}
+  .scout-controls.mapping .filters .picker:nth-child(3) {display:flex}
+  .scout-controls.mapping .filters .picker:nth-child(4) {display:flex}
+  .outcomes {gap:2px}
+  .outcomes button {aspect-ratio:1}
+  .capacity button {min-width:34px}
+  .queue-tiles button {min-width:84px; font-size:12px}
+  .mix button {font-size:12px;padding:4px}
+  .rights-map {padding:8px}
+}
+@media (max-width:380px){
+  .heatmap button {font-size:11px}
+  .heatmap {font-size:11px}
+  .scout-menu .segments button {font-size:12px}
+}

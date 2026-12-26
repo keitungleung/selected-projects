@@ -9,14 +9,14 @@ const output = resolve(__dirname,'../docs/images')
 const home = pathToFileURL(resolve(__dirname,'../index.html')).href
 
 async function capture(browser, temp) {
-  const page = await browser.newPage({viewport:{width:1440,height:2100},offline:true,reducedMotion:'reduce'})
+  const page = await browser.newPage({viewport:{width:1440,height:2900},offline:true,reducedMotion:'reduce'})
   await page.goto(home)
   await page.locator('.gallery').waitFor()
   const bottom = async selector => page.locator(selector).first().evaluate(el=>el.getBoundingClientRect().bottom)
   await page.screenshot({path:join(output,'fieldwork.png'),
     clip:{ x:0,y:0,width:1440,height:Math.ceil(await bottom('.gallery'))+40 }})
-  await page.setViewportSize({width:1200,height:2450})
-  for (const id of ['scout','fans','deal','tour','identity','sync','ledger','resale','signals','compiler']) {
+  await page.setViewportSize({width:1200,height:3200})
+  for (const id of ['scout','fans','deal','tour','identity','sync','ledger','resale','signals','compiler','forecast']) {
     await page.goto(home+'#'+id)
     await page.locator('.stamp').waitFor()
     const frame = async path=>{
@@ -32,6 +32,15 @@ async function capture(browser, temp) {
         const top = Math.floor((await page.locator('.tuning').boundingBox()).y)-15
         const end = Math.ceil(await bottom('.roster'))+8
         await page.screenshot({path:join(temp,`scout${i}.png`),clip:{x:36,y:top,width:1128,height:end-top}})
+      }
+      await page.locator('[data-action=reset]').click()
+      for(const value of ['Map','Compare']){
+        await page.locator(`[data-control=tab][value="${value}"]`).click()
+        await page.mouse.move(2,2)
+        const section=value==='Map'?'.star-map':'.compare-cards'
+        const start=Math.floor((await page.locator(section).boundingBox()).y)-8
+        const end=value==='Map'?await bottom('.star-map>section'):await bottom('.hex')
+        await page.screenshot({path:join(output,value.toLowerCase()+'.png'),clip:{x:36,y:start,width:1128,height:Math.ceil(end)-start+24}})
       }
     } else if (id==='ledger') {
       for (let i=0; i<3; i++) {

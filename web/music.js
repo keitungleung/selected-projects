@@ -159,6 +159,7 @@ const Music = (() => {
     const cumulative=draws.map(values=>values.reduce((sum,gross)=>
       sum+Math.round((gross-Math.round(gross*terms.fee/100))*terms.share/100),0)).sort((a,b)=>a-b)
     return {
+      cases,
       recoup:cases.filter(c=>c.recouped!==null).length/count,
       loss:cases.filter(c=>c.label<0).length/count,
       limit:Math.floor(cumulative[Math.floor(count*.2)]/100),

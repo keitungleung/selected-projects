@@ -8,14 +8,15 @@ from . import briefs, catalog, fans, identity, ledger, resale, rights, scout, si
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 MODULES = ("engine", "music", "art", "components", "ledger", "resale", "signals", "compiler",
-           "scout", "fans", "tour", "deal", "identity", "sync", "app")
-STYLES = ("style", "music", "tour")
+           "learning", "forecast", "scout", "fans", "tour", "deal", "identity", "sync", "app")
+STYLES = ("style", "music", "tour", "studio")
 
 
 def dataset(seed=41):
     payments, prices, alerts = ledger.build(seed), resale.build(seed), signals.build(seed)
     roster, resolution = scout.build(seed), identity.build(seed)
-    return dict(scout=roster, fans=fans.build(roster["artists"], seed), identity=resolution,
+    return dict(reading=json.loads((WEB / "reading.json").read_text(encoding="utf-8")),
+                scout=roster, fans=fans.build(roster["artists"], seed), identity=resolution,
                 sync=rights.build(resolution["masters"]), seed=seed, catalog=catalog.recordings(), ledger=payments,
                 resale=prices, signals=alerts, notes=briefs.evidence(payments, prices, alerts))
 

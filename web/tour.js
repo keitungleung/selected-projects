@@ -146,13 +146,19 @@ const Tour = (() => {
   }
 
   // Browser view. The solver and exporter above have no DOM or dataset dependency.
+  let timer, day=0, playing=false
+  function stop(){clearInterval(timer);playing=false}
   let state
   function focus(id) {
+    stop();day=0
     if (!data.scout.artists[id]) throw new RangeError('Unknown artist')
     state = {...defaults, artist:id, plan:'best', sheet:'days'}
   }
   function reset() { focus(data.scout.featured) }
   function set(k,v) {
+    stop()
+    if(k==='day'){day=Number(v);return}
+    day=0
     if (!state) reset()
     state[k] = k === 'plan' || k === 'sheet' ? v : Number(v)
   }
@@ -167,6 +173,16 @@ const Tour = (() => {
       return `<path d="${d}" stroke="#fffef5" stroke-width="7"/>
         <path d="${d}" stroke="#145848" stroke-width="3.7" ${b===depot?'stroke-dasharray="6 5"':''}/>`
     }).join('') : ''
+    const progress=trip?trip.days.slice(0,day):[]
+    let index=0, point=depot, traveled=0
+    for(const d of progress){
+      const a=route[index], b=route[index+1]
+      traveled+=d.km
+      const km=trip.stops[index]?.km??(trip.km-trip.stops.reduce((n,t)=>n+t.km,0))
+      const t=km?Math.min(1,traveled/km):1
+      point={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}
+      if(d.kind==='Show'){index++;traveled=0}
+    }
     const labels = venues.map((r,i)=>{
       const n = stops.indexOf(r) + 1
       return `<g transform="translate(${r.x} ${r.y})"><title>${r.city} · ${r.room} · ${r.capacity} seats</title>
@@ -201,7 +217,13 @@ const Tour = (() => {
         <rect x="-13" y="-13" width="26" height="26" rx="4" stroke="white" stroke-width="2" fill="#163e34"/>
         <path fill="white" d="M-8 0 0 -7 8 0h-2v7h-4v-6h-4v6h-4v-7Z"/>
         <text y="32" class="tour-place">${depot.city}</text>
-      </g></svg>`
+      </g>
+      ${stops.length?`<circle id="van" cx="${point.x}" cy="${point.y}" r="9" fill="#ffad26" stroke="#1a2519" stroke-width="3"/>`:''}
+      </svg>
+      ${trip?`<div class="trip-day"><div class="between"><b>${day?`Day ${day} · ${progress.at(-1).kind} · ${progress.at(-1).city}`:'Ready at '+depot.city}</b>
+        <button class="secondary" data-action="play-tour">${playing?'Pause':day===trip.days.length?'Replay tour':'Play tour'}</button></div>
+        <div class="itinerary-steps">${trip.days.map(d=>`<button data-control="day" aria-pressed="${day===d.day}" value="${d.day}" title="${d.city} · ${d.kind}">${d.day}</button>`).join('')}</div>
+        <small>${progress.reduce((n,d)=>n+d.km,0)} km traveled · ${num(progress.reduce((n,d)=>n+d.tickets,0))} tickets · ${money(progress.reduce((n,d)=>n+d.net,0))} net so far</small></div>`:''}`
   }
 
   function metrics(r,trip) {
@@ -304,11 +326,20 @@ const Tour = (() => {
   }
 
   function action(name) {
+    if(name==='play-tour'){
+      if(playing){stop();paint();return}
+      const max=solve(data.scout.artists[state.artist],state)[state.plan].days.length
+      if(day===max)day=0
+      playing=true
+      paint()
+      timer=setInterval(()=>{day++;if(day>=max)stop();paint()},950)
+      return
+    }
     if (name !== 'tour-csv') return
     const artist = data.scout.artists[state.artist]
     download(`tour-2027-09-${state.plan}.csv`,csv(artist,solve(artist,state),state.plan),'text/csv')
   }
 
-  return {solve, csv, depot, venues, rule, defaults, render, method, reset, set, focus, action}
+  return {stop, solve, csv, depot, venues, rule, defaults, render, method, reset, set, focus, action}
 })()
 if (typeof module !== 'undefined') module.exports = Tour

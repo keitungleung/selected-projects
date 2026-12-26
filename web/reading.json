@@ -1,0 +1,96 @@
+{
+  "scout": [
+    [
+      "How artists are identified",
+      "https://musicbrainz.org/doc/Artist"
+    ],
+    [
+      "Labels and imprints",
+      "https://musicbrainz.org/doc/Label"
+    ],
+    [
+      "Playlist discovery",
+      "https://artists.spotify.com/en/fan-study/spotify-playlists"
+    ]
+  ],
+  "forecast": [
+    [
+      "How neural networks learn",
+      "https://scikit-learn.org/stable/modules/neural_networks_supervised.html"
+    ],
+    [
+      "Checking forecast probabilities",
+      "https://scikit-learn.org/stable/modules/calibration.html"
+    ]
+  ],
+  "fans": [
+    [
+      "Audience segments",
+      "https://support.spotify.com/us/artists/article/audience-segments-on-spotify/"
+    ],
+    [
+      "Testing two proportions",
+      "https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportions_ztest.html"
+    ]
+  ],
+  "tour": [
+    [
+      "Vehicle routing and distance constraints",
+      "https://developers.google.com/optimization/routing/vrp"
+    ]
+  ],
+  "deal": [
+    [
+      "Lognormal simulation",
+      "https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.lognormal.html"
+    ]
+  ],
+  "identity": [
+    [
+      "Recording identifiers",
+      "https://isrc.ifpi.org/en/"
+    ],
+    [
+      "What counts as a recording?",
+      "https://musicbrainz.org/doc/Recording"
+    ],
+    [
+      "Sequence matching",
+      "https://docs.python.org/3/library/difflib.html"
+    ]
+  ],
+  "sync": [
+    [
+      "Musical work identifiers",
+      "https://www.iswc.org/"
+    ],
+    [
+      "Recording identifiers",
+      "https://isrc.ifpi.org/en/"
+    ]
+  ],
+  "ledger": [
+    [
+      "SQL window functions",
+      "https://www.sqlite.org/windowfunctions.html"
+    ]
+  ],
+  "resale": [
+    [
+      "Linear and robust regression",
+      "https://scikit-learn.org/stable/modules/linear_model.html"
+    ]
+  ],
+  "signals": [
+    [
+      "Testing forecasts over time",
+      "https://otexts.com/fpp3/tscv.html"
+    ]
+  ],
+  "compiler": [
+    [
+      "Knapsack optimization",
+      "https://developers.google.com/optimization/pack/knapsack"
+    ]
+  ]
+}

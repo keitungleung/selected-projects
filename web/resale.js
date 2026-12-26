@@ -20,6 +20,18 @@ const Resale = (() => {
       `The asking price exceeds the ceiling by ${money(-bid.room)}.`} Costs affect the ceiling only.</p>`
   }
 
+  function limits(lot){
+    if(lot.estimate===null)return ''
+    return `<div class="between"><h2>Which repair bill breaks the bid?</h2>${tag('Asking '+money(lot.ask))}</div>
+      <p class="hint">Hold freight and the valuation basis fixed. Select a repair and margin scenario to apply both. Green shows room above the asking price.</p>
+      <div class="heatmap"><span>Repairs</span>${[5,15,25,35].map(n=>`<b>${n}%</b>`).join('')}
+      ${[0,3000,6000,12000].map(repairs=>`<b>${money(repairs)}</b>${[5,15,25,35].map(reserve=>{
+        const bid=Engine.bid(lot,{...s,repairs,reserve})
+        return `<button data-control="limits" value="${repairs},${reserve}" aria-pressed="${s.repairs===repairs&&s.reserve===reserve}"
+          class="${bid.room>=0?'good':'warn'}">${money(bid.room)}</button>`
+      }).join('')}`).join('')}</div>`
+  }
+
   function detail(lot) {
     if (s.tab === 'exclusions') return `<p class="hint">One reason per excluded sale, in processing order. The final ${lot.matches.length} matches plus these exclusions account for all ${num(model.sales)} sales.</p>
       <div class="audit-grid">${Object.entries(lot.excluded).map(([k,v]) => `<div>${k}<b>${num(v)}</b></div>`).join('')}</div>`
@@ -60,6 +72,7 @@ const Resale = (() => {
         <section class="panel"><h2>From resale to bid</h2>
           <div data-live="cost">${waterfall(lot,bid)}</div></section>
       </div>
+      ${bid?`<section class="panel" data-live="limits">${limits(lot)}</section>`:''}
       <section class="panel" id="backtest" tabindex="-1"><div class="between"><h2>Model evidence</h2>
         ${segments('tab',[['matches',`Matches (${lot.matches.length})`],['exclusions','Exclusions'],['test','Backtest']],s.tab,'Model evidence')}</div>
         ${detail(lot)}</section>`
@@ -72,5 +85,5 @@ const Resale = (() => {
       <p>Fit on 2022–23, calibrate an 80% interval on 2024 and evaluate on 2025. Coverage on this synthetic history cannot guarantee future coverage under a new market regime.</p>
       <code>fieldwork/resale.py</code>`
   }
-  return {render, method, set:(k,v)=>{s[k]=k==='tab'?v:Number(v)}, reset:()=>{s=defaults()}}
+  return {render, method, set:(k,v)=>{if(k==='limits')[s.repairs,s.reserve]=v.split(',').map(Number);else s[k]=k==='tab'?v:Number(v)}, reset:()=>{s=defaults()}}
 })()

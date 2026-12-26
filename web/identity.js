@@ -40,6 +40,11 @@ const Identity=(()=>{
       ${metric('Precision',percent(m.precision),`${m.links-m.correct} false links`)}
       ${metric('Recall',percent(m.recall),`${m.correct} of ${m.known} known masters found`)}
     </div>
+    <div class="queue-tiles">${['Linked','Review','Conflict','No match','Confirmed','Skipped'].map(state=>{
+      const count=m.examples.filter(x=>x.state===state).length
+      return `<button data-control="filter" value="${state}" aria-pressed="${state===s.filter}">${state} · ${count}
+        <span class="track"><i style="width:${100*count/m.examples.length}%"></i></span></button>`
+    }).join('')}</div>
     <div class="twins discovery"><section class="panel">
       <div class="between"><h2>${s.filter} · ${filtered.length}</h2>
         <button class="plain" data-action="match-csv">${icon('download')} CSV</button></div>

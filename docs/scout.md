@@ -2,7 +2,19 @@
 
 Yori Velune ranks first at week 36 with **79 out of 100**. The audience grew 71%, 51% of listeners return, and one market accounts for 84% of listeners. I would listen to the next release and check demand elsewhere before making a larger commitment.
 
-The more important fact is five rows down in the dossier. At week 20 the artist was still on a major recording agreement. A score cannot answer whether an artist is available.
+The status timeline gives that score some context. At week 20 the artist was still on a major recording agreement. A score cannot answer whether an artist is available.
+
+## Explore the roster
+
+The [discovery map](https://keitungleung.github.io/selected-projects/#scout/map) plots momentum against a second genre percentile. Play the four checkpoints or choose a specific week. Size represents listeners and color represents the artist’s main market. The selector under the map also reaches overlapping dots.
+
+![Discovery map and artist dossier](images/map.png)
+
+[Compare three profiles](https://keitungleung.github.io/selected-projects/#scout/compare) using the same scoring weights. **Compare peers** starts with the selected artist and two eligible artists of the same genre with the closest log listener counts, when available. The Compare tab prioritizes saved picks and fills the remaining places with eligible leaders. Recording status remains visible when reviewing an excluded artist.
+
+![Genre percentiles and audience histories for three fictional artists](images/compare.png)
+
+A profile link preserves the artist ID and checkpoint. A brief includes the current weights and the visible filings. Shortlists and weight changes stay in the browser tab. The [forecast experiment](forecast.md) estimates future growth independently from the scouting score.
 
 ![The A&R radar reranks artists under balanced, growth and loyalty weights](images/ranking.gif)
 

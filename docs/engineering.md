@@ -1,11 +1,18 @@
 # Engineering guide
 
-The repository has two entry points. Readers can open [the single HTML file](../index.html) directly. Engineers can rebuild it, inspect a SQLite database and run the same checks used for publication. All business entities, histories and outcomes are synthetic.
+[Open the live portfolio](https://keitungleung.github.io/selected-projects/) or save [the single HTML file](../index.html) for offline use. Engineers can rebuild it, inspect a SQLite database and run the same checks used for publication. All business entities, histories and outcomes are synthetic.
+
+## Publication
+
+The [workflow](../.github/workflows/verify.yml) reproduces the build and ten-history study on pull requests. Only a successful run on main can upload and deploy the verified index.html to Pages. The publishing job receives Pages and identity-token permissions, and the build job has read-only repository access. The deployment artifact contains no other repository files.
+
+Set `FIELDWORK_URL` to the deployed portfolio URL before running `node tests/browser.cjs` to repeat the same checks against the public site. With no URL, Chrome runs offline. Both modes reject unexpected page requests.
 
 ## Data flow
 
 ```text
 provider IDs → crosswalk → artist profiles → recording status → ranking
+                               ├── historical snapshots → held-out forecasts → calibration
                                ├── blocked experiments → campaign lift
                                ├── venue holds → optimal tour
                                └── generated receipts → deal simulation
@@ -20,7 +27,7 @@ ledger + listening + pricing results → cited claims → context compiler
 all project data + local UI sources → index.html → browser controls
 ```
 
-[The builder](../fieldwork/site.py) embeds a JSON snapshot, a stylesheet and an explicit list of JavaScript files. It escapes markup delimiters in the data. The page requests no external resources and the content policy disables connections and form submission. Navigation stays in the URL fragment. State lives in memory. Downloads are local blobs initiated by the reader.
+[The builder](../fieldwork/site.py) embeds a JSON snapshot, a stylesheet and an explicit list of JavaScript files. It escapes markup delimiters in the data. The page requests no external resources and the content policy disables connections and form submission. Optional external reading links come from a [reviewed directory](../web/reading.json) and open in a separate tab without sending a referrer. Navigation stays in the URL fragment. State lives in memory. Downloads are local blobs initiated by the reader.
 
 The source of the page shell is [web/index.html](../web/index.html). Edit the source and rebuild with `make build`. The top-level HTML file is generated. Its inclusion lets a visitor open one file without running a server or installing dependencies.
 
@@ -72,7 +79,7 @@ make browser
 node tools/previews.cjs
 ```
 
-The [integration suite](../tests/browser.cjs) opens a fresh offline context at 320, 375, 768, 1024, 1440 and 1920 pixels. It checks navigation, keyboard changes, modal dialogs, CSV and text downloads, recording identity across views artist handoffs, shortlist exclusions, missing routes, changes to grants and unexpected requests. The [preview generator](../tools/previews.cjs) captures the rendered work. Font rendering and screenshot bytes can vary by platform.
+The [integration suite](../tests/browser.cjs) opens a fresh offline context at 320, 375, 768, 1024, 1440 and 1920 pixels. It checks navigation, keyboard changes, modal dialogs, CSV and text downloads, recording identity across views, artist handoffs, shortlist exclusions, missing routes, changes to grants and unexpected requests. The [preview generator](../tools/previews.cjs) captures the rendered work. Font rendering and screenshot bytes can vary by platform.
 
 ## Keep the publication self-contained
 

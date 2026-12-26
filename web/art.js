@@ -27,7 +27,7 @@ const Art = (() => {
       </g>`)}
       ${circle(0,0,76,'#ff5935')}
       ${circle(0,0,71,'none',black)}
-      <g transform="rotate(-23)">
+      <g class="spin" transform="rotate(-23)">
         ${repeat(10,i=>path(`M${-25+i*5} -52v24`,black, i%2?1.5:3))}
         ${path('M-51 10h102 M-46 15h92', black,1.2)}
         ${path('M-20 32h40 M-14 38h28 M-18 44h36',black,2.5)}
@@ -72,7 +72,7 @@ const Art = (() => {
       ${repeat(9, i => path(`M${90+i*73} 0v330`,blue,.8))}
       ${repeat(4, i => path(`M0 ${70+i*58}h700`,blue,.8))}</g>
       ${grid}
-      ${circle(px, py, 7, '#ff582e',blue,2)}
+      <g class="beacon">${circle(px, py, 7, '#ff582e',blue,2)}</g>
       ${path(`M${px} ${py}l44 -32h83`,blue,1.4)}
       ${circle(px+127,py-32,3,blue)}
       ${repeat(7,i => { const [x,y]=project((7+i*4)/n,(21+i%3)/n); return circle(x,y,3,blue) })}`
@@ -91,7 +91,7 @@ const Art = (() => {
       waves += path(line(points),black,j%7 ? 1.4 : 2)
     }
     return `<g opacity=".45">${repeat(20,i => path(`M${8+i*36} 0v310`,black,.9,'none','stroke-dasharray="1 7"'))}</g>
-      ${waves}${path('M0 158H700 M475 0V310',black,1,'none','stroke-dasharray="5 6"')}
+      <g class="surf">${waves}</g>${path('M0 158H700 M475 0V310',black,1,'none','stroke-dasharray="5 6"')}
       ${circle(475,158,10,'#ff6635',black,1.5)}${circle(475,158,3,black)}`
   }
 
@@ -108,7 +108,7 @@ const Art = (() => {
     return `${path('M0 80L700 339 M0 325L700 66 M0 187L550 -16 M148 -7L700 197',black,1,'none','stroke-dasharray="4 5" opacity=".6"')}
       ${sheet(242, '#af90e7', black, 1)}
       ${sheet(170, black, '#e4d2ff', 2)}
-      ${sheet(98, '#fffcef', black, 0)}
+      <g class="float-sheet">${sheet(98, '#fffcef', black, 0)}</g>
       ${path('M117 90v151 M581 90v151 M324 185v130',black,1.4,'none','stroke-dasharray="5 4"')}
       ${[117,581].map(x=>circle(x,167,5,'#ff592e',black,1.5)).join('')}`
   }
@@ -120,13 +120,13 @@ function radar() {
       const x=r*Math.cos(a), y=r*Math.sin(a)
       const bright=i%31===0
       dots+=circle(x,y,bright?5.8:i%6?1.4:2.6,bright?'#fd5e36':black,bright?black:'none',bright?1.6:0)
-      if(bright)dots+=circle(x,y,11,'none',black,1.1)
+      if(bright)dots+=`<g class="beacon" style="animation-delay:-${i*.04}s">${circle(x,y,11,'none',black,1.1)}</g>`
     }
     return `<g transform="translate(357 155)">
       ${repeat(14,i=>circle(0,0,17+i*16,'none',black,i%3?.6:1.5))}
       ${path('M-380 0H350 M0 -200V200 M-290 -290L290 290 M-290 290L290 -290',black,1)}
       ${spokes}${dots}
-      <g transform="rotate(51)">${repeat(56,i=>path('M0 0V-220',black,3,'none',`transform="rotate(${-i})" opacity="${1-i/56}"`))}</g>
+      <g class="sweep" transform="rotate(51)">${repeat(56,i=>path('M0 0V-220',black,3,'none',`transform="rotate(${-i})" opacity="${1-i/56}"`))}</g>
       ${circle(0,0,15,black)}${circle(0,0,5,paper)}
       ${path('M130 -32l73 -48h78 M-143 70l-58 40h-84',black,1.4)}
       ${circle(130,-32,9,'#ff633b',black,2)}${circle(-143,70,8,paper,black,2)}
@@ -138,7 +138,8 @@ function radar() {
     for(let row=0;row<10;row++) for(let j=0;j<26;j++){
       const on=j<25-Math.floor(16*(1-Math.exp(-row/5)))
       const x=93+j*20+row*5, y=46+row*24
-      marks+=circle(x,y,on?8:5,on?(j===0||j===1?paper:black):'none',black,on?1:1.25)
+      const mark=circle(x,y,on?8:5,on?(j===0||j===1?paper:black):'none',black,on?1:1.25)
+      marks+=j%5?mark:`<g class="blink" style="animation-delay:-${(j+row)*.16}s">${mark}</g>`
     }
     return `<g transform="rotate(-12 350 155)">${marks}</g>`
   }
@@ -152,22 +153,22 @@ function radar() {
       return path(line(pts),black,.65)
     })
     const road=line([...dots,dots[0]])
-    return `<g opacity=".5">${contours}</g>${path(road,paper,13)}${path(road,black,6)}
+    return `<g opacity=".5">${contours}</g>${path(road,paper,13)}${path(road,black,6)}${path(road,'#ff6436',4,'none','class="travel"')}
       ${dots.map(([x,y],i)=>circle(x,y,i?12:21,i?paper:'#ff6436',black,3)+circle(x,y,4,black)).join('')}`
   }
   function money() {
     let stack=''
     for(let i=0;i<22;i++){
       const x=98+i*23,y=239-i*6-26*Math.sin(i/2.4)
-      stack+=path(`M${x} ${y}v${-54-i*3}l17 -8v${54+i*3}Z`,black,1.6,paper)
+      stack+=`<g class="bill" style="animation-delay:-${i*.16}s">`+path(`M${x} ${y}v${-54-i*3}l17 -8v${54+i*3}Z`,black,1.6,paper)
       stack+=path(`M${x} ${y}l-14 -6v${-54-i*3}l14 6Z`,black,1.5,black)
-      stack+=path(`M${x} ${y-54-i*3}l17 -8 -14 -6 -17 8Z`,black,1.5,i%5?'#fbb03f':'#fa5225')
+      stack+=path(`M${x} ${y-54-i*3}l17 -8 -14 -6 -17 8Z`,black,1.5,i%5?'#fbb03f':'#fa5225')+'</g>'
     }
     return `<g transform="translate(0 38)">${repeat(24,i=>path(`M12 ${260-i*9}l650 -131`,black,.65,'none','stroke-dasharray="3 6"'))}${stack}</g>`
   }
   function identity() {
     return `${[0,1].map(i=>`<g transform="translate(${251+i*195} 155) rotate(${i?-22:22})">
-      ${repeat(29,j=>circle(0,0,26+j*5,'none',black,1.5))}
+      <g class="align" style="animation-delay:-${i*2}s">${repeat(29,j=>circle(0,0,26+j*5,'none',black,1.5))}</g>
       ${circle(0,0,38,i?'#ff6238':paper,black,2)}${circle(0,0,6,black)}</g>`).join('')}
       ${path('M350 33v244 M35 155h630',black,1,'none','stroke-dasharray="4 5"')}
       ${path('M307 142v-23h23m40 0h23v23m0 26v23h-23m-40 0h-23v-23',black,3)}`
@@ -177,13 +178,26 @@ function radar() {
     return `${repeat(12,i=>path(`M0 ${i*28}h700`,black,.5,'none','stroke-dasharray="2 4"'))}
       ${[[0,1],[0,2],[1,3],[2,3],[2,4],[3,5],[3,6],[4,6],[4,7]].map(([a,b])=>{
         const [x,y]=nodes[a], [u,v]=nodes[b], mid=(x+u)/2
-        return path(`M${x} ${y}C${mid} ${y} ${mid} ${v} ${u} ${v}`,black,3)
+        return path(`M${x} ${y}C${mid} ${y} ${mid} ${v} ${u} ${v}`,black,3,'none','class="flow"')
       }).join('')}
       ${nodes.map(([x,y],i)=>circle(x,y,33,i===0?black:i===6?'#ff6542':paper,black,2)
         +circle(x,y,23,'none',i?black:paper)+circle(x,y,8,i?black:paper)).join('')}`
   }
-  const drawings = [radar, retention, tour, money, identity, rights, vinyl, terrain, wave, pages]
-  const colors = ['#fbd74f','#fba6b2','#8dd3b2','#f3b177','#acb0ff','#83cced','#ff5a35','#729dff','#d0ee55','#c9affa']
+  function brain(){
+    const layers=[8,8,5,1].map((n,k)=>Array.from({length:n},(_,i)=>[95+k*169,155+(i-(n-1)/2)*36]))
+    const net=layers.slice(1).map((layer,k)=>layer.map(([x,y],j)=>
+      layers[k].map(([a,b],i)=>{
+        const strong=(i*7+j+k)%5===0
+        return path(`M${a} ${b}C${a+78} ${b} ${x-78} ${y} ${x} ${y}`,black,strong?2.5:1,'none',
+          strong?`class="current" style="animation-delay:-${(i+j)*.4}s"`:'opacity=".33"')
+      }).join('')).join('')).join('')
+    const hubs=layers.map((layer,k)=>layer.map(([x,y],i)=>circle(x,y,12,k===2?'#ff7748':paper,black,2)+circle(x,y,4,black)).join('')).join('')
+    return `${repeat(32,i=>path(`M${i*23} 0v310`,black,.5,'none','stroke-dasharray="1 6"'))}
+      ${net}${hubs}${repeat(4,i=>circle(602,155,22+i*15,'none',black,1))}
+      <g class="beacon">${circle(602,155,26,black)}${circle(602,155,9,'#fd6a3c')}</g>`
+  }
+  const drawings = [radar, retention, tour, money, identity, rights, vinyl, terrain, wave, pages, brain]
+  const colors = ['#fbd74f','#fba6b2','#8dd3b2','#f3b177','#acb0ff','#83cced','#ff5a35','#729dff','#d0ee55','#c9affa','#9ee5c0']
 
   const cache = new Map()
   function print(i) {

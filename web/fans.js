@@ -18,6 +18,23 @@ const Fans=(()=>{
       `Break-even value per incremental returner is ${cents(Math.round(100*unit/r.delta))}.`:'Nonpositive lift gives no positive break-even value.'}
       ${r.low<=0?'The lower bound includes a loss of returners.':''}</p>`
   }
+  function heatmap(){
+    const cells=model.panels[s.artist]
+    const tile=(channel,market)=>{
+      const block=cells.find(r=>r[0]===channel && r[1]===market)
+      const lift=Music.lift([block],s.step)
+      const tone=lift.delta>0?'52,151,105':'216,97,59'
+      return `<button data-control="cell" value="${channel},${market}" aria-pressed="${s.channel===channel&&s.zone===market}"
+        aria-label="${model.channels[channel]} in ${model.markets[market]} · ${pp(lift.delta)}"
+        style="background:rgba(${tone},${Math.min(.64,.1+Math.abs(lift.delta)*5)})">
+        ${pp(lift.delta)}${lift.low<=0&&lift.high>=0?' *':''}</button>`
+    }
+    return `<section class="panel"><div class="between"><h2>Where did invitations work?</h2>
+      <button class="link" data-control="cell" value="-1,-1">All audiences</button></div>
+      <p class="hint">Select a market and channel to use that audience in the campaign. An asterisk marks a 95% interval that includes zero.</p>
+      <div class="heatmap"><span>${stepNames[s.step]}</span>${model.markets.map(n=>`<b>${n}</b>`).join('')}
+      ${model.channels.map((n,i)=>`<b>${n}</b>${model.markets.map((_,j)=>tile(i,j)).join('')}`).join('')}</div></section>`
+  }
   function render() {
     const blocks=filter(),r=Music.lift(blocks,s.step)
     const rates=[1,2,3].map(w=>Music.lift(blocks,w).rates)
@@ -52,6 +69,7 @@ const Fans=(()=>{
           r.low>0?'The estimated interval stays above zero.':'The estimated interval stays below zero.'} Filtered comparisons are exploratory.</p>
       </section>
     </div>
+    ${heatmap()}
     <section class="panel"><h2>Repeat the campaign</h2><div class="slider-pair">
       ${slider('budget','Invitation budget',s.budget,500,20000,250,money)}
       ${slider('value','Value per returner',s.value,1,50,1,money)}</div>
@@ -77,5 +95,5 @@ const Fans=(()=>{
       <p>Each block contributes its share of assigned listeners times its rate difference. The approximate interval combines independent binomial variances. Repeated filtering increases the chance of a surprising result.</p>
       <p>Later retention is nested within earlier retention. The cost scenario extrapolates the measured rate without modeling saturation.</p><code>fieldwork/fans.py · web/music.js</code>`
   }
-  return {render,method,action,set:(k,v)=>{s[k]=+v},reset:()=>{s=defaults()},focus:artist=>{s={...defaults(),artist}}}
+  return {render,method,action,set:(k,v)=>{if(k==='cell')[s.channel,s.zone]=v.split(',').map(Number);else s[k]=+v},reset:()=>{s=defaults()},focus:artist=>{s={...defaults(),artist}}}
 })()

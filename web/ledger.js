@@ -21,6 +21,7 @@ const Payments = (() => {
   }
 
   function set(k, v) {
+    if(k==='slice'){s={...defaults(),stage:s.stage,service:v};return}
     if (k === 'stage') {
       s = { ...defaults(), stage:Number(v) }
       if (s.stage === 1) s.type = 'held'
@@ -28,6 +29,14 @@ const Payments = (() => {
     else { s[k] = v; s.page = 0 }
   }
 
+  function mix(e){
+    return `<section class="panel"><div class="between"><h2>Where the money came from</h2>
+      <button class="link" data-control="slice" value="all">All statements</button></div>
+      <div class="market-strip">${e.files.map((f,i)=>`<div style="background:${Art.colors[i+2]};width:${100*f.cents/e.cents}%"></div>`).join('')}</div>
+      <div class="mix">${e.files.map((f,i)=>`<button data-control="slice" value="${f.service}" aria-pressed="${f.service===s.service}">
+        <i style="background:${Art.colors[i+2]}"></i>${f.service} · ${f.seen?percent(f.cents/e.cents):'Missing'}</button>`).join('')}</div>
+      <p class="hint">Share of the payable amount at this stage. Choose a service to inspect its individual lines below.</p></section>`
+  }
   function trace(r) {
     let content = `<div class="eyebrow">December / Revision ${r.revision} / ${r.copies} raw ${r.copies===1?'row':'rows'}</div>`
     if (r.reason) {
@@ -90,6 +99,7 @@ const Payments = (() => {
           <td>${f.seen?cents(f.cents):'—'}</td><td>${tag(f.state, f.state==='Closed'?'good':'warn')}</td></tr>`),'Source coverage')}
         <p class="hint">Each file should contain ${e.files[0].expected_lines} distinct lines. Exact retries count once. Conflicts block publication.</p>
       </section></div>
+      ${mix(e)}
       <section class="panel" id="payments" tabindex="-1"><div class="between"><h2>Payment explorer</h2>
         <button class="plain" data-action="download" ${matches.length?'':'disabled'}>${icon('download')} CSV</button></div>
         <div class="filters">

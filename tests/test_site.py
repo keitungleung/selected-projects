@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from urllib.parse import urlsplit
 from contextlib import closing
 from html.parser import HTMLParser
 from pathlib import Path
@@ -41,7 +42,26 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(len(page.policies), 1)
         for directive in ("connect-src 'none'", "default-src 'none'", "form-action 'none'"):
             self.assertIn(directive, page.policies[0])
-        self.assertNotRegex(self.html, r"(?i)https?://(?!www\.w3\.org/2000/svg)")
+        # Only the explicit reading list may contain outbound addresses.
+        directory = json.loads((site.WEB / "reading.json").read_text())
+        self.assertEqual(self.data["reading"], directory)
+        self.assertEqual(len(directory), 11)
+        permitted = {"musicbrainz.org", "artists.spotify.com", "support.spotify.com",
+                     "scikit-learn.org", "www.statsmodels.org", "developers.google.com",
+                     "numpy.org", "isrc.ifpi.org", "docs.python.org", "www.iswc.org",
+                     "www.sqlite.org", "otexts.com"}
+        urls = []
+        for links in directory.values():
+            self.assertTrue(links)
+            for label, url in links:
+                parts = urlsplit(url)
+                self.assertTrue(label.strip())
+                self.assertEqual(parts.scheme, "https")
+                self.assertIn(parts.netloc, permitted)
+                self.assertFalse(parts.query or parts.fragment)
+                urls.append(url)
+        addresses = re.findall(r'https?://(?!www\.w3\.org/2000/svg)[^"\s<>]+', self.html, re.I)
+        self.assertCountEqual(addresses, urls)
         self.assertNotRegex(self.html, r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|indexedDB)\b")
         self.assertLess(len(self.html.encode()), 1_700_000)
 

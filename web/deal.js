@@ -1,6 +1,6 @@
 const Deal=(()=>{
   const defaults=()=>({artist:data.scout.featured,advance:24000,marketing:10000,share:35,fee:12,
-    growth:5,volatility:32,term:36,page:0})
+    growth:5,volatility:32,term:36,page:0,path:0})
   let s=defaults()
   const pct=n=>n+'%'
   const cash=n=>money(n/100)
@@ -8,6 +8,28 @@ const Deal=(()=>{
     const starting=data.scout.artists[s.artist].receipts
     const gross=Array.from({length:s.term},(_,i)=>Math.round(starting*100*(1+s.growth/100)**((i+1)/12)))
     return Music.settle(gross,s)
+  }
+  function outcomes(a,paths){
+    const sample=paths.cases[s.path]
+    const chosen=Music.paths(a.receipts,s,s.path+1)[s.path]
+    const ledger=Music.settle(chosen,s)
+    const categories=['Recouped · label profitable','Balance left · label profitable','Label loss']
+    const colors=['#277555','#e79e32','#ba422a']
+    const group=c=>c.label<0?2:c.recouped===null?1:0
+    const count=colors.map((_,i)=>paths.cases.filter(c=>group(c)===i).length)
+    return `<section class="panel"><div class="between"><h2>400 possible deals</h2>
+      <button class="link" data-control="path" value="${(s.path+1)%400}">Next scenario ${icon('next')}</button></div>
+      <p class="hint">Each tile represents one simulated path. Pick a tile to see how income and the outstanding advance changed. Try adjusting the split above to follow the same path.</p>
+      <div class="twins deal-grid"><div>
+      <div class="outcomes">${paths.cases.map((c,i)=>`<button data-control="path" value="${i}" tabindex="${i===s.path?0:-1}" aria-label="Path ${i+1} · ${categories[group(c)]}"
+        aria-pressed="${i===s.path}" style="background:${colors[group(c)]}"></button>`).join('')}</div>
+      ${key(categories.map((t,i)=>[colors[i],count[i]+' '+t]))}</div>
+      <div><h3>Path ${s.path+1} · ${sample.recouped===null?'Unrecouped':sample.recouped?'Recouped in month '+sample.recouped:'No advance'}</h3>
+      ${key([['#734ca3','Monthly receipts'],['#c05528','Unrecouped balance']])}
+      ${plot(['gross','balance'].map((k,i)=>({ys:ledger.months.map(m=>Math.round(m[k]/100)),color:i?'#c05528':'#734ca3'})),
+        ledger.months.map((m,i)=>i===0||m.month%(s.term/6)===0?m.month:''),{label:'Selected simulated path in dollars',unit:'$'})}
+      <small>Artist cash ${cash(sample.artist)} · Label cash ${cash(sample.label)} · Unrecouped ${cash(sample.balance)}</small></div></div>
+      </section>`
   }
   function results(){
     const ledger=base(), a=data.scout.artists[s.artist]
@@ -36,6 +58,7 @@ const Deal=(()=>{
           'The current advance already meets the simulated 80% target.'}</p>
         <button data-control="advance" class="secondary" value="${Math.floor(lower/500)*500}" ${lower===s.advance?'disabled':''}>Try ${money(Math.floor(lower/500)*500)} advance</button>
       </section></div>
+      ${outcomes(a,paths)}
       <section class="panel"><div class="between"><h2>Base case · monthly waterfall</h2>
         <button class="plain" data-action="deal-csv">${icon('download')} CSV</button></div>
         <p class="hint">Starts from ${money(a.receipts)} per month in invented receipts. After the fee, the artist earns ${s.share}%. That share repays the advance before any new cash is paid.</p>

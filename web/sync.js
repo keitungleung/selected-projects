@@ -2,6 +2,20 @@ const Sync = (() => {
   const model=data.sync, masters=data.identity.masters
   const defaults=()=>({root:'MX-006-0',market:'Dune',media:'Film',start:5,months:6,assume:0,queue:'All',page:0})
   let s=defaults()
+  function graph(current){
+    const trace=current.trace, index=new Map(trace.map((t,i)=>[t.id,i]))
+    const x=i=>25+50*i,y=i=>i%2?97:23
+    const issue=id=>current.findings.some(f=>f.id===id)
+    const edges=trace.flatMap((n,i)=>model.nodes[n.id].links.filter(id=>index.has(id)).map(id=>{
+      const j=index.get(id)
+      return `<path d="M${x(i)} ${y(i)} Q${(x(i)+x(j))/2} 60 ${x(j)} ${y(j)}" fill="none" stroke="#586b58" stroke-width="1.5" class="flow"/>`
+    }))
+    return `<div class="rights-map"><svg viewBox="0 0 ${50*trace.length} 120" role="img" aria-label="Dependencies and blocking assets">
+      ${edges.join('')}${trace.map((n,i)=>`<circle r="14" cx="${x(i)}" cy="${y(i)}" fill="${issue(n.id)?'#ae4421':'#246347'}"/>
+        <text x="${x(i)}" y="${y(i)+3.5}" fill="white" text-anchor="middle" font-size="11">${i+1}</text>`).join('')}</svg>
+      <div>${trace.map((n,i)=>`<button class="link" data-action="asset" value="${n.id}"><span class="tag ${issue(n.id)?'warn':'good'}">${i+1}</span> ${n.id} · ${issue(n.id)?'Hold':'Clear'} ${icon('next',14)}</button>`).join('')}</div>
+      </div>`
+  }
   function results(){
     const all=masters.map(m=>({...m,...Music.clearance(model,m.code,s)}))
     const current=all.find(m=>m.code===s.root)
@@ -18,7 +32,8 @@ const Sync = (() => {
       <h2>${current.title}</h2></div><button class="secondary" data-action="memo">${icon('download')} Decision memo</button></div>
       <p class="hint">${s.assume?'Hypothetical only. Waiting signatures count as received. Other restrictions still apply.':
         'As filed. Check the recording, the underlying work and each sampled asset separately.'}</p>
-      <div class="rights-grid">${current.trace.map(t=>`<article class="asset">
+      ${graph(current)}
+      <div class="rights-grid">${current.trace.map(t=>`<article class="asset" id="asset-${t.id}" tabindex="-1">
         <div class="between"><b>${t.id} · ${t.layer}</b>${tag(t.total/100+'% claimed',t.total!==10000?'warn':'')}</div>
         <small>${t.parent?'Required by '+t.parent:'Requested recording'}</small>
         ${t.claims.map(c=>`<div class="claim"><div class="between"><b>${c.owner}</b><b>${c.bp/100}%</b></div>
@@ -52,7 +67,12 @@ const Sync = (() => {
         ${slider('months','License length',s.months,1,24,1,n=>n+' mo')}
       </div></section><div data-live="rights">${results()}</div>`
   }
-  function action(name){
+  function action(name,value){
+    if(name==='asset'){
+      const el=document.getElementById('asset-'+value)
+      el.focus({preventScroll:true});el.scrollIntoView({block:'center'})
+      return
+    }
     if(name!=='memo')return
     const r=Music.clearance(model,s.root,s)
     const lines=[`Synthetic request · ${s.root} · ${s.media} / ${s.market} · M${s.start}–${s.start+s.months-1}`,

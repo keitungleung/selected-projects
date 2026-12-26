@@ -25,6 +25,21 @@ const Signals = (() => {
       </div>`
   }
 
+  function strip(ranked){
+    const width=Math.min(12,s.week-model.start+1)
+    const weeks=Array.from({length:width},(_,i)=>s.week-width+i+1)
+    const names=ranked.slice(0,6)
+    return `<section class="panel"><h2>When did these songs break through?</h2>
+      <p class="hint">This week’s six leaders, traced back up to 12 weeks. Select a cell to rewind. Green marks a score at or above the current threshold. Blank cells lack history.</p>
+      <div class="scroll"><div class="season" style="--n:${width}"><span>Week</span>${weeks.map(w=>`<b>${w}</b>`).join('')}
+      ${names.map(({id})=>`<b>${data.catalog[id].title}</b>${weeks.map(w=>{
+        const score=model.frames[w-model.start][id]?.[s.mode]
+        return `<button data-control="peek" value="${id},${w}" ${score===undefined?'disabled':''}
+          aria-label="${data.catalog[id].title} · week ${w} · ${score===undefined?'Missing':multiple(score)}"
+          class="${score>=s.cutoff?'hit':''}">${score===undefined?'':(score/100).toFixed(1)}</button>`
+      }).join('')}`).join('')}</div></div></section>`
+  }
+
   function experiment() {
     const frame = model.frames[s.week-model.start]
     const ranked = Engine.rank(frame,s.mode,s.cutoff)
@@ -44,6 +59,7 @@ const Signals = (() => {
         <p class="hint">${ranked.length} of ${data.catalog.length} recordings scorable. A dot marks an alert.</p>
       </section>
       <section class="panel" id="history" tabindex="-1">${chart(chosen,frame[chosen])}</section></div>
+      ${strip(ranked)}
       <section class="panel" id="holdout" tabindex="-1"><div class="between"><h2>Holdout results · weeks ${model.start}–${model.end}</h2>
         ${tag(custom?'Exploratory setting':'Frozen rule',custom?'warn':'good')}</div>
         <div class="metrics" aria-live="polite">
@@ -74,6 +90,7 @@ const Signals = (() => {
       </div><div data-live="signal">${experiment()}</div>`
   }
   function set(k,v) {
+    if(k==='peek'){[s.id,s.week]=v.split(',').map(Number);s.reveal=0;return}
     s[k] = k==='mode' ? v : Number(v)
     if (k === 'week' || k === 'mode') {s.id=null; s.reveal=0}
     if (k === 'id') s.reveal=0
