@@ -1,60 +1,53 @@
-# Selected projects
+# Fieldwork
 
-I went to music school and somehow ended up pricing used excavators.
+**[Get the offline portfolio](index.html)** · [Engineering guide](docs/engineering.md) · [Ten-run evaluation](docs/experiments.md)
 
-The same problem kept turning up in both jobs. An excavator can come back to auction under a different lot number. A song can go viral under a different title. Before I put a price on either one, I want to know exactly what I’m looking at.
+A royalty statement arrives twice. A forklift turns up at auction again. A song spikes every winter. In each case, the easiest mistake is to count something familiar as new.
 
-## Auction Desk
+I built four connected tools to investigate those mistakes. Each one exposes a decision, the evidence behind it, and a way to change the outcome. Every recording, service, machine and transaction is fictional. All the reported results come from simulations.
 
-**Would you pay ¥3 million for this excavator?** Five comparable machines sold for a median of ¥3.24 million. I’d still walk away if the repairs cost another HK$15,000.
+[![Four interactive projects illustrated by a record, a price surface, a listening signal and a stack of documents](docs/images/fieldwork.png)](index.html)
 
-[![Auction Desk walkthrough showing a repeat listing, five comparable sales and a repair bill that changes the bid](auction-desk/preview.gif)](auction-desk/walkthrough.mp4)
+On GitHub, open **[index.html](index.html)**, choose **Download raw file** and open the saved file in a browser. The entire portfolio travels in that file, including the data and original vector artwork. It works offline with no installation, API keys or tracking.
 
-[48-second video](auction-desk/walkthrough.mp4) · [Interactive example](auction-desk/index.html) · [Calculation tests](auction-desk/check.cjs)
+## Pick a question
 
-I built Auction Desk for buyers at Japanese machinery auctions. My first question was how often the same machine turned up twice. Without a check on the serial number, the excavator I was trying to buy could end up as its own comparable.
+| Project | Try this | Inspect the implementation |
+| --- | --- | --- |
+| [01 · Royalty ledger](docs/ledger.md) | Replay a late file. Trace a disputed line through a correction and split a signed payment to the cent. | [SQLite views](fieldwork/sql/reconcile.sql) · [Python warehouse](fieldwork/ledger.py) |
+| [02 · Resale estimator](docs/resale.md) | Move repairs to $15,000. Switch to the scarce X12 and see why the model withholds a price. | [Robust regression, matching and intervals](fieldwork/resale.py) |
+| [03 · Catalog radar](docs/signals.md) | At week 139, turn off the seasonal check. Reveal the next four weeks, then follow a recording into its statement. | [Alert scoring and chronological replay](fieldwork/signals.py) |
+| [04 · Context compiler](docs/compiler.md) | Withdraw R01. Shrink the brief to 250 bytes and inspect which claims earned a place. | [Revision rules and exact optimization](web/engine.js) |
 
-To try it, download [the HTML file](https://raw.githubusercontent.com/keitungleung/selected-projects/main/auction-desk/index.html) and open it in a browser. Everything runs offline.
+## Where did the missing royalties go?
 
-| Change one input | What happens |
-| --- | --- |
-| Open **Matches → Excluded** | The target itself, an older repeat and an unsold listing each have their own reason for exclusion. |
-| Change **1,200 h** to **1,850 h** | Too few machines qualify. The estimate disappears. |
-| Reset and add **HK$15,000** in repairs | The maximum bid falls from ¥3.18 million to ¥2.89 million. Comparable sale prices stay the same. |
+November closed at $18,446.91. The first December delivery came to $13,733.70, an apparent 25.6% decline. One service was missing and another had sent the same 384 lines twice.
 
-I designed the matching rules, the tests for when to withhold a price and the bidding workflow. I used AI to help write the code. The full system also adjusts for market movement and tests estimates against later auctions. This example uses a small, fixed set of invented sales so you can check the math by hand.
+![The ledger holds the monthly comparison until four services reconcile, ending at $18,741.77](docs/images/close.gif)
 
-## Music and research tools
+The late statement brought two problems of its own. Line 11 used an unknown recording ID. Line 25 reported two different amounts. Replacing the file released the remaining $60.17. **The month actually grew 1.6%.** [Reproduce the close in SQL](docs/ledger.md).
 
-### [Artist discovery and catalog radar](music/radar.py)
+## What held up in testing?
 
-I built tools for finding independent artists and spotting older recordings making a comeback. One tricky case was a song that looked like a breakout every December. Here, two songs have the same recent plays. Their numbers from last year tell two different stories.
+- **Pricing.** On 1,251 supported auctions, the same-model median missed by $10,212 on average. Choosing comparable machines reduced that to $4,698. Adjusting for wear and the market took it to $4,487. [See the 14 refusals and the month adjustments hurt](docs/resale.md).
+- **Discovery.** Seasonal screening removed 69 false alarms at the cost of 16 more missed events. That tradeoff persisted across [ten synthetic histories](docs/experiments.md).
+- **Context.** The default brief fits five cited claims into 358 bytes. [The optimizer tests](tests/engine.test.cjs) compare its choices with every possible subset on a small corpus.
 
-### [Royalty statement reconciliation](music/statements.py)
+## Reproduce it
 
-I worked on pipelines that brought statements from four music services together. A missing file can look like a bad month. In this example, receipts look 20% lower until the fourth file arrives. The month actually finished 4% up. You can follow each payment back to its source and see what happens when two services reuse the same track number.
-
-### [Recording checks and royalty pricing](music/recording.py)
-
-I’m researching songs that find an audience in China years after release. Here I use a fictional recording to show why matching a translated title alone is risky. Try the simplified title, traditional title and pinyin. One post credits a different artist. Another is a piano cover.
-
-A separate calculation values a five-year share of recording income. Would I pay $8,000? With flat annual income the example gives $9,477 in present value. With a 15% annual decline it gives $6,158. Both scenarios start from a stated payment amount. Video views never enter the calculation.
-
-### [A private knowledge base for AI tools](research/context.py)
-
-I built a way to carry project history between AI tools. The part I care about most is what gets left out. In this small example, withdrawing a note also stops an older, previously approved draft from slipping back into a session. Each included note carries its source and revision.
-
-## Run the examples
-
-These are simplified public demonstrations of work I’ve done. I made up the data and rewrote the examples for this collection. They contain no original company code or private records.
-
-Use Python 3.10+ and Node.js 18+ from the repository root. No packages, API keys or network connection are needed.
+Python 3.10+ and Node.js 18+ are enough for the standard checks. Run these commands from the repository root.
 
 ```sh
-node auction-desk/check.cjs
-python3 music/radar.py
-python3 music/statements.py
-python3 music/recording.py
-python3 research/context.py
-python3 -m unittest -v
+python3 -m fieldwork report                 # print the published results
+python3 -m fieldwork report --seed 7        # try another simulated sample
+python3 -m fieldwork warehouse sample.db    # create a new inspectable SQLite file
+python3 -m fieldwork build --check          # verify the standalone HTML
+make check                                  # run Python, JavaScript and auction checks
+make study                                  # reproduce the ten-run comparison
 ```
+
+The [engineering guide](docs/engineering.md) covers the data contracts, independent browser tests, build pipeline and limits. I used AI assistance in implementation and testing.
+
+### Smaller studies
+
+The original [auction walkthrough](auction-desk/walkthrough.mp4) and [offline desk](auction-desk/index.html) use ten invented listings. The small Python examples isolate [statement matching](music/statements.py), [recording identity and term pricing](music/recording.py), [comeback detection](music/radar.py) and [revision handling](research/context.py).
