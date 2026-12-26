@@ -640,6 +640,192 @@ dialog .link {margin-top:18px}
   .heatmap {font-size:11px}
   .scout-menu .segments button {font-size:12px}
 }
+
+/* Scouting controls and the profile prediction */
+.roster-row {display:flex;align-items:stretch}
+.roster-row button[data-control=pick] {min-width:0;flex:1;gap:10px}
+.roster-row button[data-control=pick] b {overflow-wrap:anywhere}
+.roster-row .quick-save {width:35px;justify-content:center;flex:none;padding:0;color:#64685e;font-size:22px}
+.roster-row .quick-save[aria-pressed=true] {box-shadow:none;color:#242718;background:#fff1ad}
+.roster-row .quick-save:focus-visible {z-index:1}
+.ai-inset {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;background:#dfefdf;border-radius:9px;padding:14px 16px;margin:14px 0}
+.ai-inset>div {display:grid;gap:1px}
+.ai-inset>div+div {text-align:right;font-size:14px}
+.ai-inset strong {font-size:29px;font-weight:500;letter-spacing:-.045em;line-height:1.15}
+.ai-inset small {color:#3b5a44}
+.ai-inset .link {min-height:26px}
+.return-list {margin:-16px 0 14px}
+.short-controls {padding:16px 22px}
+.short-settings,.short-heading,.short-actions,.artist-line,.order-labels {display:flex;align-items:center;gap:14px}
+.short-settings {flex-wrap:wrap;gap:12px 24px;align-items:end}
+.short-settings .picker {flex:1;min-width:min(160px,100%);max-width:230px}
+.short-settings .picker select {width:100%}
+.score-presets {font-size:14px;font-weight:500}
+.score-presets>span {display:block;margin-bottom:6px}
+.short-settings>.link {min-height:42px;margin-left:auto}
+.short-empty {display:grid;grid-template-columns:1fr .9fr;gap:32px;align-items:center;overflow:hidden}
+.short-empty h2 {font-size:clamp(28px,3.4vw,50px);font-weight:500;margin-top:12px}
+.short-empty p {max-width:50ch}
+.short-empty .short-actions {margin:20px 0 12px}
+.short-art {overflow:hidden;border-radius:8px}
+.short-heading {justify-content:space-between;flex-wrap:wrap;margin:23px 0 16px}
+.short-heading .eyebrow {font-size:12px}
+.short-heading strong {font-size:clamp(21px,2vw,29px);font-weight:540;line-height:1.12;letter-spacing:-.035em;display:block;margin-top:5px}
+.short-actions {flex-wrap:wrap;gap:4px 16px}
+.short-pair {display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:20px;align-items:start}
+.short-chart {padding:22px 23px 19px;border-radius:12px;background:var(--white);border:1px solid var(--line);min-width:0}
+.short-chart .between {flex-wrap:wrap;gap:8px}
+.short-chart h2 {font-size:clamp(22px,2.2vw,32px);font-weight:500}
+.short-chart .segments button {font-size:13px;padding:8px 12px}
+.short-chart .segments {gap:0}
+.dark-chart {background:#15281f;color:#fffdee;border-color:#15281f}
+.dark-chart .segments {background:#2a4236}
+.dark-chart .segments [aria-pressed=true] {background:#f8f6e7;color:#19281e}
+.dark-chart .segments button[aria-pressed=false]:hover {background:#3e594b}
+.dark-chart p {font-size:13px;line-height:1.45;color:#becdc0;margin-top:12px}
+.order-labels {justify-content:space-between;margin-top:22px;padding:0 8px 9px;border-bottom:1px solid #ffffff30;text-transform:uppercase;color:#fedc62;font:600 13px var(--mono)}
+.order-labels span+span {color:#a4eac2}
+.order-labels small {font-size:11px;font-weight:400;color:#bed1c1}
+.rank-frame.scroll,.review-table.scroll {margin-top:5px;max-height:505px;overflow:auto;scrollbar-color:#829485 transparent}
+.rank-grid {display:grid;grid-template-columns:minmax(0,1fr) 28% minmax(0,1fr);--line-height:42px;position:relative}
+.rank-grid svg {position:absolute;inset:0 36%;width:28%;height:100%;overflow:visible;pointer-events:none}
+.rank-grid g {fill:none;stroke:#7fb89d;stroke-width:1.7;opacity:.62}
+.rank-grid .chosen {stroke:#ffe078;stroke-width:3;opacity:1}
+.rank-grid .ribbon-pulse {stroke:#fffbe3;stroke-dasharray:10 38;stroke-width:2}
+.rank-grid>div {min-width:0}
+.my-order {grid-column:1}
+.ai-order {grid-column:3}
+.rank-grid button {font-size:14px;width:100%;text-align:left;display:flex;align-items:center;gap:9px;height:var(--line-height);position:relative;
+  font-variant-numeric:tabular-nums;line-height:1.1;padding:5px 10px 5px 7px;border-bottom:1px solid #ffffff12}
+.rank-grid button span {flex:1;overflow-wrap:anywhere}
+.rank-grid small {color:#a5b8ad;font:12px var(--mono)}
+.rank-grid b {font-weight:600;color:#ffe066}
+.ai-order button {flex-direction:row-reverse;text-align:right;padding-inline:10px 7px}
+.ai-order b {color:#a4efbd}
+.rank-grid button::after {content:'';position:absolute;top:50%;right:-3px;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:#8cb8a1}
+.ai-order button::after {right:auto;left:-3px}
+.rank-grid button[aria-pressed=true] {background:#fbd74f;color:#14291d;border-radius:5px 0 0 5px}
+.ai-order button[aria-pressed=true] {background:#a6efc5;border-radius:0 5px 5px 0}
+.rank-grid button[aria-pressed=true]::after {background:#fffbde;box-shadow:0 0 0 3px #15281f}
+.rank-grid [aria-pressed=true] :is(b,small) {color:inherit}
+.rank-grid button:focus-visible,.review-table button:focus-visible {outline:2px solid #9cb2ff;outline-offset:-3px}
+.rank-grid button:not([aria-pressed=true]):hover {background:#304b3d}
+.rank-grid:has(.hover-pick) g:not(.hover-pick,.chosen){opacity:.17}
+.rank-grid g.hover-pick:not(.chosen){opacity:1;stroke:white;stroke-width:2.5}
+.rank-grid button.hover-pick:not([aria-pressed=true]) {background:#304b3d}
+.short-sort {margin:16px 0}
+.rank-grid svg {display:block}
+.review-table button {display:grid;width:100%;text-align:left;padding:14px 10px;gap:9px 18px;align-items:center;border-top:1px solid var(--line);grid-template-columns:1.15fr 1fr 1fr;font-size:14px}
+.review-table button:has(.tag) {grid-template-columns:1.15fr 1fr 1fr 72px}
+.review-table button:hover {background:#f6f5ee}
+.review-table button[aria-pressed=true] {background:#fff4c7}
+.review-table small {display:block;font-size:12px}
+.short-track>span {display:flex;justify-content:space-between;gap:5px;font-size:13px;flex-wrap:wrap}
+.short-track i {display:block;height:7px;background:#e7e8de;border-radius:8px;margin-top:5px}
+.short-track i i {margin:0;background:#ca8913}
+.short-track+.short-track i i {background:#25805a}
+.score-detail.panel {padding:23px;margin:0}
+.artist-line h2 {font-weight:530;font-size:clamp(24px,2.3vw,35px);margin-top:5px;overflow-wrap:anywhere}
+.artist-line .sleeve {width:56px;height:56px}
+.duo {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 10px}
+.duo>div {padding:12px 14px;background:#fef2bb;border-radius:7px}
+.duo>div+div {background:#d6f0de}
+.duo strong {display:block;font-size:clamp(28px,2.6vw,38px);font-weight:500;letter-spacing:-.05em;line-height:1.2}
+.duo small {font-size:13px;color:#3b4a3b}
+.duo strong small {letter-spacing:0}
+.shift {font-size:14px;font-weight:500}
+.personal {border-block:1px solid var(--line);margin:17px 0 14px;padding:16px 0 11px}
+.personal .slider {margin-top:0}
+.personal .slider input {accent-color:#206f4a}
+.personal .between {gap:2px 8px;margin-top:5px;min-height:30px}
+.personal :is(small,.link),.model-votes+small {font-size:13px}
+.personal .link {min-height:28px;text-decoration:underline}
+.model-votes>div {margin:12px 0 10px;font-size:13px;color:var(--sub)}
+.model-votes>div>div:first-child {display:flex;justify-content:space-between;margin-bottom:5px}
+.model-votes .track {height:6px}
+.model-votes .track i {background:#9cbbaa}
+.model-votes .picked {font-weight:600;color:var(--ink)}
+.model-votes .picked .track i {background:#206849}
+.score-detail .short-actions {margin-top:15px;gap:5px 14px}
+.score-detail .short-actions button {font-size:13px}
+.short-caption {max-width:106ch;margin-bottom:24px}
+.holds button,.short-results button {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;width:100%;padding:12px 8px;border-top:1px solid var(--line);font-size:14px}
+.holds button[aria-pressed=true] {background:#fff1c1}
+.holds button:hover,.short-results button:hover {background:var(--paper)}
+.holds p {margin-bottom:12px}
+.short-results h3 {margin:20px 0 10px}
+.review-dossier summary {cursor:pointer;border-block:1px solid var(--line);padding:18px 0;font-weight:500}
+.review-dossier #dossier {margin:20px auto;max-width:800px}
+@keyframes ribbon {to{stroke-dashoffset:-96}}
+@media(prefers-reduced-motion:no-preference){
+  .ribbon-pulse {animation:ribbon 3s linear infinite}
+  .rank-grid button {transition:background-color .18s,color .18s}
+  .short-track i i {animation:rise .4s ease-out;transform-origin:left}
+}
+@media(max-width:1150px){
+  .short-pair {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
+  .short-chart,.score-detail.panel {padding:17px}
+  .rank-grid {grid-template-columns:minmax(0,1fr) 22% minmax(0,1fr)}
+  .rank-grid svg {inset:0 39%;width:22%}
+  .rank-grid button {gap:5px;font-size:13px}
+  .duo>div {padding:10px}
+  .short-settings {gap:10px 16px}
+}
+@media(max-width:975px){
+  .short-pair,.short-empty {grid-template-columns:minmax(0,1fr)}
+  .short-empty .short-art {display:none}
+  .short-settings .picker {max-width:unset}
+  .short-settings>.link {margin-left:0}
+  .score-presets {flex-basis:100%}
+  .score-detail.panel {padding:20px}
+  .rank-frame.scroll,.review-table.scroll {max-height:480px}
+  #score-detail {scroll-margin-top:12px}
+  .short-pair [data-live="rank-chart"] {min-width:0}
+  .rank-grid button {font-size:15px;gap:10px}
+  .short-art {display:none}
+}
+@media(max-width:650px){
+  .roster-row .quick-save {width:30px}
+  .roster-row button[data-control=pick] {gap:6px;padding-inline:5px}
+  .roster-row button[data-control=pick] svg {max-width:36px}
+  .short-controls {padding:13px}
+  .short-settings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .short-settings .picker {min-width:0;font-size:13px}
+  .short-settings .picker select {padding-inline:5px}
+  .score-presets {grid-column:1/-1}
+  .score-presets>span {display:none}
+  .score-presets .segments button {font-size:12px}
+  .short-settings>.link {justify-self:start;min-height:24px}
+  .short-heading {margin:16px 0 12px;gap:9px}
+  .short-heading .short-actions {width:100%;justify-content:space-between;gap:8px}
+  .short-actions .secondary {padding:8px 10px;font-size:13px}
+  .short-chart,.score-detail.panel {padding:14px}
+  .order-labels {padding-inline:0;gap:5px;font-size:11px}
+  .order-labels small {font-size:10px}
+  .rank-grid {--line-height:59px;grid-template-columns:minmax(0,1fr) 20% minmax(0,1fr)}
+  .rank-grid svg {inset:0 40%;width:20%}
+  .rank-grid button {font-size:13px;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:2px 5px;text-align:left;padding:4px 7px}
+  .rank-grid button span {grid-column:1/-1;grid-row:1;font-size:13px}
+  .rank-grid small {font-size:10px}
+  .my-order button b {text-align:right}
+  .ai-order button {text-align:right}
+  .ai-order b {grid-area:2/1;text-align:left}
+  .rank-frame.scroll {max-height:590px}
+  .review-table button,.review-table button:has(.tag) {grid-template-columns:repeat(2,minmax(0,1fr));position:relative}
+  .review-table button>span:first-child {grid-column:1/-1}
+  .review-table .tag {position:absolute;right:6px;top:13px}
+  .short-track>span {font-size:12px}
+  .short-caption {font-size:13px}
+  .ai-inset {padding:10px;gap:8px}
+  .ai-inset small {font-size:12px}
+}
+@media(max-width:400px){
+  .rank-grid button span {font-size:12px}
+  .short-chart .segments button {font-size:12px;padding-inline:5px}
+  .order-labels small {display:none}
+  .duo small {font-size:12px}
+  .roster-row button[data-control=pick] svg {display:none}
+}
 </style>
 </head>
 <body>
@@ -1809,9 +1995,15 @@ const Forecast=(()=>{
   const signed=x=>(x>=0?'+':'')+(x*100).toFixed(1)+' pp'
   const fmt=(i,x)=>[x+'%',x+'%',(x/10).toFixed(1)+'%',(x/100).toFixed(2),x+'%',x+'/11',num(Math.round(10**x)),x][i]
   const options=(names)=>names.map(k=>[k,k])
-  function experiment() {
-    const key=[s.week,s.epochs,s.seed].join('-')
-    if(cache?.key!==key) cache={key,...Learning.fit(model,s.week,s.epochs,s.seed)}
+  // Both workspaces use the same fitted run and the same original observations.
+  // What-if edits and revealed labels stay local to the prediction exercise.
+  function experiment(week=s.week) {
+    if(week===model.weeks[0])return null
+    const key=[week,s.epochs,s.seed].join('-')
+    if(cache?.key!==key){
+      const fitted=Learning.fit(model,week,s.epochs,s.seed)
+      cache={key,epochs:s.epochs,seed:s.seed,...fitted,byId:new Map(fitted.rows.map(r=>[r.artist,r]))}
+    }
     return cache
   }
   function chosen() {
@@ -1935,7 +2127,8 @@ const Forecast=(()=>{
 function render(){
     const run=experiment(), r=chosen(), m=run.models[r.fold]
     const choices=run.rows.map(x=>[x.artist,artists[x.artist].name]).sort((a,b)=>a[1].localeCompare(b[1]))
-    return `<div class="toolbar"><h2>Train in your browser</h2>
+    return `${Scout.has(r.artist)?`<div class="return-list"><a href="#scout/shortlist" class="link">${icon('back')} Back to my shortlist</a></div>`:''}
+      <div class="toolbar"><h2>Train in your browser</h2>
       ${segments('panel',options(['Predict','Evaluate']),s.panel,'Model view')}</div>
       <section class="panel controls">
         <div class="filters">
@@ -1953,7 +2146,7 @@ function render(){
         <span class="hint">Fictional profiles · Each training outcome was known by week ${s.week}.</span></div>`
   }
   function focus(artist,week=36){
-    s={...defaults(),week,artist}
+    s={...defaults(),week,artist,seed:s.seed,epochs:s.epochs}
   }
   function set(k,v){
     if(k.startsWith('input')){s.changes[+k.slice(5)]=+v;return}
@@ -1982,15 +2175,229 @@ function render(){
       <code>web/learning.js · web/forecast.js</code>`
   }
   const link=()=>`forecast/${artists[chosen().artist].id}/${s.week}`
-  return {render,set,action,method,focus,link,reset:()=>{s=defaults()}}
+  return {render,set,action,method,focus,link,experiment,reset:()=>{s=defaults()}}
+})()
+
+/* Compare ordering within the same cohort. A priority score and a probability
+   answer different questions, so the only differences below are rank changes. */
+const Shortlist=(()=>{
+  const methods={blend:'Equal blend',net:'Neural net',peers:'15 neighbors'}
+  function order(rows,field,rank){
+    const sorted=rows.slice().sort((a,b)=>b[field]-a[field] || a.id-b.id)
+    sorted.forEach((r,i)=>{
+      r[rank]=i&&r[field]===sorted[i-1][field]?sorted[i-1][rank]:i+1
+    })
+    return sorted
+  }
+
+  function compare({week,rows,saved,eligible,method,ratings,run}){
+    if(!Object.hasOwn(methods,method))throw new RangeError('Unknown forecast')
+    const byId=new Map()
+    for(const f of run?.rows||[]){
+      if(f.week!==week || byId.has(f.artist))throw new RangeError('Misaligned forecasts')
+      byId.set(f.artist,f)
+    }
+    const all=rows.filter(r=>saved.has(r.artist)).map(row=>{
+      const id=row.artist
+      const valid=eligible(row)
+      const prediction=valid?byId.get(id):null
+      const reason=!valid?row.status==='Major label'?'Major recording deal':
+        row.status==='Verify'?'Verify label status':'Incomplete history':
+        !run?'Needs an earlier training week':!prediction?'No matching forecast':''
+      const manual=ratings?.get(id)
+      if(manual!==undefined&&(!Number.isInteger(manual)||manual<0||manual>100))throw new RangeError('Invalid priority')
+      const p=prediction?.[method]??null
+      if(prediction&&(!Number.isFinite(p)||p<0||p>1))throw new RangeError('Invalid probability')
+      return {id,row,valid,prediction,reason,p,manual,priority:manual??row.score,
+        mine:null,ai:null,shift:null}
+    })
+    const ranked=all.filter(r=>r.p!==null)
+    const mine=order(ranked,'priority','mine')
+    const ai=order(ranked,'p','ai')
+    for(const r of mine)r.shift=r.mine-r.ai
+    const missing=all.filter(r=>r.p===null)
+    const gaps=mine.slice().sort((a,b)=>Math.abs(b.shift)-Math.abs(a.shift)||a.mine-b.mine||a.id-b.id)
+    return {all,missing,mine,ai,gaps}
+  }
+
+  // The sample uses only information available at the observation date.
+  function sample(rows,eligible,run){
+    const queue=rows.filter(eligible).map(r=>r.artist)
+    const alternatives=run.rows.slice().sort((a,b)=>b.blend-a.blend||a.artist-b.artist)
+    return [...new Set([...queue.slice(0,8),...alternatives.map(f=>f.artist)])].slice(0,10)
+  }
+
+  function replay(board){
+    const k=Math.min(3,board.mine.length)
+    const result=order=>{
+      const picks=order.slice(0,k)
+      const known=picks.filter(x=>x.row.hit!==null)
+      return {picks,observed:known.length,hits:known.filter(x=>x.row.hit).length}
+    }
+    const mine=result(board.mine),ai=result(board.ai)
+    return {mine,ai,k,overlap:mine.picks.filter(r=>ai.picks.includes(r)).length}
+  }
+  return {compare,sample,replay,methods}
+})()
+if(typeof module!=='undefined')module.exports=Shortlist
+
+const ShortlistView=(()=>{
+  const label=id=>data.scout.artists[id].name
+  const code=id=>data.scout.artists[id].id
+  const rank=n=>n==null?'—':'#'+n
+  const note=r=>r.shift===null?r.reason:r.shift===0?'Same rank':
+    `AI puts this artist ${Math.abs(r.shift)} ${Math.abs(r.shift)===1?'place':'places'} ${r.shift>0?'higher':'lower'}`
+  const result=r=>r.row.hit===null?'Unknown':r.row.hit?'Lift':'Miss'
+  const flag=r=>tag(result(r),r.row.hit===null?'':r.row.hit?'good':'warn')
+
+  function empty(){
+    return `<section class="panel short-empty"><div>
+      <span class="eyebrow">Forecast room &nbsp; / &nbsp; A&amp;R</span>
+      <h2>Your picks vs. the model</h2>
+      <p>Star an artist in Scout to compare your listening priorities with the AI’s eight-week growth forecast. You can also start with ten fictional artists and change their scores.</p>
+      <div class="short-actions"><button class="primary" data-control="example" value="1">Try 10 artists ${icon('next')}</button>
+        <button class="secondary" data-control="tab" value="Scout">Browse artists</button></div>
+      <small>Picks and personal ratings stay in this tab.</small></div>
+      <div class="short-art">${Art.print(10)}</div></section>`
+  }
+
+  function controls(s){
+    return `<div class="short-settings">
+      ${select('week','Observation',data.scout.weeks.map(w=>[w,'Week '+w]),s.week)}
+      ${select('predictor','AI forecast',Object.entries(Shortlist.methods),s.predictor)}
+      <div class="score-presets"><span>Scoring weights</span>${segments('preset',Object.keys(data.scout.weights).map(k=>[k,k]),s.custom?'':s.preset,'Score weights')}</div>
+      <button class="link" data-control="custom" value="toggle">${s.custom?'Restore preset':'Tune weights'} ${icon('next',15)}</button></div>`
+  }
+
+  function curves(board,selected){
+    const n=board.mine.length
+    const endpoint=(r,other)=>{
+      const value=other?percent(r.p):r.priority
+      const position=other?r.ai:r.mine
+      return `<button data-control="review" data-artist-id="${r.id}" value="${r.id}" aria-pressed="${selected.id===r.id}"
+        aria-label="${label(r.id)} · ${other?'AI':'My'} rank ${position} · ${other?value:value+' points'}">
+        <small>${rank(position)}</small><span>${label(r.id)}${r.manual!==undefined&&!other?' ✎':''}</span><b>${value}</b>
+      </button>`
+    }
+    const order=new Map(board.ai.map((r,i)=>[r.id,i]))
+    const paths=board.mine.map((r,i)=>{
+      const y=i*40+20, end=order.get(r.id)*40+20
+      const d=`M0 ${y} C46 ${y} 54 ${end} 100 ${end}`
+      return `<g data-artist-id="${r.id}" class="${r.id===selected.id?'chosen':''}">
+        <path d="${d}" vector-effect="non-scaling-stroke"/>
+        ${r.id===selected.id?`<path d="${d}" vector-effect="non-scaling-stroke" class="ribbon-pulse"/>`:''}
+      </g>`
+    })
+    const i=board.mine.indexOf(selected)
+    if(i>=0)paths.push(...paths.splice(i,1))
+    return `<div class="order-labels"><span>My score <small>/ 100</small></span><span>AI chance <small>/ 8 weeks</small></span></div>
+      <div class="rank-frame scroll"><div class="rank-grid">
+        <div class="my-order">${board.mine.map(r=>endpoint(r,false)).join('')}</div>
+        <svg viewBox="0 0 100 ${40*n}" preserveAspectRatio="none" aria-hidden="true">${paths.join('')}</svg>
+        <div class="ai-order">${board.ai.map(r=>endpoint(r,true)).join('')}</div>
+      </div></div>
+      <p>${n===1?'Star another artist in Scout to compare their ranks.':'Select a name on either side to follow its line and adjust your score. Equal scores share a rank.'}</p>`
+  }
+
+  function tableView(board,selected,s){
+    const rows=board[s.order]
+    return `<div class="short-sort">${segments('order',[['mine','My rank'],['ai','AI rank'],['gaps','Biggest gaps']],s.order,'Sort artists')}</div>
+      <div class="review-table scroll">${rows.map(r=>`<button data-control="review" value="${r.id}" aria-pressed="${r.id===selected.id}">
+        <span><b>${label(r.id)}</b><small>${note(r)}</small></span>
+        <span class="short-track"><span>Me ${rank(r.mine)} <b>${r.priority}/100</b></span>
+          <i><i style="width:${r.priority}%"></i></i></span>
+        <span class="short-track"><span>AI ${rank(r.ai)} <b>${percent(r.p)}</b></span>
+          <i><i style="width:${100*r.p}%"></i></i></span>
+        ${s.outcomes?flag(r):''}
+      </button>`).join('')}</div>`
+  }
+
+  function boardView(board,selected,s){
+    if(!board.mine.length)return `<section class="panel no-ai"><span class="eyebrow">Forecast room</span>
+      <h2>${s.week===12?'Forecasts start at week 20':'No eligible forecasts at week '+s.week}</h2>
+      <p>${s.week===12?'At week 12 there are no completed eight-week outcomes to learn from.':'These saved artists need complete history and eligible recording evidence.'} Your shortlist is unchanged.</p>
+      <button class="secondary" data-control="week" value="${s.week===12?20:36}">${s.week===12?'See week 20':'See week 36'} ${icon('next')}</button></section>`
+    return `<section class="short-chart ${s.view==='lines'?'dark-chart':''}">
+      <div class="between"><h2>Your picks vs. AI</h2>
+        ${segments('view',[['lines','Rank lines'],['scores','All scores']],s.view,'Compare shortlist')}</div>
+      ${s.view==='lines'?curves(board,selected):tableView(board,selected,s)}
+    </section>`
+  }
+
+  function scores(r){
+    return `<div class="duo">
+      <div><small>My priority ${rank(r.mine)}</small><strong>${r.priority??'—'}<small> / 100</small></strong></div>
+      <div><small>AI rank ${rank(r.ai)}</small><strong>${percent(r.p)}</strong></div>
+      </div><div class="shift">${note(r)}</div>`
+  }
+
+  function detail(r,run,s,sleeve){
+    const f=r.prediction
+    const a=data.scout.artists[r.id]
+    const prompt=f?`<div class="model-votes">
+      ${['net','peers','blend'].map(key=>`<div class="${s.predictor===key?'picked':''}"><div>
+        <span>${Shortlist.methods[key]}</span><b>${percent(f[key])}</b></div>
+        <div class="track"><i style="width:${f[key]*100}%"></i></div></div>`).join('')}
+      </div><small>${run.epochs} training passes · Seed ${run.seed} · Original inputs</small>`:''
+    return `<section class="panel score-detail" id="score-detail" tabindex="-1">
+      <div class="artist-line">${sleeve(r.id)}<div><small>${a.genre} · ${a.market} · W${s.week}</small>
+        <h2>${a.name}</h2></div></div>
+      <div data-live="duo">${scores(r)}</div>
+      ${r.valid?`<div class="personal">${slider('personal'+r.id,'My score',r.priority,0,100,1,n=>n+' pts')}
+        <div data-live="score-source"><div class="between">
+          <small>${r.manual===undefined?(s.custom?'Custom weights':s.preset+' weights')+' · Drag to override':'My rating · Weighted score '+r.row.score}</small>
+          ${r.manual===undefined?'':`<button class="link" data-control="auto" value="${r.id}">Use weights</button>`}
+        </div></div></div>`:''}
+      ${prompt}
+      <div class="short-actions">
+        ${f?`<a class="primary" href="#forecast/${a.id}/${s.week}">Forecast room ${icon('arrow',16)}</a>`:''}
+        <button class="link" data-action="evidence">View dossier ${icon('next',15)}</button>
+        <button class="link" data-control="pin" value="${r.id}">Remove</button>
+      </div>
+    </section>`
+  }
+
+  function audit(board){
+    const {mine,ai,k,overlap}=Shortlist.replay(board)
+    const block=(title,list)=>`<div><h3>${title} · ${list.hits} / ${list.observed} hits</h3>
+      ${list.picks.map(r=>`<button data-control="review" value="${r.id}">${label(r.id)} ${flag(r)}</button>`).join('')}</div>`
+    return `<section class="panel short-results"><div class="between"><h2>What happened eight weeks later?</h2>
+      ${tag(overlap+' of '+k+' picks in common')}</div>
+      <div class="twins">${block('My top '+k,mine)}${block('AI top '+k,ai)}</div>
+      <p class="hint">Unknown outcomes don’t count toward the hit rate. Ties at the cutoff use artist ID. All scores shows the outcome for every forecast. Changing scores after a reveal is exploratory.</p></section>`
+  }
+
+  function render({s,board,selected,run,sleeve,card}){
+    const n=board.mine.length
+    const count=board.all.filter(r=>r.valid).length
+    return `<div class="short-heading"><div><span class="eyebrow">Forecast room · Shortlist</span>
+      <strong>${board.all.length} saved · ${n} forecast${n===1?'':'s'}</strong></div>
+      <div class="short-actions">${n?`<button class="link" data-control="outcomes" value="${s.outcomes?0:1}">${s.outcomes?'Hide results':'Reveal results'}</button>`:''}
+      <button class="secondary" data-action="scout-csv" ${!count?'disabled':''}>${icon('download')} Export shortlist</button></div>
+    </div>
+    <div class="short-pair">
+      <div data-live="rank-chart">${boardView(board,selected,s)}</div>
+      ${detail(selected,run,s,sleeve)}
+    </div>
+    <p class="hint short-caption">Your score sets listening priority. The AI estimates the chance of beating the recent median by both 20% and 1,000 listeners in at least five of the next eight weeks. Both rankings include only artists with forecasts. Personal ratings apply to one week and stay in this tab.</p>
+    ${s.outcomes&&n?`<div data-live="audit-results">${audit(board)}</div>`:''}
+    ${board.missing.length?`<section class="panel holds"><h2>Saved without forecasts</h2>
+      <p class="hint">Recording status and coverage are checked again each week. Only eligible artists export.</p>
+      ${board.missing.map(r=>`<button data-control="review" value="${r.id}" aria-pressed="${selected.id===r.id}">
+        <b>${label(r.id)}</b><span>${r.priority??'—'} / 100</span><span>${r.reason}</span></button>`).join('')}</section>`:''}
+    <details class="review-dossier" ${s.showDossier?'open':''}><summary>Artist dossier · ${label(selected.id)}</summary>
+      ${card(selected.row)}</details>`
+  }
+  return {render,controls,empty}
 })()
 
 const Scout = (() => {
   const model=data.scout, artists=model.artists
   const defaults=()=>({week:36,status:'Eligible',genre:'All',market:'All',preset:'Balanced',id:null,
-    tab:'Scout',compare:[],y:1,playing:false,page:0,weights:[...model.weights.Balanced],depth:10,custom:false,reveal:false,query:'',dist:'Any',feed:'All',early:'All'})
+    tab:'Scout',predictor:'blend',view:'lines',order:'mine',outcomes:false,showDossier:false,
+    compare:[],y:1,playing:false,page:0,weights:[...model.weights.Balanced],depth:10,custom:false,reveal:false,query:'',dist:'Any',feed:'All',early:'All'})
   let s=defaults()
-  const saved=new Set()
+  const saved=new Set(),ratings=new Map()
   const active=()=>model.frames[model.weeks.indexOf(s.week)]
   const eligible=r=>model.eligible.includes(r.status) && r.score!==null
   const distributed=r=>r.proof.some(p=>p.active && p.kind==='Distribution' && model.groups.includes(p.path.at(-1)))
@@ -2029,7 +2436,6 @@ const Scout = (() => {
   }
 
   function visible(r) {
-    if(s.tab==='Shortlist') return saved.has(r.artist)
     const a=artists[r.artist]
     if(!(a.name+' '+a.id).toLowerCase().includes(s.query.trim().toLowerCase())) return false
     const status=s.status==='Eligible'?eligible(r):s.status==='All' || r.status===s.status
@@ -2062,6 +2468,7 @@ const Scout = (() => {
   }
   function card(r) {
     const a=artists[r.artist], pinned=saved.has(r.artist)
+    const prediction=eligible(r)?Forecast.experiment(s.week)?.byId.get(r.artist):null
     const end=s.week+(s.reveal?8:0)
     const series=a.weekly.slice(s.week-12,end)
     const total=s.weights.reduce((x,y)=>x+y,0)
@@ -2080,6 +2487,11 @@ const Scout = (() => {
       <div class="between"><button class="link" data-control="reveal" value="${Number(!s.reveal)}">
         ${s.reveal?'Hide later weeks':'Reveal next 8 weeks'} ${icon('next',16)}</button>
         ${s.reveal?tag(r.hit===null?'Missing outcome':r.hit?'Sustained lift':'Missed target',r.hit?'good':''):''}</div>
+      ${prediction&&s.tab!=='Shortlist'?`<div class="ai-inset">
+        <div><small>AI growth forecast · 8 weeks</small><strong>${percent(prediction[s.predictor])}</strong></div>
+        <div><span>${Shortlist.methods[s.predictor]}</span>
+          ${pinned?`<button class="link" data-control="to-list" value="${r.artist}">See shortlist ${icon('next',15)}</button>`:
+          '<small>Shortlist to compare</small>'}</div></div>`:''}
       ${actions(r)}
       <h3>Score breakdown</h3>
       ${explain(r)}
@@ -2101,31 +2513,48 @@ const Scout = (() => {
     const page=Math.max(0,Math.min(s.page,pages-1))
     const group=filtered.slice(page*8,page*8+8)
     const chosen=group.find(x=>x.artist===s.id)||group[0]
-    const savedNow=rows.filter(r=>saved.has(r.artist) && eligible(r))
     const count=k=>rows.filter(r=>r.status===k).length
     return `<div class="counts">
       <span><b>${rows.filter(eligible).length}</b> eligible</span><span><b>${count('Verify')}</b> verify</span>
       <span><b>${count('Major label')}</b> major ties</span>
       <span><b>${rows.filter(r=>model.eligible.includes(r.status)&&r.score===null).length}</b> incomplete</span>
       <span>${artists.length} artists total</span></div>
-      ${s.tab==='Shortlist'?`<div class="between saved"><p>Rechecked at W${s.week}. Only ${savedNow.length} currently eligible picks will export.</p>
-        <button class="secondary" data-action="scout-csv" ${!savedNow.length?'disabled':''}>${icon('download')} Export shortlist</button></div>`:''}
-      ${!group.length?`<section class="panel empty-state"><h2>${s.tab==='Shortlist'?'Your shortlist is empty':'No artists match'}</h2>
-        <p>${s.tab==='Shortlist'?'Use + Shortlist on an eligible artist. Picks stay in this browser session.':'Try another market, genre or label status.'}</p>
+      ${!group.length?`<section class="panel empty-state"><h2>No artists match</h2>
+        <p>Try another market, genre or label status.</p>
         <button class="primary" data-control="clear" value="1">Browse all eligible artists</button></section>`:
-        `<div class="twins discovery"><section class="panel"><div class="between"><h2>${s.tab==='Shortlist'?'Saved artists':'Prospects'}</h2>
+        `<div class="twins discovery"><section class="panel"><div class="between"><h2>Prospects</h2>
           <small>${page*8+1}–${page*8+group.length} of ${filtered.length}</small></div>
           <div class="roster">${group.map((r,i)=>{
             const a=artists[r.artist]
-            return `<button data-control="pick" value="${r.artist}" aria-pressed="${chosen===r}">
+            return `<div class="roster-row"><button data-control="pick" value="${r.artist}" aria-pressed="${chosen===r}">
               <small>${String(page*8+i+1).padStart(2,'0')}</small>
-              <div><b>${a.name}${saved.has(r.artist)?' ★':''}</b><small>${a.genre} · ${a.market}</small>
+              <div><b>${a.name}</b><small>${a.genre} · ${a.market}</small>
                 <small>${r.status}${distributed(r)?' · Distributor tie':''}</small></div>
-              ${tiny(a)}<strong>${r.score??'—'}</strong></button>`
+              ${tiny(a)}<strong>${r.score??'—'}</strong></button>
+              <button class="quick-save" data-control="star" value="${r.artist}" aria-pressed="${saved.has(r.artist)}"
+                title="${saved.has(r.artist)?'Remove from shortlist':eligible(r)?'Add to shortlist':'Requires eligible recording status and full history'}"
+                aria-label="${saved.has(r.artist)?'Remove':'Shortlist'} ${a.name}" ${!saved.has(r.artist)&&!eligible(r)?'disabled':''}>${saved.has(r.artist)?'★':'☆'}</button></div>`
           }).join('')}</div>
           ${pager(page,pages)}
           <p class="hint">Score out of 100 · 75+ priority, 60+ review, 45+ watch. Eligibility is a separate check. An indie deal can still be exclusive.</p>
         </section>${card(chosen)}</div>`}`
+  }
+  function shortlist(){
+    const run=saved.size?Forecast.experiment(s.week):null
+    const board=Shortlist.compare({week:s.week,rows:graded(),saved,eligible,method:s.predictor,
+      ratings:ratings.get(s.week),run})
+    const selected=board.all.find(r=>r.id===s.id)||board.mine[0]||board.all[0]
+    return {s,board,run,selected,card,sleeve}
+  }
+  function openList(example=false){
+    stop()
+    if(example&&!saved.size){
+      s=defaults()
+      const ids=Shortlist.sample(graded(),eligible,Forecast.experiment(s.week))
+      for(const id of ids)saved.add(id)
+    }
+    s.tab='Shortlist'
+    s.page=0
   }
   function replay() {
     const scores=Music.replay(model,s.weights,s.depth)
@@ -2287,9 +2716,14 @@ const Scout = (() => {
 
   function render() {
     const opts=values=>values.map(x=>[x,x])
-    return `<div class="toolbar scout-menu"><h2>Artist discovery</h2>
-      ${segments('tab',[['Scout','Scout'],['Map','Map'],['Compare','Compare'],['Intake','Intake'],['Shortlist',`Shortlist (${saved.size})`],['Replay','Replay']],s.tab,'Scouting view')}</div>
-      <section class="panel controls scout-controls ${s.expand?'expanded':''} ${s.tab==='Map'?'mapping':''}">
+    const tabs=`<div class="toolbar scout-menu"><h2>Artist discovery</h2>
+      ${segments('tab',[['Scout','Scout'],['Map','Map'],['Compare','Compare'],['Intake','Intake'],['Shortlist',`Shortlist (${saved.size})`],['Replay','Replay']],s.tab,'Scouting view')}</div>`
+    if(s.tab==='Shortlist'&&!saved.size)return tabs+ShortlistView.empty()
+    const weights=s.custom&&s.tab!=='Intake'?`<div class="weights">${model.factors.map((label,i)=>slider('w'+i,label,s.weights[i],1,50,1,n=>n+' pts')).join('')}</div>
+        <p class="hint">Weights are normalized to 100%. Personal scores override the weighted score for that artist and week.</p>`:''
+    if(s.tab==='Shortlist')return tabs+`<section class="panel controls short-controls">${ShortlistView.controls(s)}${weights}</section>
+      <div data-live="prospects">${ShortlistView.render(shortlist())}</div>`
+    return tabs+`<section class="panel controls scout-controls ${s.expand?'expanded':''} ${s.tab==='Map'?'mapping':''}">
         <div class="filters">
           ${!['Replay','Map'].includes(s.tab)?select('week','Observation',model.weeks.map(x=>[x,'Week '+x]),s.week):''}
           ${['Scout','Map'].includes(s.tab)?select('status','Recording status',opts(['Eligible',...model.eligible,'Verify','Major label','All']),s.status)
@@ -2303,13 +2737,28 @@ const Scout = (() => {
         ${['Scout','Map'].includes(s.tab)?`<button class="link filter-toggle" data-control="expand" value="${s.expand?0:1}">${s.expand?'Fewer filters':'More filters'} ${icon(s.expand?'up':'next',14)}</button>`:''}
         <div class="between tuning" ${s.tab==='Intake'?'style="display:none"':''}>${segments('preset',opts(Object.keys(model.weights)),s.custom?'':s.preset,'Score weights')}
           <button class="link" data-control="custom" value="toggle">${s.custom?'Restore preset':'Tune weights'} ${icon('next',17)}</button></div>
-        ${s.custom&&s.tab!=='Intake'?`<div class="weights">${model.factors.map((label,i)=>slider('w'+i,label,s.weights[i],1,50,1,n=>n+' pts')).join('')}</div>
-        <p class="hint">Weights are normalized to 100%. Compare your mix against listener count in Replay.</p>`:''}
+        ${weights}
       </section>
       ${s.tab==='Intake'?intake():s.tab==='Replay'?replay():`<div data-live="prospects">${s.tab==='Map'?mapView():s.tab==='Compare'?compare():list()}</div>`}`
   }
   function set(k,v) {
     stop()
+    if(k==='example'){openList(true);return}
+    if(k==='to-list'){s.id=+v;openList();return}
+    if(k==='tab'&&v==='Shortlist'){s.id=saved.has(s.id)?s.id:null;s.reveal=false;openList();return}
+    if(k==='review'){s.id=+v;s.reveal=false;s.showDossier=false;return}
+    if(k==='view'||k==='order'||k==='predictor'){
+      s.id=shortlist().selected?.id
+      s[k]=v;return
+    }
+    if(k==='outcomes'){s.outcomes=!s.outcomes;return}
+    if(k==='auto'){ratings.get(s.week)?.delete(+v);s.id=+v;return}
+    if(k.startsWith('personal')){
+      const id=Number(k.slice(8))
+      if(!ratings.has(s.week))ratings.set(s.week,new Map())
+      ratings.get(s.week).set(id,Number(v))
+      s.id=id;return
+    }
     if(k==='snapshot'){const [id,week]=v.split(',').map(Number);focus(id,week,true);return}
     if(k==='expand'){s.expand=+v;return}
     if(k==='dot'){s.id=+v;s.reveal=false;return}
@@ -2327,28 +2776,48 @@ const Scout = (() => {
     if(k==='clear'){s=defaults();return}
     if(k==='custom'){s.custom=!s.custom; if(!s.custom)s.weights=[...model.weights[s.preset]];return}
     if(k==='reveal'){s.reveal=Boolean(+v);return}
-    if(k==='pin'){
-      if(saved.has(+v)) saved.delete(+v)
+    if(k==='pin'||k==='star'){
+      if(saved.has(+v)){
+        saved.delete(+v)
+        for(const map of ratings.values())map.delete(+v)
+        if(s.tab==='Shortlist'&&s.id===+v)s.id=null
+        s.reveal=false
+      }
       else if(graded().some(r=>r.artist===+v && eligible(r))) saved.add(+v)
       return
     }
     if(k==='pick'){s.id=+v;s.reveal=false;return}
-    s.id=null; s.page=0; s.reveal=false
+    if(k==='week'||k==='tab')s.outcomes=false
+    if(s.tab!=='Shortlist' || k==='tab')s.id=null
+    s.page=0; s.reveal=false;s.showDossier=false
     if(/^w\d$/.test(k)) s.weights[+k[1]]=Number(v)
     else if(k==='preset'){s.preset=v;s.weights=[...model.weights[v]];s.custom=false}
     else s[k]=['week','page','depth','y'].includes(k)?Number(v):v
   }
   function action(name,value) {
+    if(name==='evidence'){
+      s.showDossier=true
+      $('.review-dossier').open=true
+      $('#dossier').focus({preventScroll:true})
+      $('#dossier').scrollIntoView({block:'start'})
+      return
+    }
     if(name==='note')return note(+value)
     if(name==='play-map')return play()
     if(name!=='scout-csv')return
-    const lines=graded().filter(r=>saved.has(r.artist)&&eligible(r)).map(r=>{
+    const {board,run}=shortlist()
+    const lines=board.all.filter(item=>item.valid).map(item=>{
+      const {row:r,prediction:f}=item
       const a=artists[r.artist]
       return [s.week,a.id,a.name,a.genre,a.market,leads(a).map(x=>x[0]).join(" | "),age(a),r.status,distributed(r),r.score,tier(r),r.penalty,
-        ...r.pct,...s.weights,r.proof.filter(p=>p.active).map(p=>p.kind+' '+p.path.join(' > ')).join(' | ')].join(',')
+        ...r.pct,...s.weights,r.proof.filter(p=>p.active).map(p=>p.kind+' '+p.path.join(' > ')).join(' | '),
+        item.manual,item.priority,item.mine,s.predictor,item.p,item.ai,item.shift,f?.net,f?.peers,f?.blend,
+        run?.epochs,run?.seed,item.reason].join(',')
     })
     const header=['week','id','artist','genre','market','discovery','months','status','major_distribution','score','tier','deduction',
-      ...model.factors.map(x=>'percentile '+x),...model.factors.map(x=>'weight '+x),'evidence']
+      ...model.factors.map(x=>'percentile '+x),...model.factors.map(x=>'weight '+x),'evidence','manual_score','my_score','my_rank','forecast_model',
+      'growth_probability','ai_rank','places_higher_in_ai','neural_probability','neighbor_probability',
+      'blend_probability','epochs','seed','forecast_hold']
     download('scout-w'+s.week+'.csv',[header.join(','),...lines].join('\n')+'\n','text/csv')
   }
   function method() {
@@ -2356,14 +2825,19 @@ const Scout = (() => {
       <p>The three fictional groups are ${model.groups.join(', ')}. Trace effective recording agreements through parent companies. A major path overrides self-declarations. Unknown chains, gaps and conflicting independent evidence require verification. Distribution or publishing alone cannot establish recording status.</p>
       <p>Within each genre compare the first and last four weeks of a twelve-week history, repeat listeners, saves, effective market count, listening outside the biggest song and rising weeks. Repeat, saves, geographic mix and depth are fixed profile measurements in this simulation.</p>
       <p>The balanced weights are 25, 25, 15, 10, 10 and 15. The score uses percentile ranks, subtracting 18 points for concentrated traffic and 12 for an isolated peak above 2.5× the recent median. It prioritizes review and carries no probability or contractual assurance.</p>
-      <code>fieldwork/scout.py · web/music.js</code>`
+      <h3>Compare the shortlist</h3>
+      <p>Your rating replaces the weighted priority for a single artist and week. Forecast Room uses original profile measurements and its current training settings. The default averages the neural network and the outcomes of 15 similar historical artists. The first checkpoint has no training history.</p>
+      <p>Both lists rank only eligible, forecastable picks. Equal values share a rank, then artist IDs order ties. The difference counts places. Growth probabilities describe this simulation only.</p>
+      <code>fieldwork/scout.py · web/music.js · web/shortlist.js</code>`
   }
   function link(){
+    if(s.tab==='Shortlist')return 'scout/shortlist'
     if(['Map','Compare'].includes(s.tab))return 'scout/'+s.tab.toLowerCase()
     if(s.tab==='Scout'&&s.query===person(s.id)?.id)return 'scout/'+s.query+'/'+s.week
     return 'scout'
   }
-  return {render,set,action,method,focus,stop,link,reset:()=>{stop();s=defaults();saved.clear()}}
+  return {render,set,action,method,focus,stop,link,openList,has:id=>saved.has(id),dossier:open=>{s.showDossier=open},
+    reset:()=>{stop();s=defaults();saved.clear();ratings.clear()}}
 })()
 
 const Fans=(()=>{
@@ -3149,7 +3623,7 @@ function share(fragment){
   url.hash=fragment
   const file=url.protocol==='file:'
   const value=file?url.hash:url.href
-  show('Share this view',`<p>${file?'This copy is offline. This fragment opens the view when appended to the public portfolio address.':'This link opens the example with default settings. Custom weights, scenarios and decisions stay in this tab.'}</p>
+  show('Share this view',`<p>${fragment==='scout/shortlist'?'This link opens the shortlist tool. Your picks, personal scores and weights stay in this tab.':file?'This copy is offline. This fragment opens the view when appended to the public portfolio address.':'This link opens the example with default settings. Custom weights, scenarios and decisions stay in this tab.'}</p>
     <div class="share-box"><input aria-label="Link" readonly value="${escapeHTML(value)}">
       <button class="primary" data-action="copy">Copy link</button></div><p role="status"></p>`)
   $('.share-box input').select()
@@ -3242,10 +3716,13 @@ function paint() {
   const k = focus.dataset.control, value = focus.value
   const group = k && [...document.querySelectorAll(`[data-control="${k}"]`)]
   const index = group ? group.indexOf(focus) : -1
+  const top=$('.rank-frame,.review-table')?.scrollTop||0
   const pos = [...document.querySelectorAll('#lab .scroll')].map(x => x.scrollLeft)
   const move=captureMotion()
   $('#lab').innerHTML = active.render()
   move()
+  const frame=$('.rank-frame,.review-table')
+  if(frame)frame.scrollTop=top
   const shareButton=$('.crumb [data-action=share]')
   if(shareButton)shareButton.value=active.link?.()||route
   document.querySelectorAll('#lab .scroll').forEach((x,i) => x.scrollLeft = pos[i] || 0)
@@ -3265,6 +3742,10 @@ function navigate() {
   const i = projects.findIndex(p => p.id === id)
   route = i !== -1 ? id : id === 'methods' ? id : 'work'
   active = i === -1 ? null : modules[route]
+  if(id==='scout'&&code==='shortlist'){
+    Scout.openList(week==='sample')
+    jumpTo='lab'
+  }
   if(id==='scout'&&['map','compare'].includes(code)){
     Scout.set('clear',1)
     Scout.set('tab',code==='map'?'Map':'Compare')
@@ -3306,14 +3787,26 @@ function handleControl(el) {
   active.set(el.dataset.control, el.value)
   paint()
   if(['versus','case','inspect-profile','peek','cell'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
-  const anchor = {pick:'dossier',dot:'dossier',row:'recording',inspect:'permission'}[el.dataset.control]
-  if(anchor && (el.dataset.control==='inspect' || window.innerWidth<=875)) {
+  if(el.dataset.control==='to-list'||el.dataset.control==='example')$('#lab').scrollIntoView({block:'start'})
+  const anchor = {review:'score-detail',pick:'dossier',dot:'dossier',row:'recording',inspect:'permission'}[el.dataset.control]
+  if(anchor && (el.dataset.control==='inspect' || window.innerWidth<=(el.dataset.control==='review'?975:875))) {
     const section = document.getElementById(anchor)
     section?.focus({preventScroll:true})
     section?.scrollIntoView({block:'start'})
   }
 }
 
+// Highlight both endpoints without moving the current selection or the slider.
+for(const event of ['pointerover','pointerout','focusin','focusout']){
+  document.addEventListener(event,e=>{
+    const button=e.target.closest?.('button[data-artist-id]')
+    if(!button||button.contains(e.relatedTarget))return
+    const on=event==='pointerover'||event==='focusin'
+    for(const el of document.querySelectorAll(`.rank-grid [data-artist-id="${button.dataset.artistId}"]`)){
+      el.classList.toggle('hover-pick',on)
+    }
+  })
+}
 document.addEventListener('click', e => {
   if(e.target.closest('.directory a'))dialog.close()
   const artist = e.target.closest('a[data-artist]')
@@ -3383,6 +3876,9 @@ WHERE period = 12;</pre>`)
     default: active?.action?.(el.dataset.action, el.value)
   }
 })
+document.addEventListener('toggle',e=>{
+  if(e.target.matches('.review-dossier')&&e.target.isConnected)Scout.dossier(e.target.open)
+},true)
 document.addEventListener('change', e => {
   if (e.target.matches('select[data-control],input[type=range][data-control]')) handleControl(e.target)
 })
@@ -3405,7 +3901,14 @@ document.addEventListener('input', e => {
   el.closest('label').querySelector('output').value = next.getAttribute('aria-valuetext')
   for (const area of tmp.querySelectorAll('[data-live]')) {
     const old = document.querySelector(`[data-live="${area.dataset.live}"]`)
-    if (old) old.innerHTML = area.innerHTML
+    if (old && !old.contains(el)){
+      const parent=area.parentElement.closest('[data-live]')
+      if(parent&&!document.querySelector(`[data-live="${parent.dataset.live}"]`)?.contains(el))continue
+      const scroller=old.querySelector('.rank-frame,.review-table')
+      const top=scroller?.scrollTop||0
+      old.innerHTML=area.innerHTML
+      if(top)old.querySelector('.rank-frame,.review-table').scrollTop=top
+    }
   }
 })
 dialog.addEventListener('click', e => {

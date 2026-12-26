@@ -1,6 +1,6 @@
 # Fieldwork · Music and data engineering
 
-**[Try all 11 projects in your browser](https://keitungleung.github.io/selected-projects/)** · [A&R discovery map](https://keitungleung.github.io/selected-projects/#scout/map) · [Forecast room](https://keitungleung.github.io/selected-projects/#forecast) · [Engineering guide](docs/engineering.md)
+**[Try all 11 projects in your browser](https://keitungleung.github.io/selected-projects/)** · [My picks vs. AI](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample) · [A&R discovery map](https://keitungleung.github.io/selected-projects/#scout/map) · [Forecast room](https://keitungleung.github.io/selected-projects/#forecast) · [Engineering guide](docs/engineering.md)
 
 If I had ten listening slots this week, which artists would I put in them? I want to hear who is gaining a repeat audience. I also want to know whether an artist has a recording agreement, a distributor, or a gap in the paperwork.
 
@@ -18,6 +18,12 @@ Open any card or use **All 11** to switch projects. Share individual views from 
 4. **Replay.** Freeze the top ten at four checkpoints and reveal eight later weeks. The score wins the latest round 9 to 3 against audience size, but loses the first two. [Inspect every denominator](docs/scout.md).
 
 ![Changing A&R scoring weights rearranges the prospect list and contribution bars](docs/images/ranking.gif)
+
+## Compare your picks with AI
+
+[Try ten fictional artists](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample) or star your own picks in A&R radar. Follow the lines from your priority ranking to the AI’s growth ranking. Move **My score** to override a weighted score, switch the model or sort **All scores** by the largest disagreements. Reveal the following eight weeks to compare the top three from each list.
+
+[![Two ranked lists linked by artist, with the selected artist’s personal score and model forecasts](docs/images/shortlist.png)](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample)
 
 ## Forecast room
 

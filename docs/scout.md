@@ -16,6 +16,21 @@ The [discovery map](https://keitungleung.github.io/selected-projects/#scout/map)
 
 A profile link preserves the artist ID and checkpoint. A brief includes the current weights and the visible filings. Shortlists and weight changes stay in the browser tab. The [forecast experiment](forecast.md) estimates future growth independently from the scouting score.
 
+## Compare listening priority with predicted growth
+
+Star artists in the roster and open **Shortlist**. For a worked example, [open the ten-artist comparison](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample). It starts with the eight highest balanced scores at week 36 and fills two more places in descending order of the default blend, skipping duplicates. The sample leaves an existing shortlist intact.
+
+In this example, Yori Velune ranks first for listening priority and tenth for forecast growth. The weighted score is 79 out of 100. The neural network gives a 37.5% chance of sustained growth, while 3 of the 15 nearest earlier artists achieved it. The equal blend is 28.8% using unrounded probabilities. Comparing their positions puts the difference at nine places.
+
+- **My score** lets you replace the weighted priority from 0 to 100 for one artist at one checkpoint. **Use weights** restores the formula. Removing an artist clears their personal ratings. Picks and ratings stay in memory for this tab.
+- **AI forecast** selects the neural network, neighboring artists or their equal blend. The comparison reuses Forecast Room’s training settings and original observations. What-if edits remain separate. Week 12 has no earlier training outcomes.
+- **Rank lines** compares all saved artists with a forecast for the selected week. Equal values share a rank and ties display in artist ID order. **All scores** sorts by either ranking or the absolute rank difference. Artists without a forecast remain visible with a reason.
+- **Reveal results** compares up to three selections per side with the same eight-week success criterion as Replay. Missing follow-up stays ungraded. Artist ID breaks a tie at the last slot. Editing priorities after looking at outcomes makes this a retrospective exercise.
+
+The CSV keeps the weighted score, optional manual score, effective priority, ranks, model settings, all three forecast probabilities on a 0–1 scale and any reason a forecast is unavailable. A positive rank change means AI ranks the artist higher. Only currently eligible artists export. Sharing the tool does not share individual ratings.
+
+[Ranking logic](../web/shortlist.js) · [Comparison view](../web/shortlist-view.js) · [Tests](../tests/shortlist.test.cjs)
+
 ![The A&R radar reranks artists under balanced, growth and loyalty weights](images/ranking.gif)
 
 ## Find leads before ranking them
