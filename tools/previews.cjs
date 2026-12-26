@@ -9,22 +9,31 @@ const output = resolve(__dirname,'../docs/images')
 const home = pathToFileURL(resolve(__dirname,'../index.html')).href
 
 async function capture(browser, temp) {
-  const page = await browser.newPage({viewport:{width:1440,height:1300},offline:true,reducedMotion:'reduce'})
+  const page = await browser.newPage({viewport:{width:1440,height:2100},offline:true,reducedMotion:'reduce'})
   await page.goto(home)
   await page.locator('.gallery').waitFor()
   const bottom = async selector => page.locator(selector).first().evaluate(el=>el.getBoundingClientRect().bottom)
   await page.screenshot({path:join(output,'fieldwork.png'),
     clip:{ x:0,y:0,width:1440,height:Math.ceil(await bottom('.gallery'))+40 }})
-  await page.setViewportSize({width:1200,height:1450})
-  for (const id of ['ledger','resale','signals','compiler']) {
+  await page.setViewportSize({width:1200,height:2450})
+  for (const id of ['scout','fans','deal','tour','identity','sync','ledger','resale','signals','compiler']) {
     await page.goto(home+'#'+id)
     await page.locator('.stamp').waitFor()
     const frame = async path=>{
       const top = Math.floor((await page.locator('#lab').boundingBox()).y)
-      const height = Math.ceil(await bottom('.twins'))-top
+      const height = Math.ceil(await bottom(id==='sync'?'#permission':'.twins'))-top
       await page.screenshot({path,clip:{x:36,y:top,width:1128,height}})
     }
-    if (id==='ledger') {
+    if (id==='scout') {
+      await frame(join(output,'scout.png'))
+      for(const [i,value] of ['Balanced','Early growth','Loyal fans'].entries()) {
+        await page.locator(`[data-control=preset][value="${value}"]`).click()
+        await page.mouse.move(2,2)
+        const top = Math.floor((await page.locator('.tuning').boundingBox()).y)-15
+        const end = Math.ceil(await bottom('.roster'))+8
+        await page.screenshot({path:join(temp,`scout${i}.png`),clip:{x:36,y:top,width:1128,height:end-top}})
+      }
+    } else if (id==='ledger') {
       for (let i=0; i<3; i++) {
         await page.locator(`[data-control=stage][value="${i}"]`).click()
         await page.mouse.move(2,2)
@@ -43,9 +52,11 @@ async function capture(browser, temp) {
   const browser = await chromium.launch({channel:'chrome',headless:true})
   try {
     await capture(browser,temp)
-    execFileSync('ffmpeg',['-v','error','-y','-framerate','1/3','-i',join(temp,'stage%d.png'),
+    for (const [pattern,file] of [['stage','close'],['scout','ranking']]) {
+      execFileSync('ffmpeg',['-v','error','-y','-framerate','1/3','-i',join(temp,pattern+'%d.png'),
       '-filter_complex','split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=none',
-      '-loop','0',join(output,'close.gif')])
+      '-loop','0',join(output,file+'.gif')])
+    }
   } finally {
     await browser.close()
     rmSync(temp,{recursive:true,force:true})

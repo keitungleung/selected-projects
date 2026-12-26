@@ -1,0 +1,13 @@
+.tour-toolbar .picker {width:min(345px,100%)}
+.tour-rules .picker {margin-top:16px}
+.tour-rules .slider {margin-top:17px}
+.tour-rules .segments {width:100%}
+.tour-required {font-size:14px; font-weight:500; margin-bottom:6px}
+.tour-map {width:100%; height:auto; display:block; border-radius:7px; margin:17px 0}
+.tour-place {font-size:17px; font-weight:600; letter-spacing:-.025em; fill:#193d31;
+  stroke:#eef0df; stroke-width:5px; stroke-linejoin:round; paint-order:stroke fill}
+.tour-compare {font-size:15px; font-variant-numeric:tabular-nums}
+@media (max-width:650px){
+  .tour-place {font-size:19px}
+  #itinerary .wide td {font-size:12px}
+}

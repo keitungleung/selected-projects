@@ -6,13 +6,19 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from . import ledger, site, study
+from . import ledger, scout, site, study
 
 
 def main():
     cli = argparse.ArgumentParser(description="Build or inspect the synthetic Fieldwork projects.")
     tasks = cli.add_subparsers(required=True, dest="task")
-    tasks.add_parser("study", help="Repeat both chronological evaluations across ten seeds")
+    discover = tasks.add_parser("scout", help="Print label evidence, rankings and replay by checkpoint")
+    discover.add_argument("--seed", type=int, default=41)
+    discover.add_argument("--week", type=int, choices=scout.WEEKS, default=36)
+    discover.add_argument("--preset", choices=tuple(scout.WEIGHTS), default="Balanced")
+    discover.add_argument("--self-released", action="store_true")
+    discover.add_argument("--limit", type=int, default=10)
+    tasks.add_parser("study", help="Repeat three chronological evaluations across ten seeds")
     build = tasks.add_parser("build", help="Regenerate the standalone portfolio")
     build.add_argument("--check", action="store_true", help="Fail on an out-of-date artifact")
     report = tasks.add_parser("report", help="Print evaluation and reconciliation results as JSON")
@@ -22,7 +28,20 @@ def main():
     warehouse.add_argument("--seed", type=int, default=41)
     args = cli.parse_args()
 
-    if args.task == "warehouse":
+    if args.task == "scout":
+        if args.limit < 1:
+            cli.error("Choose a positive shortlist size")
+        model = scout.build(args.seed)
+        rows = model["frames"][scout.WEEKS.index(args.week)]
+        if args.self_released:
+            rows = [r for r in rows if r["status"] == "Self-released"]
+        ranking = scout.ranked(rows, args.preset)
+        picks = [dict(name=model["artists"][r["artist"]]["name"], status=r["status"],
+                      score=scout.points(r, scout.WEIGHTS[args.preset]), evidence=r["proof"],
+                      percentiles=r["pct"], penalty=r["penalty"]) for r in ranking[:args.limit]]
+        print(json.dumps(dict(week=args.week, weights=dict(zip(scout.FACTORS, scout.WEIGHTS[args.preset])),
+                              picks=picks, replay=scout.benchmark(rows, args.preset, args.limit)), indent=2))
+    elif args.task == "warehouse":
         args.file.touch(exist_ok=False)
         with closing(sqlite3.connect(args.file)) as db:
             ledger.warehouse(db, args.seed)

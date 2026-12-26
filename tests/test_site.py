@@ -43,7 +43,7 @@ class PublicationTests(unittest.TestCase):
             self.assertIn(directive, page.policies[0])
         self.assertNotRegex(self.html, r"(?i)https?://(?!www\.w3\.org/2000/svg)")
         self.assertNotRegex(self.html, r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|indexedDB)\b")
-        self.assertLess(len(self.html.encode()), 800_000)
+        self.assertLess(len(self.html.encode()), 1_700_000)
 
     def test_data_cannot_end_the_script_tag(self):
         sample = {"example": "</script><img src='remote'>"}

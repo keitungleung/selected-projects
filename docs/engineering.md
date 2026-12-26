@@ -5,13 +5,19 @@ The repository has two entry points. Readers can open [the single HTML file](../
 ## Data flow
 
 ```text
-                  ┌── statement generator → SQLite views → three closes ─┐
-recording IDs ────┤                                                       │
-                  └── listening history → score → later outcomes ──────────┼→ cited claims
-                                                                          │
-machine IDs ───────── sale history → wear fit → calibration → test ────────┘
+provider IDs → crosswalk → artist profiles → recording status → ranking
+                               ├── blocked experiments → campaign lift
+                               ├── venue holds → optimal tour
+                               └── generated receipts → deal simulation
 
-       outputs + claims + local UI sources → index.html → browser controls
+song IDs → master versions → metadata review → clearance graph
+         ├── statement generator → SQLite views → three closes
+         └── listening history → alerts → later outcomes
+
+machine IDs → sale history → wear fit → calibration → test
+
+ledger + listening + pricing results → cited claims → context compiler
+all project data + local UI sources → index.html → browser controls
 ```
 
 [The builder](../fieldwork/site.py) embeds a JSON snapshot, a stylesheet and an explicit list of JavaScript files. It escapes markup delimiters in the data. The page requests no external resources and the content policy disables connections and form submission. Navigation stays in the URL fragment. State lives in memory. Downloads are local blobs initiated by the reader.
@@ -20,13 +26,19 @@ The source of the page shell is [web/index.html](../web/index.html). Edit the so
 
 | Boundary | Build-time responsibility | Browser responsibility |
 | --- | --- | --- |
+| [Scouting](../fieldwork/scout.py) | Resolve three feeds, apply dated affiliation rules and rank features by genre | Reweight scores, replay later outcomes and export approved prospects |
+| [Campaigns](../fieldwork/fans.py) | Simulate retention milestones and reference estimates for each artist | Standardize audience mix, compute intervals and change campaign assumptions |
+| [Shows](../web/tour.js) | Package venue calendars and opening draw | Optimize exact dates, compare greedy routing and export a travel schedule |
+| [Offers](../web/deal.js) | Generate artist receipts independently of listening counts | Recompute 400 paths, test a counteroffer and export the monthly waterfall |
+| [Identity](../fieldwork/identity.py) | Index titles, credits and IDs, then score candidate versions | Change decision thresholds, adjudicate rows and audit false positives |
+| [Permissions](../fieldwork/rights.py) | Build grants, ownership shares and sampled dependencies | Traverse the graph and recheck every version against a proposed use |
 | [Catalog](../fieldwork/catalog.py) | Stable recording IDs, fictional artists, service names and shares | Link the same entity across two independent series |
 | [Ledger](../fieldwork/ledger.py) | Reconcile each arrival, preserve disputed variants, gate publication | Inspect individual lines, allocate signed cents and export CSV |
 | [Resale](../fieldwork/resale.py) | Fit depreciation, select peers, calibrate ranges and replay later sales | Change reserve, freight, repairs and valuation basis |
 | [Signals](../fieldwork/signals.py) | Generate histories, score prefixes and hold back future outcomes | Rank tracks, reveal later weeks and examine the precision–recall tradeoff |
 | [Claims](../fieldwork/briefs.py) | Convert canonical results into versioned statements | Apply audience rules, select a packet and export cited text |
 
-The browser switches between precomputed model results. It recomputes the bid ceiling, allocations, track rankings and claim selection locally. Changing a slider never retrains the underlying estimator. The claim library uses the fixed evaluation results so that a reference remains reproducible after a visitor has explored a different scenario.
+Python computes historical features and evaluation snapshots. The browser runs scenario calculations, matching decisions, exact tour search and graph checks locally. The two artist populations are separate. The discovery roster represents prospective acts. The statement catalog represents existing releases. The claim library uses the fixed evaluation results so that a reference remains reproducible after a visitor has explored a different scenario.
 
 ## Contracts worth checking
 
@@ -34,7 +46,7 @@ The browser switches between precomputed model results. It recomputes the bid ce
 - Resale amounts are whole simulated dollars. A missing price propagates through the entire bid calculation. Calibration and test periods never overlap.
 - Listening scores use hundredths of a multiple. Weeks are one-based in the UI. A missing history and a missing future label have different effects.
 - The brief counts UTF-8 bytes including line endings. The offline fixture simulates access decisions with invented text. It contains no protected documents or inference service.
-- The public build has a fixed seed of 41. Other seeds are available through `report` and `warehouse`. The [study](experiments.md) varies the sample while preserving the evaluation protocol.
+- The public build has a fixed seed of 41. Other seeds are available through `scout`, `report` and `warehouse`. The [study](experiments.md) varies the sample while preserving the evaluation protocol.
 
 ## Run the checks
 
@@ -43,7 +55,7 @@ Use Python 3.10+ with SQLite window functions and Node.js 18+. No packages are n
 ```sh
 python3 -m fieldwork build --check
 python3 -m unittest -v
-node --test tests/engine.test.cjs
+node --test tests/*.test.cjs
 node auction-desk/check.cjs
 python3 -m fieldwork study
 ```
@@ -52,7 +64,7 @@ python3 -m fieldwork study
 
 ## Optional browser verification
 
-The only optional test dependency is `playwright-core`. Use an installed Chrome browser. The preview generator also uses FFmpeg to package three browser states into the nine-second GIF.
+The only optional test dependency is `playwright-core`. Use an installed Chrome browser. The preview generator also uses FFmpeg to turn three states each of the A&R radar and the ledger into two nine-second GIFs.
 
 ```sh
 npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.66.1
@@ -60,7 +72,7 @@ make browser
 node tools/previews.cjs
 ```
 
-The [integration suite](../tests/browser.cjs) opens a fresh offline context at 320, 375, 768, 1024, 1440 and 1920 pixels. It checks navigation, keyboard changes, modal dialogs, CSV and text downloads, recording identity across views and unexpected requests. The [preview generator](../tools/previews.cjs) captures the rendered work. Font rendering and screenshot bytes can vary by platform.
+The [integration suite](../tests/browser.cjs) opens a fresh offline context at 320, 375, 768, 1024, 1440 and 1920 pixels. It checks navigation, keyboard changes, modal dialogs, CSV and text downloads, recording identity across views artist handoffs, shortlist exclusions, missing routes, changes to grants and unexpected requests. The [preview generator](../tools/previews.cjs) captures the rendered work. Font rendering and screenshot bytes can vary by platform.
 
 ## Keep the publication self-contained
 

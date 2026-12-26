@@ -56,7 +56,7 @@ const Signals = (() => {
           ${plot([{ys:grid.map(d=>d.precision===null?null:Math.round(100*d.precision)),color:'#306948'},
             {ys:grid.map(d=>d.recall===null?null:Math.round(100*d.recall)),color:'#8053ae'}],
             model.thresholds.map((t,i)=>i%4?'':(t/100).toFixed(1)+'×'),
-            {label:'Precision and recall in percent across alert thresholds',height:200})}
+            {rate:true,label:'Precision and recall in percent across alert thresholds',height:200})}
           <small>Threshold multiple · rates in percent</small></div>
           <div><h3>How many alerts would you review?</h3>
             <p>${stats.tp+stats.fp} track-weeks crossed the rule among ${num(stats.tp+stats.fp+stats.tn+stats.fn)} complete observations. The outcome requires three of the next four weeks to beat both benchmarks by 60%.</p>

@@ -1,6 +1,6 @@
 """Sensitivity to the simulated sample. One complete chronological replay per seed."""
 
-from . import resale, signals
+from . import resale, scout, signals
 
 SEEDS = range(41, 51)
 
@@ -10,8 +10,14 @@ def trial(seed):
     alerts = signals.build(seed)
     index = alerts["thresholds"].index(alerts["frozen"])
     adjusted, raw = (alerts["results"][mode][index] for mode in ("adjusted", "raw"))
+    roster = scout.build(seed)
+    snapshots = [scout.benchmark(frame) for frame in roster["frames"]]
+    discovery = {method: {key: sum(r[method][key] for r in snapshots)
+                          for key in ("hits", "known", "total")}
+                 for method in ("model", "size")}
     return {
         "seed": seed,
+        "discovery": discovery,
         "priced": sales["priced"],
         "matched_mae": sales["raw_match_mae"],
         "adjusted_mae": sales["mae"],

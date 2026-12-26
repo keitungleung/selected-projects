@@ -1,4 +1,5 @@
-const modules = { ledger:Payments, resale:Resale, signals:Signals, compiler:Compiler }
+const modules = { scout:Scout, fans:Fans, tour:Tour, deal:Deal, identity:Identity, sync:Sync,
+  ledger:Payments, resale:Resale, signals:Signals, compiler:Compiler }
 const main = $('#main')
 const dialog = $('#modal')
 const wordmark = `<a class="brand" href="#work" aria-label="Fieldwork home">
@@ -10,11 +11,17 @@ let active
 let jumpTo
 
 function home() {
+  const lead=projects[0]
   return `<section class="intro"><h1>Selected <em>work.</em></h1>
-    <p>Four interactive projects in data engineering, modeling, and AI. Built from scratch with entirely fictional data.</p></section>
-    <div class="gallery">${projects.map((p,i) => `<a class="piece" href="#${p.id}">
-      <div class="poster">${Art.print(i)}</div>
-      <div class="piece-head"><h2>${p.name}</h2>${icon('arrow',27)}</div>
+    <p>Ten working systems for music discovery, rights, touring, and more. Explore the decisions behind each one with fictional data.</p></section>
+    <a href="#scout" class="feature piece"><div class="feature-text">
+      <span class="eyebrow">01 &nbsp; / &nbsp; Artist discovery</span>
+      <h2>A&amp;R radar</h2><p>${lead.description}</p>
+      <span class="primary">Scout ${data.scout.artists.length} artists ${icon('next')}</span></div>
+      <div class="cover">${Art.print(0)}</div></a>
+    <div class="gallery">${projects.slice(1).map((p,i) => `<a class="piece" href="#${p.id}">
+      <div class="poster">${Art.print(i+1)}</div>
+      <div class="piece-head"><h2>${p.name}</h2>${icon('arrow',24)}</div>
       <div class="discipline">${p.field}<b>/</b>${p.tech}</div>
       <p>${p.description}</p></a>`).join('')}</div>`
 }
@@ -26,7 +33,7 @@ function methods() {
       <a class="method-pic" href="#${p.id}">${Art.print(i)}<h2>${p.name} ${icon('arrow',22)}</h2></a>
       <div><span class="eyebrow">${p.scale} / ${p.tech}</span>${modules[p.id].method()}</div>
     </article>`).join('')}</div>
-    <section class="panel"><h2>Reproduce the results</h2><p>All four projects share one deterministic build. The single HTML file works offline. The repository includes the generators, SQL views, model evaluation and tests.</p><button class="primary" data-action="run">${icon('run')} Run locally</button></section>`
+    <section class="panel"><h2>Reproduce the results</h2><p>All ten projects share one deterministic build. The single HTML file works offline. The repository includes the generators, SQL views, model evaluation and tests.</p><button class="primary" data-action="run">${icon('run')} Run locally</button></section>`
 }
 
 function card(p, i) {
@@ -34,7 +41,7 @@ function card(p, i) {
   return `<div class="crumb"><a href="#work">${icon('back')} All work</a>
     <div><button class="plain" data-action="method">${icon('notes')} Method</button>
     <button class="plain" data-action="reset">${icon('reset')} Reset</button></div></div>
-    <div class="project-head"><div><div class="eyebrow">0${i+1} &nbsp; / &nbsp; ${p.field}</div>
+    <div class="project-head"><div><div class="eyebrow">${String(i+1).padStart(2,"0")} &nbsp; / &nbsp; ${p.field}</div>
       <h1>${p.name}</h1><p>${p.question}</p></div>
       <div class="stamp">${Art.print(i)}</div>
     </div>
@@ -97,9 +104,19 @@ function handleControl(el) {
   if (!active) return
   active.set(el.dataset.control, el.value)
   paint()
+  const anchor = {pick:'dossier',row:'recording',inspect:'permission'}[el.dataset.control]
+  if(anchor && (el.dataset.control==='inspect' || window.innerWidth<=875)) {
+    const section = document.getElementById(anchor)
+    section?.focus({preventScroll:true})
+    section?.scrollIntoView({block:'start'})
+  }
 }
 
 document.addEventListener('click', e => {
+  const artist = e.target.closest('a[data-artist]')
+  if (artist) modules[artist.hash.slice(1)].focus(Number(artist.dataset.artist))
+  const master = e.target.closest('a[data-master]')
+  if (master) Sync.focus(master.dataset.master)
   const source = e.target.closest('a[data-source]')
   if (source && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
     const id = source.dataset.source
@@ -127,11 +144,12 @@ document.addEventListener('click', e => {
     case 'run':
       show('Run locally', `<p>This file already works offline. No account, network or packages are needed.</p>
         <h3>From the repository root</h3><p>Use Python 3.10+ for the models and Node.js 18+ for the JavaScript checks.</p>
-        <pre>python3 -m fieldwork report
+        <pre>python3 -m fieldwork scout --limit 10
+python3 -m fieldwork report
 python3 -m fieldwork study
 python3 -m fieldwork build
 python3 -m unittest -v
-node --test tests/engine.test.cjs
+node --test tests/*.test.cjs
 node auction-desk/check.cjs</pre>
         <h3>Inspect the warehouse</h3><p>Write a fresh SQLite file and query the close by service.</p>
         <pre>python3 -m fieldwork warehouse sample.db</pre>
@@ -146,11 +164,18 @@ WHERE period = 12;</pre>`)
   }
 })
 document.addEventListener('change', e => {
-  if (e.target.matches('select[data-control],input[data-control]')) handleControl(e.target)
+  if (e.target.matches('select[data-control],input[type=range][data-control]')) handleControl(e.target)
 })
 // Keep the original thumb under the pointer until release.
 document.addEventListener('input', e => {
-  if (!active || !e.target.matches('input[type="range"]')) return
+  if (!active) return
+  if (e.target.matches('input[type="search"]')) {
+    const pos=e.target.selectionStart
+    handleControl(e.target)
+    document.querySelector('input[type="search"]')?.setSelectionRange(pos,pos)
+    return
+  }
+  if (!e.target.matches('input[type="range"]')) return
   const el = e.target
   active.set(el.dataset.control, el.value)
   const tmp = document.createElement('div')

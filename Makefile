@@ -7,7 +7,7 @@ build:
 check:
 	$(PYTHON) -B -m fieldwork build --check
 	$(PYTHON) -B -m unittest -v
-	node --test tests/engine.test.cjs
+	node --test tests/*.test.cjs
 	node auction-desk/check.cjs
 
 study:

@@ -1,0 +1,87 @@
+# A&R radar · Who gets the next listen?
+
+Yori Velune ranks first at week 36 with **79 out of 100**. The audience grew 71%, 51% of listeners return, and one market accounts for 84% of listeners. I would listen to the next release and check demand elsewhere before making a larger commitment.
+
+The more important fact is five rows down in the dossier. At week 20 the artist was still on a major recording agreement. A score cannot answer whether an artist is available.
+
+![The A&R radar reranks artists under balanced, growth and loyalty weights](images/ranking.gif)
+
+## Find leads before ranking them
+
+Three simulated feeds represent distinct discovery routes. A release feed surfaces a first credit, a venue bill surfaces an opening act, and local charts surface regional traction. In **Intake**, select any source to jump to eligible artists it contributed.
+
+| Source | Distinct artists | Exclusive to that source |
+| --- | ---: | ---: |
+| Release feed | 144 | 25 |
+| Venue bills | 144 | 24 |
+| Local charts | 144 | 29 |
+
+By week 36 the system has seen 524 deliveries. The [intake stage](../fieldwork/intake.py) removes 74 duplicate observations and holds 18 names without verified identity mappings. The remaining 432 appearances map to 240 artists. A local artist code belongs to one provider. A shared stage name alone never joins two profiles.
+
+The simulation begins with one identifiable appearance per act by week 12. Additional sources arrive over time. It tests deduplication and screening within the supplied pool. It cannot estimate how many promising artists never appeared on any feed.
+
+## Separate evidence from eligibility
+
+The three major groups are invented. A recording filing can point to a group, an imprint, or an independent company. The [ownership resolver](../fieldwork/scout.py) walks that chain using both effective weeks and the date each event became visible. An acquisition can change eligibility. Unknown parents, cycles, conflicting independent evidence and missing links require review.
+
+| Evidence at week 36 | Count | Decision |
+| --- | ---: | --- |
+| Current self-release declaration | 80 | Consider for direct scouting |
+| Independent recording label | 40 | Research term and options before approaching |
+| Active recording agreement reaching a major | 60 | Exclude from the prospect list |
+| Unresolved or absent recording evidence | 60 | Hold for verification |
+
+Four of the 120 non-major candidates have a gap in their twelve-week history. That leaves **116 scored prospects**. The **Self-released** filter narrows the queue to current declarations. The **Major distribution** filter lets a scout inspect or exclude those relationships separately. A distribution or publishing credit alone leaves recording status unresolved.
+
+Try saving Yori Velune, then switch the shortlist to week 20. The agreement was active from week 3 through 20. The self-release declaration became effective in week 21 and was filed in week 23. Weeks 21 and 22 are unknown. The saved artist stays visible at the earlier checkpoint but cannot be exported as eligible.
+
+## Score artists relative to genre peers
+
+At each cutoff, compare each factor against all complete histories in the same genre. The percentile counts lower values plus half of equal values, divided by the group size. Percentiles are rounded to integers. A label filter never changes the underlying peer distribution.
+
+| Factor | Measurement | Default weight | Yori’s percentile |
+| --- | --- | ---: | ---: |
+| Momentum | Last four-week median vs. first four of twelve | 25 | 91 |
+| Repeat fans | Returning listener share | 25 | 92 |
+| Save rate | Saves per listener | 15 | 73 |
+| Market reach | Inverse sum of squared market shares | 10 | 9 |
+| Track depth | Listening outside the biggest recording | 10 | 87 |
+| Consistency | Week-to-week increases out of eleven | 15 | 82 |
+
+The weighted mean is 78.6, which rounds to 79. Concentrated traffic at or above 40% costs 18 points. A weekly peak above 2.5 times the recent median costs 12 points. The score floors at zero. Neither flag proves manipulation. In this fixture audience mix, saves, repeat share, concentration and track depth are fixed profile measurements. Listening counts and recording evidence change over time.
+
+| Score | Review priority |
+| --- | --- |
+| 75–100 | Priority listen |
+| 60–74 | Review |
+| 45–59 | Watch |
+| 0–44 | Monitor |
+
+Use **Tune weights** to change all six priorities. The system normalizes their total. The **Loyal fans** preset moves Yori to 82. Scores rank scouting attention. A score of 79 does not imply a 79% chance of success.
+
+## Test the decision before seeing the outcome
+
+For each checkpoint, rank the entire eligible pool twice, once by score and once by latest weekly listeners. Lock the top ten before inspecting future data. A hit requires at least five of the next eight weeks to exceed the prior four-week median by at least 20% and 1,000 listeners. If any future week is missing, mark that pick ungraded. Do not substitute another artist.
+
+| Checkpoint | Eligible pool | Score hits / known | Audience hits / known |
+| --- | ---: | ---: | ---: |
+| W12 | 149 | 5 / 10 | 7 / 10 |
+| W20 | 152 | 5 / 9 | 6 / 8 |
+| W28 | 113 | 3 / 10 | 3 / 10 |
+| W36 | 116 | 9 / 10 | 3 / 10 |
+| All | | 22 / 39 | 19 / 38 |
+
+The latest result alone would exaggerate the advantage. [Ten independent seeds](experiments.md) give a more modest separation. This experiment measures subsequent audience growth. It has no information about artistic merit, contract availability beyond the filings, or actual signing outcomes.
+
+## Reproduce and follow a lead
+
+```sh
+python3 -m fieldwork scout --week 36 --limit 10
+python3 -m fieldwork scout --self-released --preset "Loyal fans" --limit 5
+python3 -m unittest tests.test_music -v
+node --test tests/music.test.cjs
+```
+
+The CLI emits ranked identities, evidence paths, weights, percentiles and a replay. In the browser, a saved list lives only in the current tab. Export its eligible picks with their input weights and evidence. From the dossier, follow the same artist into [fan retention](fans.md), [tour planning](tour.md) or [deal terms](deal.md).
+
+[Full workbench image](images/scout.png) · [Back to Fieldwork](../README.md)

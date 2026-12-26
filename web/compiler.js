@@ -1,7 +1,7 @@
 const Compiler = (() => {
   const defaults = () => ({ audience:'public', topic:'all', budget:360, revoke:'none' })
   let s = defaults()
-  const sources = projects.slice(0,3)
+  const sources = projects.filter(p=>['ledger','resale','signals'].includes(p.id))
   const options = [...new Set(data.notes.filter(n=>n.access==='public').map(n=>n.id))]
     .filter(id=>!data.notes.some(n=>n.id===id && n.access==='withdrawn'))
 

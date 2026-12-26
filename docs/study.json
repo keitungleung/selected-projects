@@ -1,6 +1,18 @@
 [
   {
     "seed": 41,
+    "discovery": {
+      "model": {
+        "hits": 22,
+        "known": 39,
+        "total": 40
+      },
+      "size": {
+        "hits": 19,
+        "known": 38,
+        "total": 40
+      }
+    },
     "priced": 1251,
     "matched_mae": 4698.48,
     "adjusted_mae": 4487.11,
@@ -13,6 +25,18 @@
   },
   {
     "seed": 42,
+    "discovery": {
+      "model": {
+        "hits": 17,
+        "known": 40,
+        "total": 40
+      },
+      "size": {
+        "hits": 16,
+        "known": 38,
+        "total": 40
+      }
+    },
     "priced": 1267,
     "matched_mae": 4819.57,
     "adjusted_mae": 4643.55,
@@ -25,6 +49,18 @@
   },
   {
     "seed": 43,
+    "discovery": {
+      "model": {
+        "hits": 20,
+        "known": 39,
+        "total": 40
+      },
+      "size": {
+        "hits": 20,
+        "known": 38,
+        "total": 40
+      }
+    },
     "priced": 1296,
     "matched_mae": 4595.1,
     "adjusted_mae": 4463.97,
@@ -37,6 +73,18 @@
   },
   {
     "seed": 44,
+    "discovery": {
+      "model": {
+        "hits": 18,
+        "known": 40,
+        "total": 40
+      },
+      "size": {
+        "hits": 21,
+        "known": 37,
+        "total": 40
+      }
+    },
     "priced": 1262,
     "matched_mae": 4846.05,
     "adjusted_mae": 4697.58,
@@ -49,6 +97,18 @@
   },
   {
     "seed": 45,
+    "discovery": {
+      "model": {
+        "hits": 13,
+        "known": 40,
+        "total": 40
+      },
+      "size": {
+        "hits": 14,
+        "known": 40,
+        "total": 40
+      }
+    },
     "priced": 1258,
     "matched_mae": 4632.33,
     "adjusted_mae": 4537.51,
@@ -61,6 +121,18 @@
   },
   {
     "seed": 46,
+    "discovery": {
+      "model": {
+        "hits": 15,
+        "known": 39,
+        "total": 40
+      },
+      "size": {
+        "hits": 16,
+        "known": 39,
+        "total": 40
+      }
+    },
     "priced": 1282,
     "matched_mae": 4532.21,
     "adjusted_mae": 4303.71,
@@ -73,6 +145,18 @@
   },
   {
     "seed": 47,
+    "discovery": {
+      "model": {
+        "hits": 23,
+        "known": 38,
+        "total": 40
+      },
+      "size": {
+        "hits": 14,
+        "known": 37,
+        "total": 40
+      }
+    },
     "priced": 1280,
     "matched_mae": 4919.76,
     "adjusted_mae": 4748.11,
@@ -85,6 +169,18 @@
   },
   {
     "seed": 48,
+    "discovery": {
+      "model": {
+        "hits": 17,
+        "known": 38,
+        "total": 40
+      },
+      "size": {
+        "hits": 13,
+        "known": 39,
+        "total": 40
+      }
+    },
     "priced": 1245,
     "matched_mae": 4762.93,
     "adjusted_mae": 4650.03,
@@ -97,6 +193,18 @@
   },
   {
     "seed": 49,
+    "discovery": {
+      "model": {
+        "hits": 15,
+        "known": 38,
+        "total": 40
+      },
+      "size": {
+        "hits": 18,
+        "known": 38,
+        "total": 40
+      }
+    },
     "priced": 1235,
     "matched_mae": 4650.35,
     "adjusted_mae": 4435.46,
@@ -109,6 +217,18 @@
   },
   {
     "seed": 50,
+    "discovery": {
+      "model": {
+        "hits": 17,
+        "known": 38,
+        "total": 40
+      },
+      "size": {
+        "hits": 14,
+        "known": 39,
+        "total": 40
+      }
+    },
     "priced": 1242,
     "matched_mae": 4598.25,
     "adjusted_mae": 4428.54,

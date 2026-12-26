@@ -112,14 +112,85 @@ const Art = (() => {
       ${path('M117 90v151 M581 90v151 M324 185v130',black,1.4,'none','stroke-dasharray="5 4"')}
       ${[117,581].map(x=>circle(x,167,5,'#ff592e',black,1.5)).join('')}`
   }
-  const drawings = [vinyl, terrain, wave, pages]
-  const colors = ['#ff5a35', '#729dff', '#d0ee55', '#c9affa']
+function radar() {
+    const spokes=repeat(144,i=>path(`M0 -174v${i%6?6:14}`,black,1.2,'none',`transform="rotate(${i*2.5})"`))
+    let dots=''
+    for(let i=0;i<240;i++){
+      const a=i*2.39996, r=17+Math.sqrt(i/240)*174
+      const x=r*Math.cos(a), y=r*Math.sin(a)
+      const bright=i%31===0
+      dots+=circle(x,y,bright?5.8:i%6?1.4:2.6,bright?'#fd5e36':black,bright?black:'none',bright?1.6:0)
+      if(bright)dots+=circle(x,y,11,'none',black,1.1)
+    }
+    return `<g transform="translate(357 155)">
+      ${repeat(14,i=>circle(0,0,17+i*16,'none',black,i%3?.6:1.5))}
+      ${path('M-380 0H350 M0 -200V200 M-290 -290L290 290 M-290 290L290 -290',black,1)}
+      ${spokes}${dots}
+      <g transform="rotate(51)">${repeat(56,i=>path('M0 0V-220',black,3,'none',`transform="rotate(${-i})" opacity="${1-i/56}"`))}</g>
+      ${circle(0,0,15,black)}${circle(0,0,5,paper)}
+      ${path('M130 -32l73 -48h78 M-143 70l-58 40h-84',black,1.4)}
+      ${circle(130,-32,9,'#ff633b',black,2)}${circle(-143,70,8,paper,black,2)}
+      ${repeat(8,i=>path(`M${236+6*i} -88v-16`,black,i%2?2:4))}
+    </g>`
+  }
+  function retention() {
+    let marks=''
+    for(let row=0;row<10;row++) for(let j=0;j<26;j++){
+      const on=j<25-Math.floor(16*(1-Math.exp(-row/5)))
+      const x=93+j*20+row*5, y=46+row*24
+      marks+=circle(x,y,on?8:5,on?(j===0||j===1?paper:black):'none',black,on?1:1.25)
+    }
+    return `<g transform="rotate(-12 350 155)">${marks}</g>`
+  }
+  function tour() {
+    const dots=[[42,218],[128,103],[238,174],[323,65],[418,193],[564,93],[652,241],[316,265]]
+    const contours=repeat(32,i=>{
+      const pts=[]
+      for(let x=-20;x<750;x+=4){
+        pts.push([x,i*13-56+39*Math.sin(.013*x+.13*i)+24*Math.cos(.023*x-.02*i)])
+      }
+      return path(line(pts),black,.65)
+    })
+    const road=line([...dots,dots[0]])
+    return `<g opacity=".5">${contours}</g>${path(road,paper,13)}${path(road,black,6)}
+      ${dots.map(([x,y],i)=>circle(x,y,i?12:21,i?paper:'#ff6436',black,3)+circle(x,y,4,black)).join('')}`
+  }
+  function money() {
+    let stack=''
+    for(let i=0;i<22;i++){
+      const x=98+i*23,y=239-i*6-26*Math.sin(i/2.4)
+      stack+=path(`M${x} ${y}v${-54-i*3}l17 -8v${54+i*3}Z`,black,1.6,paper)
+      stack+=path(`M${x} ${y}l-14 -6v${-54-i*3}l14 6Z`,black,1.5,black)
+      stack+=path(`M${x} ${y-54-i*3}l17 -8 -14 -6 -17 8Z`,black,1.5,i%5?'#fbb03f':'#fa5225')
+    }
+    return `<g transform="translate(0 38)">${repeat(24,i=>path(`M12 ${260-i*9}l650 -131`,black,.65,'none','stroke-dasharray="3 6"'))}${stack}</g>`
+  }
+  function identity() {
+    return `${[0,1].map(i=>`<g transform="translate(${251+i*195} 155) rotate(${i?-22:22})">
+      ${repeat(29,j=>circle(0,0,26+j*5,'none',black,1.5))}
+      ${circle(0,0,38,i?'#ff6238':paper,black,2)}${circle(0,0,6,black)}</g>`).join('')}
+      ${path('M350 33v244 M35 155h630',black,1,'none','stroke-dasharray="4 5"')}
+      ${path('M307 142v-23h23m40 0h23v23m0 26v23h-23m-40 0h-23v-23',black,3)}`
+  }
+  function rights() {
+    const nodes=[[82,155],[244,75],[244,238],[437,84],[437,220],[606,39],[606,160],[606,278]]
+    return `${repeat(12,i=>path(`M0 ${i*28}h700`,black,.5,'none','stroke-dasharray="2 4"'))}
+      ${[[0,1],[0,2],[1,3],[2,3],[2,4],[3,5],[3,6],[4,6],[4,7]].map(([a,b])=>{
+        const [x,y]=nodes[a], [u,v]=nodes[b], mid=(x+u)/2
+        return path(`M${x} ${y}C${mid} ${y} ${mid} ${v} ${u} ${v}`,black,3)
+      }).join('')}
+      ${nodes.map(([x,y],i)=>circle(x,y,33,i===0?black:i===6?'#ff6542':paper,black,2)
+        +circle(x,y,23,'none',i?black:paper)+circle(x,y,8,i?black:paper)).join('')}`
+  }
+  const drawings = [radar, retention, tour, money, identity, rights, vinyl, terrain, wave, pages]
+  const colors = ['#fbd74f','#fba6b2','#8dd3b2','#f3b177','#acb0ff','#83cced','#ff5a35','#729dff','#d0ee55','#c9affa']
+
   const cache = new Map()
   function print(i) {
     if (!cache.has(i)) cache.set(i, `<svg viewBox="0 0 700 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="plate"
       xmlns="http://www.w3.org/2000/svg" style="background:${colors[i]}">
       ${drawings[i]()}${plus(672,28)}${plus(28,282)}
-      <text x="23" y="34" font-size="15" font-weight="600" letter-spacing="1" font-family="monospace">FIG. 0${i+1}</text>
+      <text x="23" y="34" font-size="15" font-weight="600" letter-spacing="1" font-family="monospace">FIG. ${String(i+1).padStart(2,'0')}</text>
     </svg>`)
     return cache.get(i)
   }

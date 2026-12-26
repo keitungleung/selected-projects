@@ -1,23 +1,48 @@
-# Fieldwork
+# Fieldwork · Music and data engineering
 
-**[Get the offline portfolio](index.html)** · [Engineering guide](docs/engineering.md) · [Ten-run evaluation](docs/experiments.md)
+**[Open the offline portfolio](index.html)** · [A&R case study](docs/scout.md) · [Engineering guide](docs/engineering.md) · [Ten-run evaluation](docs/experiments.md)
 
-A royalty statement arrives twice. A forklift turns up at auction again. A song spikes every winter. In each case, the easiest mistake is to count something familiar as new.
+If I had ten listening slots this week, which artists would I put in them? I want to hear who is gaining a repeat audience. I also want to know whether an artist has a recording agreement, a distributor, or a gap in the paperwork.
 
-I built four connected tools to investigate those mistakes. Each one exposes a decision, the evidence behind it, and a way to change the outcome. Every recording, service, machine and transaction is fictional. All the reported results come from simulations.
+Fieldwork is a collection of ten working projects. The first six follow the decisions behind artist discovery, audience development, touring, recording offers, metadata and licensing. Every name, deal, audience and outcome is fictional.
 
-[![Four interactive projects illustrated by a record, a price surface, a listening signal and a stack of documents](docs/images/fieldwork.png)](index.html)
+[![Fieldwork gallery with A&R radar and nine related engineering projects](docs/images/fieldwork.png)](index.html)
 
-On GitHub, open **[index.html](index.html)**, choose **Download raw file** and open the saved file in a browser. The entire portfolio travels in that file, including the data and original vector artwork. It works offline with no installation, API keys or tracking.
+On GitHub, open **[index.html](index.html)**, choose **Download raw file** and open the saved file in a browser. The artwork, calculations and datasets travel in that one file. It works offline without accounts, API keys or tracking.
 
-## Pick a question
+## Start in the A&R radar
 
-| Project | Try this | Inspect the implementation |
+1. **Discover.** Open Intake. Reconcile 524 leads from release credits, venue bills and regional charts into 240 artist profiles.
+2. **Check the recording deal.** Choose Self-released or include independent labels. Trace imprint ownership through three fictional major groups. Filter major distribution separately. Unknown relationships stay in verification.
+3. **Rank.** Compare artists with genre peers on six factors. Adjust the weights, inspect each score out of 100 and export a shortlist with its evidence.
+4. **Replay.** Freeze the top ten at four checkpoints and reveal eight later weeks. The score wins the latest round 9 to 3 against audience size, but loses the first two. [Inspect every denominator](docs/scout.md).
+
+![Changing A&R scoring weights rearranges the prospect list and contribution bars](docs/images/ranking.gif)
+
+## Follow one artist
+
+In the default simulation, Yori Velune scores 79. Repeat listening is strong, yet 84% of the audience lives in a single market. The next questions are whether a campaign would help, where to tour, and what terms the receipts can support. Every dossier links to the same artist in the next three tools.
+
+| Project | Try this | Implementation |
 | --- | --- | --- |
-| [01 · Royalty ledger](docs/ledger.md) | Replay a late file. Trace a disputed line through a correction and split a signed payment to the cent. | [SQLite views](fieldwork/sql/reconcile.sql) · [Python warehouse](fieldwork/ledger.py) |
-| [02 · Resale estimator](docs/resale.md) | Move repairs to $15,000. Switch to the scarce X12 and see why the model withholds a price. | [Robust regression, matching and intervals](fieldwork/resale.py) |
-| [03 · Catalog radar](docs/signals.md) | At week 139, turn off the seasonal check. Reveal the next four weeks, then follow a recording into its statement. | [Alert scoring and chronological replay](fieldwork/signals.py) |
-| [04 · Context compiler](docs/compiler.md) | Withdraw R01. Shrink the brief to 250 bytes and inspect which claims earned a place. | [Revision rules and exact optimization](web/engine.js) |
+| [01 · A&R radar](docs/scout.md) | Save Yori and rewind to week 20. An active recording deal stops the export. | [Lead resolution](fieldwork/intake.py) · [Ownership and ranking](fieldwork/scout.py) |
+| [02 · Fan retention](docs/fans.md) | Explain why raw lift is −1.7 points while the mix-adjusted result is +4.9. | [Blocked experiment](fieldwork/fans.py) · [Interactive estimator](web/fans.js) |
+| [03 · Tour planner](docs/tour.md) | Compare 7,136 feasible five-show routes, remove a room or tighten the driving limit. | [Exact optimizer and map](web/tour.js) |
+| [04 · Deal simulator](docs/deal.md) | Stress-test an advance over 400 receipt paths and inspect monthly recoupment. | [Simulation and cash allocation](web/music.js) · [Offer controls](web/deal.js) |
+
+## Follow a recording
+
+The next tools start from a shared catalog of 96 fictional songs. Choose the correct master, check the requested placement, trace a payment, or investigate a resurgence.
+
+| Project | Try this | Implementation |
+| --- | --- | --- |
+| [05 · Recording matcher](docs/identity.md) | Drop the score floor to 55 and allow ties. See which 34 new links are wrong. | [Candidate indexes](fieldwork/identity.py) · [Review queue](web/identity.js) |
+| [06 · Sync clearance](docs/sync.md) | Trace samples and their underlying works. Test which approvals still fail after signatures arrive. | [Rights graph](fieldwork/rights.py) · [Policy checks](web/music.js) |
+| [07 · Royalty ledger](docs/ledger.md) | Trace a disputed payment through a full-file correction and a three-way split. | [SQLite views](fieldwork/sql/reconcile.sql) · [Warehouse](fieldwork/ledger.py) |
+| [08 · Resale estimator](docs/resale.md) | Explore a different market. A used forklift can reappear with a new lot number and become its own comparable. | [Robust regression and intervals](fieldwork/resale.py) |
+| [09 · Catalog radar](docs/signals.md) | Turn off the seasonal check. Reveal four later weeks and inspect the alert tradeoff. | [Time-series replay](fieldwork/signals.py) |
+| [10 · Context compiler](docs/compiler.md) | Withdraw R01 and rebuild a short brief from the ledger, auction and listening results. | [Revision handling and exact optimization](web/engine.js) |
+
 
 ## Where did the missing royalties go?
 
@@ -38,6 +63,7 @@ The late statement brought two problems of its own. Line 11 used an unknown reco
 Python 3.10+ and Node.js 18+ are enough for the standard checks. Run these commands from the repository root.
 
 ```sh
+python3 -m fieldwork scout --self-released  # inspect the direct scouting queue
 python3 -m fieldwork report                 # print the published results
 python3 -m fieldwork report --seed 7        # try another simulated sample
 python3 -m fieldwork warehouse sample.db    # create a new inspectable SQLite file

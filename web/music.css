@@ -1,0 +1,147 @@
+/* The lead story and the nine other studies share the same plate geometry. */
+.intro {padding:44px 0 38px}
+.intro h1 {font-size:clamp(65px,7.3vw,108px)}
+.intro p {max-width:390px}
+.feature {display:grid; grid-template-columns: .92fr 1.08fr; background:#fbd74f; border-radius:9px; overflow:hidden}
+.feature-text {align-self:center; padding:clamp(24px,3vw,48px); padding-right:16px}
+.feature .eyebrow,.feature p {color:var(--ink)}
+.feature .eyebrow {font-weight:600}
+.feature h2 {font-size:clamp(44px,5.2vw,80px); letter-spacing:-.055em; font-weight:500; margin-top:15px}
+.feature p {font-size:clamp(16px,1.28vw,19px); line-height:1.38; max-width:440px; margin-top:12px}
+.feature .primary {margin-top:22px; width:fit-content; gap:15px}
+.feature:hover .primary {background:#34352b}
+.cover {display:grid; min-width:0; overflow:hidden; align-items:center}
+.cover .plate {height:100%; width:100%; max-width:100%; aspect-ratio:auto; min-height:0}
+.gallery {grid-template-columns:repeat(3,minmax(0,1fr)); gap:42px 23px; margin-top:30px}
+.gallery .discipline {gap:7px; font-size:12px}
+.gallery .piece h2 {font-size:clamp(25px,2.15vw,32px)}
+.gallery .piece-head {margin:16px 0 7px}
+.gallery p {max-width:100%}
+.project-head p {max-width:740px}
+.controls .filters {margin-top:0}
+.controls .filters .picker {min-width:min(160px,100%)}
+.controls .filters .picker select {width:100%}
+.controls .filters:empty {display:none}
+.controls .filters:not(:empty)+.tuning {margin-top:18px}
+.tuning {gap:10px}
+.weights {display:grid; gap:6px 32px; grid-template-columns:repeat(3,minmax(0,1fr))}
+.counts,.badges,.jump-links {display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.counts {gap:12px 26px; margin:4px 0 20px; font-size:15px; color:var(--sub)}
+.counts b {font-size:21px; font-weight:500; color:var(--ink); letter-spacing:-.04em}
+.counts span:last-child {margin-left:auto}
+.twins.discovery {grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:start}
+.roster {margin:18px 0}
+.roster button {width:100%; display:flex; align-items:center; gap:14px; text-align:left;
+  padding:13px 11px; border-top:1px solid var(--line); font-size:16px; line-height:1.25}
+.roster button[aria-pressed=true] {background:#fff3ba; box-shadow:inset 3px 0 var(--ink)}
+.roster button:hover {background:#f4f2e3}
+.roster button>div {flex:1}
+.roster button b {font-size:17px; letter-spacing:-.025em; font-weight:550}
+.roster small,.asset small {display:block; font-size:13px; margin-top:2px}
+.roster button>strong {font-weight:500; font-variant-numeric:tabular-nums; font-size:24px; letter-spacing:-.04em}
+.roster button>small {font:12px var(--mono)}
+.roster svg {flex-shrink:0}
+.grade {background:conic-gradient(#246a4e var(--p),#e5e7dd 0%); width:76px; height:76px;
+  border-radius:50%; display:grid; place-items:center}
+.grade b {width:62px; height:62px; border-radius:50%; background:var(--white); font-weight:500; display:grid;
+  place-items:center; font-size:30px; letter-spacing:-.04em}
+.profile h2,#recording h2,#permission h2 {margin-top:7px; font-size:clamp(28px,2.65vw,40px); overflow-wrap:anywhere}
+.profile .badges {margin:7px 0 15px}
+.subline {font-size:14px; border-top:1px solid var(--line); padding-top:16px}
+.factors {display:grid; gap:10px; margin:16px 0 12px}
+.factors>div {display:grid; grid-template-columns:minmax(98px,.9fr) minmax(63px,.6fr) 1.55fr 35px; align-items:center;
+  font-size:14px; font-variant-numeric:tabular-nums; gap:8px}
+.factors b {text-align:right; font-weight:500}
+.track,.diverging {width:100%; background:#eff0e9; height:8px; border-radius:3px; overflow:hidden}
+.track i,.diverging i {display:block; height:100%; background:#267850}
+.evidence {padding:0; list-style:none; margin:14px 0; display:grid; gap:9px}
+.evidence li {background:#f3f4ed; padding:12px 14px; border-radius:6px; font-size:14px}
+.evidence li b {font-weight:550}
+.jump-links {gap:10px 22px; border-top:1px solid var(--line); padding-top:14px; margin-top:16px}
+.panel+.jump-links {margin-top:0; border:0}
+.saved {flex-wrap:wrap; margin-bottom:18px}
+.empty-state {text-align:center; padding:45px 16px}
+.diverging {height:14px; position:relative; margin-top:7px}
+.diverging:before {content:''; width:1px; background:var(--ink); height:100%; position:absolute; left:50%}
+.diverging i {position:absolute}
+.lift-bars>div {margin:23px 0; font-size:14px}
+.lift-bars b {font-weight:500}
+.panel p+.secondary {margin-top:14px}
+.candidate,.claim {margin-top:14px; padding-top:14px; border-top:1px solid var(--line); font-size:15px}
+.candidate code {margin:0; font-size:12px}
+.candidate+ .between {margin-top:22px}
+.candidate small+.between,.claim .badges {margin-top:8px}
+.candidate b,.asset b {font-weight:550}
+.rights-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px; margin-top:20px}
+.asset {border-radius:7px; background:var(--paper); padding:19px; font-size:15px}
+.asset .between {gap:7px}
+.toolbar .picker {max-width:100%}
+@media(max-width:1080px) {
+  .gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .twins.discovery {grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .weights {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roster button {gap:9px}
+  .roster button svg {width:51px}
+  .intro p {max-width:330px}
+  .feature {grid-template-columns:1fr 1fr}
+}
+@media(max-width:875px) {
+  .intro p {max-width:560px}
+  .twins.discovery {grid-template-columns:minmax(0,1fr)}
+  .feature {grid-template-columns:1.15fr 1fr}
+  .counts span:last-child {margin-left:0}
+  .roster button {padding:11px 12px}
+  .roster small {display:inline-block; margin-right:6px}
+  .roster b {display:block}
+}
+@media(max-width:650px) {
+  .intro {padding:30px 0 26px}
+  .intro h1 {font-size:clamp(39px,12vw,74px)}
+  .feature {display:flex; flex-direction:column-reverse}
+  .cover .plate {height:auto; aspect-ratio:700 / 310}
+  .feature-text {padding:22px; align-self:stretch}
+  .feature .eyebrow {display:none}
+  .feature h2 {font-size:43px; margin:0}
+  .feature p {margin-top:9px}
+  .feature .primary {margin-top:14px}
+  .gallery {grid-template-columns:1fr; gap:30px}
+  .weights {grid-template-columns:minmax(0,1fr); gap:0}
+  .controls .filters .picker {min-width:0}
+  .counts {gap:7px 12px; font-size:13px}
+  .counts b {font-size:16px}
+  .tuning .segments button {font-size:12px}
+  .roster button {gap:7px; padding-inline:8px}
+  .roster button svg {width:43px}
+  .roster button>small {display:none}
+  .roster button b {font-size:15px}
+  .roster button>strong {font-size:20px}
+  .roster small {font-size:12px}
+  .grade {width:56px; height:56px}
+  .grade b {width:46px; height:46px; font-size:23px}
+  .factors>div {font-size:13px; gap:5px; grid-template-columns:96px 62px 1fr 29px}
+  .factors small {font-size:12px}
+  .jump-links {gap:10px}
+  .toolbar .picker {width:100%}
+  .chart {font-size:18px}
+  .asset {padding:13px}
+}
+
+
+.cover .plate text {display:none}
+.scout-controls .filters .picker {min-width:min(130px,100%)}
+.scout-controls .filters .picker:only-child {max-width:265px}
+.scout-controls .filters {gap:12px}
+@media(max-width:650px){
+  .scout-controls .filters {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scout-controls .filters .picker {min-width:0; font-size:13px}
+  .scout-controls .filters .picker:last-child {grid-column:1/-1}
+  .scout-controls .filters select {padding-inline:6px}
+}
+
+.search {display:flex; align-items:center; gap:14px; margin:15px 0; font-size:14px; font-weight:500}
+.search input {font:inherit; font-weight:400; min-width:0; width:min(65%,350px); padding:8px 12px;
+  color:var(--ink); background:var(--white); border:1px solid #c8cbc0; border-radius:6px; cursor:text}
+@media(max-width:650px) {
+  .search {justify-content:space-between; gap:6px; font-size:13px}
+  .search input {padding:8px; width:63%}
+}
