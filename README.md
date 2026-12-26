@@ -1,60 +1,87 @@
-# Selected projects
+# Fieldwork · Music and data engineering
 
-I went to music school and somehow ended up pricing used excavators.
+**[Try all 11 projects in your browser](https://keitungleung.github.io/selected-projects/)** · [A&R discovery map](https://keitungleung.github.io/selected-projects/#scout/map) · [Forecast room](https://keitungleung.github.io/selected-projects/#forecast) · [Engineering guide](docs/engineering.md)
 
-The same problem kept turning up in both jobs. An excavator can come back to auction under a different lot number. A song can go viral under a different title. Before I put a price on either one, I want to know exactly what I’m looking at.
+If I had ten listening slots this week, which artists would I put in them? I want to hear who is gaining a repeat audience. I also want to know whether an artist has a recording agreement, a distributor, or a gap in the paperwork.
 
-## Auction Desk
+Fieldwork is a collection of eleven working projects. Follow an artist from discovery through touring and recording offers, check a license or try beating a neural network at forecasting audience growth. Every artist, deal, audience and outcome is fictional.
 
-**Would you pay ¥3 million for this excavator?** Five comparable machines sold for a median of ¥3.24 million. I’d still walk away if the repairs cost another HK$15,000.
+[![Fieldwork gallery with A&R radar, Forecast room and nine more projects](docs/images/fieldwork.png)](https://keitungleung.github.io/selected-projects/)
 
-[![Auction Desk walkthrough showing a repeat listing, five comparable sales and a repair bill that changes the bid](auction-desk/preview.gif)](auction-desk/walkthrough.mp4)
+Open any card or use **All 11** to switch projects. Share individual views from the project toolbar. Everything runs locally in the browser, including model training. For offline use, save [index.html](index.html). Only the optional reading links require an internet connection.
 
-[48-second video](auction-desk/walkthrough.mp4) · [Interactive example](auction-desk/index.html) · [Calculation tests](auction-desk/check.cjs)
+## Start in the A&R radar
 
-I built Auction Desk for buyers at Japanese machinery auctions. My first question was how often the same machine turned up twice. Without a check on the serial number, the excavator I was trying to buy could end up as its own comparable.
+1. **Discover.** Open Intake. Reconcile 524 leads from release credits, venue bills and regional charts into 240 artist profiles.
+2. **Check the recording deal.** Choose Self-released or include independent labels. Trace imprint ownership through three fictional major groups. Filter major distribution separately. Unknown relationships stay in verification.
+3. **Rank.** Compare artists with genre peers on six factors. Adjust the weights, inspect each score out of 100 and export a shortlist with its evidence.
+4. **Replay.** Freeze the top ten at four checkpoints and reveal eight later weeks. The score wins the latest round 9 to 3 against audience size, but loses the first two. [Inspect every denominator](docs/scout.md).
 
-To try it, download [the HTML file](https://raw.githubusercontent.com/keitungleung/selected-projects/main/auction-desk/index.html) and open it in a browser. Everything runs offline.
+![Changing A&R scoring weights rearranges the prospect list and contribution bars](docs/images/ranking.gif)
 
-| Change one input | What happens |
-| --- | --- |
-| Open **Matches → Excluded** | The target itself, an older repeat and an unsold listing each have their own reason for exclusion. |
-| Change **1,200 h** to **1,850 h** | Too few machines qualify. The estimate disappears. |
-| Reset and add **HK$15,000** in repairs | The maximum bid falls from ¥3.18 million to ¥2.89 million. Comparable sale prices stay the same. |
+## Forecast room
 
-I designed the matching rules, the tests for when to withhold a price and the bidding workflow. I used AI to help write the code. The full system also adjusts for market movement and tests estimates against later auctions. This example uses a small, fixed set of invented sales so you can check the math by hand.
+Can a model beat a simple historical rate? In [Forecast room](https://keitungleung.github.io/selected-projects/#forecast/AR-016/36), a neural network gives Yori Velune a 37.5% chance of sustained lift. The 15 nearest historical artists suggest 20%. Enter your forecast and reveal the outcome. Then switch to **Evaluate** and compare every eligible case, including the week when both models lost to the baseline.
 
-## Music and research tools
+[![The fitted model, its activations and training loss](docs/images/forecast.png)](https://keitungleung.github.io/selected-projects/#forecast)
 
-### [Artist discovery and catalog radar](music/radar.py)
+[11 · Model design and results](docs/forecast.md) · [Backpropagation and evaluation](web/learning.js) · [Leakage and attribution tests](tests/learning.test.cjs)
 
-I built tools for finding independent artists and spotting older recordings making a comeback. One tricky case was a song that looked like a breakout every December. Here, two songs have the same recent plays. Their numbers from last year tell two different stories.
+## Follow one artist
 
-### [Royalty statement reconciliation](music/statements.py)
+In the default simulation, Yori Velune scores 79. Repeat listening is strong, yet 84% of the audience lives in a single market. The next questions are whether a campaign would help, where to tour, and what terms the receipts can support. Each dossier opens the same artist in the next three tools. Eligible artists from week 20 onward also have an AI forecast.
 
-I worked on pipelines that brought statements from four music services together. A missing file can look like a bad month. In this example, receipts look 20% lower until the fourth file arrives. The month actually finished 4% up. You can follow each payment back to its source and see what happens when two services reuse the same track number.
+| Project | Try this | Implementation |
+| --- | --- | --- |
+| [01 · A&R radar](docs/scout.md) | Save Yori and rewind to week 20. An active recording deal stops the export. | [Lead resolution](fieldwork/intake.py) · [Ownership and ranking](fieldwork/scout.py) |
+| [02 · Fan retention](docs/fans.md) | Explain why raw lift is −1.7 points while the mix-adjusted result is +4.9. | [Blocked experiment](fieldwork/fans.py) · [Interactive estimator](web/fans.js) |
+| [03 · Tour planner](docs/tour.md) | Compare 7,136 feasible five-show routes, remove a room or tighten the driving limit. | [Exact optimizer and map](web/tour.js) |
+| [04 · Deal simulator](docs/deal.md) | Stress-test an advance over 400 receipt paths and inspect monthly recoupment. | [Simulation and cash allocation](web/music.js) · [Offer controls](web/deal.js) |
 
-### [Recording checks and royalty pricing](music/recording.py)
+## Follow a recording
 
-I’m researching songs that find an audience in China years after release. Here I use a fictional recording to show why matching a translated title alone is risky. Try the simplified title, traditional title and pinyin. One post credits a different artist. Another is a piano cover.
+The next tools start from a shared catalog of 96 fictional songs. Choose the correct master, check the requested placement, trace a payment, or investigate a resurgence.
 
-A separate calculation values a five-year share of recording income. Would I pay $8,000? With flat annual income the example gives $9,477 in present value. With a 15% annual decline it gives $6,158. Both scenarios start from a stated payment amount. Video views never enter the calculation.
+| Project | Try this | Implementation |
+| --- | --- | --- |
+| [05 · Recording matcher](docs/identity.md) | Drop the score floor to 55 and allow ties. See which 34 new links are wrong. | [Candidate indexes](fieldwork/identity.py) · [Review queue](web/identity.js) |
+| [06 · Sync clearance](docs/sync.md) | Trace samples and their underlying works. Test which approvals still fail after signatures arrive. | [Rights graph](fieldwork/rights.py) · [Policy checks](web/music.js) |
+| [07 · Royalty ledger](docs/ledger.md) | Trace a disputed payment through a full-file correction and a three-way split. | [SQLite views](fieldwork/sql/reconcile.sql) · [Warehouse](fieldwork/ledger.py) |
+| [08 · Resale estimator](docs/resale.md) | Explore a different market. A used forklift can reappear with a new lot number and become its own comparable. | [Robust regression and intervals](fieldwork/resale.py) |
+| [09 · Catalog radar](docs/signals.md) | Turn off the seasonal check. Reveal four later weeks and inspect the alert tradeoff. | [Time-series replay](fieldwork/signals.py) |
+| [10 · Context compiler](docs/compiler.md) | Withdraw R01 and rebuild a short brief from the ledger, auction and listening results. | [Revision handling and exact optimization](web/engine.js) |
 
-### [A private knowledge base for AI tools](research/context.py)
 
-I built a way to carry project history between AI tools. The part I care about most is what gets left out. In this small example, withdrawing a note also stops an older, previously approved draft from slipping back into a session. Each included note carries its source and revision.
+## Where did the missing royalties go?
 
-## Run the examples
+November closed at $18,446.91. The first December delivery came to $13,733.70, an apparent 25.6% decline. One service was missing and another had sent the same 384 lines twice.
 
-These are simplified public demonstrations of work I’ve done. I made up the data and rewrote the examples for this collection. They contain no original company code or private records.
+![The ledger holds the monthly comparison until four services reconcile, ending at $18,741.77](docs/images/close.gif)
 
-Use Python 3.10+ and Node.js 18+ from the repository root. No packages, API keys or network connection are needed.
+The late statement brought two problems of its own. Line 11 used an unknown recording ID. Line 25 reported two different amounts. Replacing the file released the remaining $60.17. **The month actually grew 1.6%.** [Reproduce the close in SQL](docs/ledger.md).
+
+## What held up in testing?
+
+- **Pricing.** On 1,251 supported auctions, the same-model median missed by $10,212 on average. Choosing comparable machines reduced that to $4,698. Adjusting for wear and the market took it to $4,487. [See the 14 refusals and the month adjustments hurt](docs/resale.md).
+- **Discovery.** Seasonal screening removed 69 false alarms at the cost of 16 more missed events. That tradeoff persisted across [ten synthetic histories](docs/experiments.md).
+- **Context.** The default brief fits five cited claims into 358 bytes. [The optimizer tests](tests/engine.test.cjs) compare its choices with every possible subset on a small corpus.
+
+## Reproduce it
+
+Python 3.10+ and Node.js 18+ are enough for the standard checks. Run these commands from the repository root.
 
 ```sh
-node auction-desk/check.cjs
-python3 music/radar.py
-python3 music/statements.py
-python3 music/recording.py
-python3 research/context.py
-python3 -m unittest -v
+python3 -m fieldwork scout --self-released  # inspect the direct scouting queue
+python3 -m fieldwork report                 # print the published results
+python3 -m fieldwork report --seed 7        # try another simulated sample
+python3 -m fieldwork warehouse sample.db    # create a new inspectable SQLite file
+python3 -m fieldwork build --check          # verify the standalone HTML
+make check                                  # run Python, JavaScript and auction checks
+make study                                  # reproduce the ten-run comparison
 ```
+
+The [ten-run evaluation](docs/experiments.md) checks how rankings, prices and alerts vary across synthetic histories. The [engineering guide](docs/engineering.md) covers the data contracts, independent browser tests, build pipeline and limits. I used AI assistance in implementation and testing.
+
+### Smaller studies
+
+The original [auction walkthrough](auction-desk/walkthrough.mp4) and [offline desk](auction-desk/index.html) use ten invented listings. The small Python examples isolate [statement matching](music/statements.py), [recording identity and term pricing](music/recording.py), [comeback detection](music/radar.py) and [revision handling](research/context.py).
