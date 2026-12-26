@@ -42,6 +42,13 @@ async function capture(browser, temp) {
         const end=value==='Map'?await bottom('.star-map>section'):await bottom('.hex')
         await page.screenshot({path:join(output,value.toLowerCase()+'.png'),clip:{x:36,y:start,width:1128,height:Math.ceil(end)-start+24}})
       }
+      await page.goto(home+'#scout/shortlist/sample')
+      await page.locator('.rank-grid').waitFor()
+      await page.mouse.move(0,0)
+      const top=Math.floor((await page.locator('.short-heading').boundingBox()).y)-12
+      const end=Math.ceil(await bottom('.short-pair'))+8
+      await page.screenshot({path:join(output,'shortlist.png'),clip:{x:36,y:top,width:1128,height:end-top}})
+      await page.locator('[data-action=reset]').click()
     } else if (id==='ledger') {
       for (let i=0; i<3; i++) {
         await page.locator(`[data-control=stage][value="${i}"]`).click()

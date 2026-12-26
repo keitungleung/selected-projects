@@ -1,9 +1,10 @@
 const Scout = (() => {
   const model=data.scout, artists=model.artists
   const defaults=()=>({week:36,status:'Eligible',genre:'All',market:'All',preset:'Balanced',id:null,
-    tab:'Scout',compare:[],y:1,playing:false,page:0,weights:[...model.weights.Balanced],depth:10,custom:false,reveal:false,query:'',dist:'Any',feed:'All',early:'All'})
+    tab:'Scout',predictor:'blend',view:'lines',order:'mine',outcomes:false,showDossier:false,
+    compare:[],y:1,playing:false,page:0,weights:[...model.weights.Balanced],depth:10,custom:false,reveal:false,query:'',dist:'Any',feed:'All',early:'All'})
   let s=defaults()
-  const saved=new Set()
+  const saved=new Set(),ratings=new Map()
   const active=()=>model.frames[model.weeks.indexOf(s.week)]
   const eligible=r=>model.eligible.includes(r.status) && r.score!==null
   const distributed=r=>r.proof.some(p=>p.active && p.kind==='Distribution' && model.groups.includes(p.path.at(-1)))
@@ -42,7 +43,6 @@ const Scout = (() => {
   }
 
   function visible(r) {
-    if(s.tab==='Shortlist') return saved.has(r.artist)
     const a=artists[r.artist]
     if(!(a.name+' '+a.id).toLowerCase().includes(s.query.trim().toLowerCase())) return false
     const status=s.status==='Eligible'?eligible(r):s.status==='All' || r.status===s.status
@@ -75,6 +75,7 @@ const Scout = (() => {
   }
   function card(r) {
     const a=artists[r.artist], pinned=saved.has(r.artist)
+    const prediction=eligible(r)?Forecast.experiment(s.week)?.byId.get(r.artist):null
     const end=s.week+(s.reveal?8:0)
     const series=a.weekly.slice(s.week-12,end)
     const total=s.weights.reduce((x,y)=>x+y,0)
@@ -93,6 +94,11 @@ const Scout = (() => {
       <div class="between"><button class="link" data-control="reveal" value="${Number(!s.reveal)}">
         ${s.reveal?'Hide later weeks':'Reveal next 8 weeks'} ${icon('next',16)}</button>
         ${s.reveal?tag(r.hit===null?'Missing outcome':r.hit?'Sustained lift':'Missed target',r.hit?'good':''):''}</div>
+      ${prediction&&s.tab!=='Shortlist'?`<div class="ai-inset">
+        <div><small>AI growth forecast · 8 weeks</small><strong>${percent(prediction[s.predictor])}</strong></div>
+        <div><span>${Shortlist.methods[s.predictor]}</span>
+          ${pinned?`<button class="link" data-control="to-list" value="${r.artist}">See shortlist ${icon('next',15)}</button>`:
+          '<small>Shortlist to compare</small>'}</div></div>`:''}
       ${actions(r)}
       <h3>Score breakdown</h3>
       ${explain(r)}
@@ -114,31 +120,48 @@ const Scout = (() => {
     const page=Math.max(0,Math.min(s.page,pages-1))
     const group=filtered.slice(page*8,page*8+8)
     const chosen=group.find(x=>x.artist===s.id)||group[0]
-    const savedNow=rows.filter(r=>saved.has(r.artist) && eligible(r))
     const count=k=>rows.filter(r=>r.status===k).length
     return `<div class="counts">
       <span><b>${rows.filter(eligible).length}</b> eligible</span><span><b>${count('Verify')}</b> verify</span>
       <span><b>${count('Major label')}</b> major ties</span>
       <span><b>${rows.filter(r=>model.eligible.includes(r.status)&&r.score===null).length}</b> incomplete</span>
       <span>${artists.length} artists total</span></div>
-      ${s.tab==='Shortlist'?`<div class="between saved"><p>Rechecked at W${s.week}. Only ${savedNow.length} currently eligible picks will export.</p>
-        <button class="secondary" data-action="scout-csv" ${!savedNow.length?'disabled':''}>${icon('download')} Export shortlist</button></div>`:''}
-      ${!group.length?`<section class="panel empty-state"><h2>${s.tab==='Shortlist'?'Your shortlist is empty':'No artists match'}</h2>
-        <p>${s.tab==='Shortlist'?'Use + Shortlist on an eligible artist. Picks stay in this browser session.':'Try another market, genre or label status.'}</p>
+      ${!group.length?`<section class="panel empty-state"><h2>No artists match</h2>
+        <p>Try another market, genre or label status.</p>
         <button class="primary" data-control="clear" value="1">Browse all eligible artists</button></section>`:
-        `<div class="twins discovery"><section class="panel"><div class="between"><h2>${s.tab==='Shortlist'?'Saved artists':'Prospects'}</h2>
+        `<div class="twins discovery"><section class="panel"><div class="between"><h2>Prospects</h2>
           <small>${page*8+1}–${page*8+group.length} of ${filtered.length}</small></div>
           <div class="roster">${group.map((r,i)=>{
             const a=artists[r.artist]
-            return `<button data-control="pick" value="${r.artist}" aria-pressed="${chosen===r}">
+            return `<div class="roster-row"><button data-control="pick" value="${r.artist}" aria-pressed="${chosen===r}">
               <small>${String(page*8+i+1).padStart(2,'0')}</small>
-              <div><b>${a.name}${saved.has(r.artist)?' ★':''}</b><small>${a.genre} · ${a.market}</small>
+              <div><b>${a.name}</b><small>${a.genre} · ${a.market}</small>
                 <small>${r.status}${distributed(r)?' · Distributor tie':''}</small></div>
-              ${tiny(a)}<strong>${r.score??'—'}</strong></button>`
+              ${tiny(a)}<strong>${r.score??'—'}</strong></button>
+              <button class="quick-save" data-control="star" value="${r.artist}" aria-pressed="${saved.has(r.artist)}"
+                title="${saved.has(r.artist)?'Remove from shortlist':eligible(r)?'Add to shortlist':'Requires eligible recording status and full history'}"
+                aria-label="${saved.has(r.artist)?'Remove':'Shortlist'} ${a.name}" ${!saved.has(r.artist)&&!eligible(r)?'disabled':''}>${saved.has(r.artist)?'★':'☆'}</button></div>`
           }).join('')}</div>
           ${pager(page,pages)}
           <p class="hint">Score out of 100 · 75+ priority, 60+ review, 45+ watch. Eligibility is a separate check. An indie deal can still be exclusive.</p>
         </section>${card(chosen)}</div>`}`
+  }
+  function shortlist(){
+    const run=saved.size?Forecast.experiment(s.week):null
+    const board=Shortlist.compare({week:s.week,rows:graded(),saved,eligible,method:s.predictor,
+      ratings:ratings.get(s.week),run})
+    const selected=board.all.find(r=>r.id===s.id)||board.mine[0]||board.all[0]
+    return {s,board,run,selected,card,sleeve}
+  }
+  function openList(example=false){
+    stop()
+    if(example&&!saved.size){
+      s=defaults()
+      const ids=Shortlist.sample(graded(),eligible,Forecast.experiment(s.week))
+      for(const id of ids)saved.add(id)
+    }
+    s.tab='Shortlist'
+    s.page=0
   }
   function replay() {
     const scores=Music.replay(model,s.weights,s.depth)
@@ -300,9 +323,14 @@ const Scout = (() => {
 
   function render() {
     const opts=values=>values.map(x=>[x,x])
-    return `<div class="toolbar scout-menu"><h2>Artist discovery</h2>
-      ${segments('tab',[['Scout','Scout'],['Map','Map'],['Compare','Compare'],['Intake','Intake'],['Shortlist',`Shortlist (${saved.size})`],['Replay','Replay']],s.tab,'Scouting view')}</div>
-      <section class="panel controls scout-controls ${s.expand?'expanded':''} ${s.tab==='Map'?'mapping':''}">
+    const tabs=`<div class="toolbar scout-menu"><h2>Artist discovery</h2>
+      ${segments('tab',[['Scout','Scout'],['Map','Map'],['Compare','Compare'],['Intake','Intake'],['Shortlist',`Shortlist (${saved.size})`],['Replay','Replay']],s.tab,'Scouting view')}</div>`
+    if(s.tab==='Shortlist'&&!saved.size)return tabs+ShortlistView.empty()
+    const weights=s.custom&&s.tab!=='Intake'?`<div class="weights">${model.factors.map((label,i)=>slider('w'+i,label,s.weights[i],1,50,1,n=>n+' pts')).join('')}</div>
+        <p class="hint">Weights are normalized to 100%. Personal scores override the weighted score for that artist and week.</p>`:''
+    if(s.tab==='Shortlist')return tabs+`<section class="panel controls short-controls">${ShortlistView.controls(s)}${weights}</section>
+      <div data-live="prospects">${ShortlistView.render(shortlist())}</div>`
+    return tabs+`<section class="panel controls scout-controls ${s.expand?'expanded':''} ${s.tab==='Map'?'mapping':''}">
         <div class="filters">
           ${!['Replay','Map'].includes(s.tab)?select('week','Observation',model.weeks.map(x=>[x,'Week '+x]),s.week):''}
           ${['Scout','Map'].includes(s.tab)?select('status','Recording status',opts(['Eligible',...model.eligible,'Verify','Major label','All']),s.status)
@@ -316,13 +344,28 @@ const Scout = (() => {
         ${['Scout','Map'].includes(s.tab)?`<button class="link filter-toggle" data-control="expand" value="${s.expand?0:1}">${s.expand?'Fewer filters':'More filters'} ${icon(s.expand?'up':'next',14)}</button>`:''}
         <div class="between tuning" ${s.tab==='Intake'?'style="display:none"':''}>${segments('preset',opts(Object.keys(model.weights)),s.custom?'':s.preset,'Score weights')}
           <button class="link" data-control="custom" value="toggle">${s.custom?'Restore preset':'Tune weights'} ${icon('next',17)}</button></div>
-        ${s.custom&&s.tab!=='Intake'?`<div class="weights">${model.factors.map((label,i)=>slider('w'+i,label,s.weights[i],1,50,1,n=>n+' pts')).join('')}</div>
-        <p class="hint">Weights are normalized to 100%. Compare your mix against listener count in Replay.</p>`:''}
+        ${weights}
       </section>
       ${s.tab==='Intake'?intake():s.tab==='Replay'?replay():`<div data-live="prospects">${s.tab==='Map'?mapView():s.tab==='Compare'?compare():list()}</div>`}`
   }
   function set(k,v) {
     stop()
+    if(k==='example'){openList(true);return}
+    if(k==='to-list'){s.id=+v;openList();return}
+    if(k==='tab'&&v==='Shortlist'){s.id=saved.has(s.id)?s.id:null;s.reveal=false;openList();return}
+    if(k==='review'){s.id=+v;s.reveal=false;s.showDossier=false;return}
+    if(k==='view'||k==='order'||k==='predictor'){
+      s.id=shortlist().selected?.id
+      s[k]=v;return
+    }
+    if(k==='outcomes'){s.outcomes=!s.outcomes;return}
+    if(k==='auto'){ratings.get(s.week)?.delete(+v);s.id=+v;return}
+    if(k.startsWith('personal')){
+      const id=Number(k.slice(8))
+      if(!ratings.has(s.week))ratings.set(s.week,new Map())
+      ratings.get(s.week).set(id,Number(v))
+      s.id=id;return
+    }
     if(k==='snapshot'){const [id,week]=v.split(',').map(Number);focus(id,week,true);return}
     if(k==='expand'){s.expand=+v;return}
     if(k==='dot'){s.id=+v;s.reveal=false;return}
@@ -340,28 +383,48 @@ const Scout = (() => {
     if(k==='clear'){s=defaults();return}
     if(k==='custom'){s.custom=!s.custom; if(!s.custom)s.weights=[...model.weights[s.preset]];return}
     if(k==='reveal'){s.reveal=Boolean(+v);return}
-    if(k==='pin'){
-      if(saved.has(+v)) saved.delete(+v)
+    if(k==='pin'||k==='star'){
+      if(saved.has(+v)){
+        saved.delete(+v)
+        for(const map of ratings.values())map.delete(+v)
+        if(s.tab==='Shortlist'&&s.id===+v)s.id=null
+        s.reveal=false
+      }
       else if(graded().some(r=>r.artist===+v && eligible(r))) saved.add(+v)
       return
     }
     if(k==='pick'){s.id=+v;s.reveal=false;return}
-    s.id=null; s.page=0; s.reveal=false
+    if(k==='week'||k==='tab')s.outcomes=false
+    if(s.tab!=='Shortlist' || k==='tab')s.id=null
+    s.page=0; s.reveal=false;s.showDossier=false
     if(/^w\d$/.test(k)) s.weights[+k[1]]=Number(v)
     else if(k==='preset'){s.preset=v;s.weights=[...model.weights[v]];s.custom=false}
     else s[k]=['week','page','depth','y'].includes(k)?Number(v):v
   }
   function action(name,value) {
+    if(name==='evidence'){
+      s.showDossier=true
+      $('.review-dossier').open=true
+      $('#dossier').focus({preventScroll:true})
+      $('#dossier').scrollIntoView({block:'start'})
+      return
+    }
     if(name==='note')return note(+value)
     if(name==='play-map')return play()
     if(name!=='scout-csv')return
-    const lines=graded().filter(r=>saved.has(r.artist)&&eligible(r)).map(r=>{
+    const {board,run}=shortlist()
+    const lines=board.all.filter(item=>item.valid).map(item=>{
+      const {row:r,prediction:f}=item
       const a=artists[r.artist]
       return [s.week,a.id,a.name,a.genre,a.market,leads(a).map(x=>x[0]).join(" | "),age(a),r.status,distributed(r),r.score,tier(r),r.penalty,
-        ...r.pct,...s.weights,r.proof.filter(p=>p.active).map(p=>p.kind+' '+p.path.join(' > ')).join(' | ')].join(',')
+        ...r.pct,...s.weights,r.proof.filter(p=>p.active).map(p=>p.kind+' '+p.path.join(' > ')).join(' | '),
+        item.manual,item.priority,item.mine,s.predictor,item.p,item.ai,item.shift,f?.net,f?.peers,f?.blend,
+        run?.epochs,run?.seed,item.reason].join(',')
     })
     const header=['week','id','artist','genre','market','discovery','months','status','major_distribution','score','tier','deduction',
-      ...model.factors.map(x=>'percentile '+x),...model.factors.map(x=>'weight '+x),'evidence']
+      ...model.factors.map(x=>'percentile '+x),...model.factors.map(x=>'weight '+x),'evidence','manual_score','my_score','my_rank','forecast_model',
+      'growth_probability','ai_rank','places_higher_in_ai','neural_probability','neighbor_probability',
+      'blend_probability','epochs','seed','forecast_hold']
     download('scout-w'+s.week+'.csv',[header.join(','),...lines].join('\n')+'\n','text/csv')
   }
   function method() {
@@ -369,12 +432,17 @@ const Scout = (() => {
       <p>The three fictional groups are ${model.groups.join(', ')}. Trace effective recording agreements through parent companies. A major path overrides self-declarations. Unknown chains, gaps and conflicting independent evidence require verification. Distribution or publishing alone cannot establish recording status.</p>
       <p>Within each genre compare the first and last four weeks of a twelve-week history, repeat listeners, saves, effective market count, listening outside the biggest song and rising weeks. Repeat, saves, geographic mix and depth are fixed profile measurements in this simulation.</p>
       <p>The balanced weights are 25, 25, 15, 10, 10 and 15. The score uses percentile ranks, subtracting 18 points for concentrated traffic and 12 for an isolated peak above 2.5× the recent median. It prioritizes review and carries no probability or contractual assurance.</p>
-      <code>fieldwork/scout.py · web/music.js</code>`
+      <h3>Compare the shortlist</h3>
+      <p>Your rating replaces the weighted priority for a single artist and week. Forecast Room uses original profile measurements and its current training settings. The default averages the neural network and the outcomes of 15 similar historical artists. The first checkpoint has no training history.</p>
+      <p>Both lists rank only eligible, forecastable picks. Equal values share a rank, then artist IDs order ties. The difference counts places. Growth probabilities describe this simulation only.</p>
+      <code>fieldwork/scout.py · web/music.js · web/shortlist.js</code>`
   }
   function link(){
+    if(s.tab==='Shortlist')return 'scout/shortlist'
     if(['Map','Compare'].includes(s.tab))return 'scout/'+s.tab.toLowerCase()
     if(s.tab==='Scout'&&s.query===person(s.id)?.id)return 'scout/'+s.query+'/'+s.week
     return 'scout'
   }
-  return {render,set,action,method,focus,stop,link,reset:()=>{stop();s=defaults();saved.clear()}}
+  return {render,set,action,method,focus,stop,link,openList,has:id=>saved.has(id),dossier:open=>{s.showDossier=open},
+    reset:()=>{stop();s=defaults();saved.clear();ratings.clear()}}
 })()

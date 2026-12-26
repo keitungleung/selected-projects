@@ -6,6 +6,10 @@ At week 36, Yori Velune leads the scout ranking with 79 points. The trained neur
 
 ![A fitted neural network and editable evidence](images/forecast.png)
 
+## Review a whole shortlist
+
+The [A&R shortlist](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample) reads from the same fitted run as this workspace. It joins by observation week and artist ID. Changing the training seed or pass count in Forecast Room updates the run used on return. Changing a personal score or experimenting with an artist’s inputs leaves the original probabilities intact. [See the comparison method](scout.md#compare-listening-priority-with-predicted-growth).
+
 ## Make a forecast
 
 1. Start at week 36. Change repeat listening or rising weeks and inspect the network and the closest historical profiles.

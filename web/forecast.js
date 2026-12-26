@@ -7,9 +7,15 @@ const Forecast=(()=>{
   const signed=x=>(x>=0?'+':'')+(x*100).toFixed(1)+' pp'
   const fmt=(i,x)=>[x+'%',x+'%',(x/10).toFixed(1)+'%',(x/100).toFixed(2),x+'%',x+'/11',num(Math.round(10**x)),x][i]
   const options=(names)=>names.map(k=>[k,k])
-  function experiment() {
-    const key=[s.week,s.epochs,s.seed].join('-')
-    if(cache?.key!==key) cache={key,...Learning.fit(model,s.week,s.epochs,s.seed)}
+  // Both workspaces use the same fitted run and the same original observations.
+  // What-if edits and revealed labels stay local to the prediction exercise.
+  function experiment(week=s.week) {
+    if(week===model.weeks[0])return null
+    const key=[week,s.epochs,s.seed].join('-')
+    if(cache?.key!==key){
+      const fitted=Learning.fit(model,week,s.epochs,s.seed)
+      cache={key,epochs:s.epochs,seed:s.seed,...fitted,byId:new Map(fitted.rows.map(r=>[r.artist,r]))}
+    }
     return cache
   }
   function chosen() {
@@ -133,7 +139,8 @@ const Forecast=(()=>{
 function render(){
     const run=experiment(), r=chosen(), m=run.models[r.fold]
     const choices=run.rows.map(x=>[x.artist,artists[x.artist].name]).sort((a,b)=>a[1].localeCompare(b[1]))
-    return `<div class="toolbar"><h2>Train in your browser</h2>
+    return `${Scout.has(r.artist)?`<div class="return-list"><a href="#scout/shortlist" class="link">${icon('back')} Back to my shortlist</a></div>`:''}
+      <div class="toolbar"><h2>Train in your browser</h2>
       ${segments('panel',options(['Predict','Evaluate']),s.panel,'Model view')}</div>
       <section class="panel controls">
         <div class="filters">
@@ -151,7 +158,7 @@ function render(){
         <span class="hint">Fictional profiles · Each training outcome was known by week ${s.week}.</span></div>`
   }
   function focus(artist,week=36){
-    s={...defaults(),week,artist}
+    s={...defaults(),week,artist,seed:s.seed,epochs:s.epochs}
   }
   function set(k,v){
     if(k.startsWith('input')){s.changes[+k.slice(5)]=+v;return}
@@ -180,5 +187,5 @@ function render(){
       <code>web/learning.js · web/forecast.js</code>`
   }
   const link=()=>`forecast/${artists[chosen().artist].id}/${s.week}`
-  return {render,set,action,method,focus,link,reset:()=>{s=defaults()}}
+  return {render,set,action,method,focus,link,experiment,reset:()=>{s=defaults()}}
 })()

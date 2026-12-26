@@ -31,7 +31,7 @@ function share(fragment){
   url.hash=fragment
   const file=url.protocol==='file:'
   const value=file?url.hash:url.href
-  show('Share this view',`<p>${file?'This copy is offline. This fragment opens the view when appended to the public portfolio address.':'This link opens the example with default settings. Custom weights, scenarios and decisions stay in this tab.'}</p>
+  show('Share this view',`<p>${fragment==='scout/shortlist'?'This link opens the shortlist tool. Your picks, personal scores and weights stay in this tab.':file?'This copy is offline. This fragment opens the view when appended to the public portfolio address.':'This link opens the example with default settings. Custom weights, scenarios and decisions stay in this tab.'}</p>
     <div class="share-box"><input aria-label="Link" readonly value="${escapeHTML(value)}">
       <button class="primary" data-action="copy">Copy link</button></div><p role="status"></p>`)
   $('.share-box input').select()
@@ -124,10 +124,13 @@ function paint() {
   const k = focus.dataset.control, value = focus.value
   const group = k && [...document.querySelectorAll(`[data-control="${k}"]`)]
   const index = group ? group.indexOf(focus) : -1
+  const top=$('.rank-frame,.review-table')?.scrollTop||0
   const pos = [...document.querySelectorAll('#lab .scroll')].map(x => x.scrollLeft)
   const move=captureMotion()
   $('#lab').innerHTML = active.render()
   move()
+  const frame=$('.rank-frame,.review-table')
+  if(frame)frame.scrollTop=top
   const shareButton=$('.crumb [data-action=share]')
   if(shareButton)shareButton.value=active.link?.()||route
   document.querySelectorAll('#lab .scroll').forEach((x,i) => x.scrollLeft = pos[i] || 0)
@@ -147,6 +150,10 @@ function navigate() {
   const i = projects.findIndex(p => p.id === id)
   route = i !== -1 ? id : id === 'methods' ? id : 'work'
   active = i === -1 ? null : modules[route]
+  if(id==='scout'&&code==='shortlist'){
+    Scout.openList(week==='sample')
+    jumpTo='lab'
+  }
   if(id==='scout'&&['map','compare'].includes(code)){
     Scout.set('clear',1)
     Scout.set('tab',code==='map'?'Map':'Compare')
@@ -188,14 +195,26 @@ function handleControl(el) {
   active.set(el.dataset.control, el.value)
   paint()
   if(['versus','case','inspect-profile','peek','cell'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
-  const anchor = {pick:'dossier',dot:'dossier',row:'recording',inspect:'permission'}[el.dataset.control]
-  if(anchor && (el.dataset.control==='inspect' || window.innerWidth<=875)) {
+  if(el.dataset.control==='to-list'||el.dataset.control==='example')$('#lab').scrollIntoView({block:'start'})
+  const anchor = {review:'score-detail',pick:'dossier',dot:'dossier',row:'recording',inspect:'permission'}[el.dataset.control]
+  if(anchor && (el.dataset.control==='inspect' || window.innerWidth<=(el.dataset.control==='review'?975:875))) {
     const section = document.getElementById(anchor)
     section?.focus({preventScroll:true})
     section?.scrollIntoView({block:'start'})
   }
 }
 
+// Highlight both endpoints without moving the current selection or the slider.
+for(const event of ['pointerover','pointerout','focusin','focusout']){
+  document.addEventListener(event,e=>{
+    const button=e.target.closest?.('button[data-artist-id]')
+    if(!button||button.contains(e.relatedTarget))return
+    const on=event==='pointerover'||event==='focusin'
+    for(const el of document.querySelectorAll(`.rank-grid [data-artist-id="${button.dataset.artistId}"]`)){
+      el.classList.toggle('hover-pick',on)
+    }
+  })
+}
 document.addEventListener('click', e => {
   if(e.target.closest('.directory a'))dialog.close()
   const artist = e.target.closest('a[data-artist]')
@@ -265,6 +284,9 @@ WHERE period = 12;</pre>`)
     default: active?.action?.(el.dataset.action, el.value)
   }
 })
+document.addEventListener('toggle',e=>{
+  if(e.target.matches('.review-dossier')&&e.target.isConnected)Scout.dossier(e.target.open)
+},true)
 document.addEventListener('change', e => {
   if (e.target.matches('select[data-control],input[type=range][data-control]')) handleControl(e.target)
 })
@@ -287,7 +309,14 @@ document.addEventListener('input', e => {
   el.closest('label').querySelector('output').value = next.getAttribute('aria-valuetext')
   for (const area of tmp.querySelectorAll('[data-live]')) {
     const old = document.querySelector(`[data-live="${area.dataset.live}"]`)
-    if (old) old.innerHTML = area.innerHTML
+    if (old && !old.contains(el)){
+      const parent=area.parentElement.closest('[data-live]')
+      if(parent&&!document.querySelector(`[data-live="${parent.dataset.live}"]`)?.contains(el))continue
+      const scroller=old.querySelector('.rank-frame,.review-table')
+      const top=scroller?.scrollTop||0
+      old.innerHTML=area.innerHTML
+      if(top)old.querySelector('.rank-frame,.review-table').scrollTop=top
+    }
   }
 })
 dialog.addEventListener('click', e => {
