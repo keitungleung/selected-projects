@@ -54,7 +54,7 @@ const projects = [
     question:'Can a neural network spot lasting audience growth better than a simple historical average?',
     scale:'Five artist folds · three test weeks' },
   { id:'lineup', name:'Lineup studio', field:'Festival programming', tech:'Dynamic programming',
-    description:'Turn your picks into a one-night festival. Pin a headliner, set a budget and take home a custom show poster.',
+    description:'Book a festival with your live room. Compare the group’s lineup with your picks and AI, then print the poster.',
     question:'Who makes the bill when time, money and musical variety all matter?',
     scale:'Six slots · one stage' }
 ]

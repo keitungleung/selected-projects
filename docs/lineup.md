@@ -4,6 +4,36 @@ Open [the festival planner](https://keitungleung.github.io/selected-projects/#li
 
 ![Lineup studio with a running order, stage clock and poster](images/lineup.png)
 
+## Program a live room
+
+In [A&R radar](scout.md#live-group-scoring), start a room from your shortlist and choose **Build festival lineup**. You can return through **My live rooms** in Lineup studio. To try the controls alone, [open the practice room](https://keitungleung.github.io/selected-projects/#lineup/compare). Its four fictional guest ballots stay separate from live scores.
+
+![Three festival tickets with an artist overlap grid and score comparison](images/festival.png)
+
+All three searches use the room’s week, the same eligible artists with host priorities, and the same stage rules. Pinning a headliner reserves the last slot in every lineup. On small screens use **Edit rules** and switch between **Lineups**, **Shared acts** and **Scores**.
+
+| Lineup | What the planner maximizes |
+| --- | --- |
+| Room | Sum of each artist’s mean rating across the host and guests who scored them. Before any guest votes, the host is the only voter. |
+| You or Host | Sum of the host’s original priorities. Guests can switch this column to their own ratings. |
+| AI | Sum of each booked artist’s predicted probability of sustained eight-week growth, rounded per artist to four decimals. The model uses the room’s original training settings. Week 12 lacks earlier evidence, so only human lineups appear. |
+
+**Guests only** leaves the host out of the group mean and restricts every search to artists with at least one guest rating. Zero counts. Unanswered cells carry no weight. Revisions replace the previous rating from that seat. The optimizer represents means with a common denominator for one through 25 voters so display rounding cannot change the result.
+
+### Read the tradeoffs
+
+In the practice room, two artists make all three lineups. Choosing the room’s bill over the host’s adds Kivo Nevra and Avri Onda in place of Veyo Nevra and Yori Velune. It costs $100 less and uses five more minutes. The group awards its own bill 310.4 points and the host’s bill 275.8. The AI gives those same bills 1.62 and 1.51 expected growth lifts. Compare down a single column to keep the units consistent.
+
+Select an artist to trace their set times and see each vote. **Inspect any eligible act** also includes artists who missed every bill. Try pinning one to see who loses a spot. Choose **Poster** to switch running orders, change the artwork and save a PNG. The comparison CSV includes all available schedules, fees, aggregate and host scores, guest counts, model probabilities and your guest score when using **My picks**.
+
+### Invite the panel
+
+**Share setup** includes the room invitation and a copy of the stage rules, poster palette and chosen bill. Each browser opens the host as its initial personal comparison. New guests score the shortlist before seeing group results. Open **Build festival lineup** from those results to continue with the shared settings.
+
+Votes update live. Changes to your booking limits stay in your browser’s URL. Share the new setup to compare another budget. The link contains no scores or edit keys, but anyone with it can join and rate. Room access ends when the host deletes the room or after seven days. Downloaded files remain with their owners.
+
+[Studio view](../web/festival.js) · [Scoring tests](../tests/festival.test.cjs) · [Three-browser checks](../tests/rooms-browser.cjs)
+
 ## A worked show
 
 Start at 18:00 with a $5,200 booking ceiling, 165 minutes, five slots and one act per genre. Under those rules booking the highest scores first produces 229 points from three artists. The optimizer finds 292 points.

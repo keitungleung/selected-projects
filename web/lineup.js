@@ -31,8 +31,7 @@ const Lineup=(()=>{
     }
     const frame=model.frames[model.weeks.indexOf(week)]
     roster=pool.filter(r=>r.priority!==null&&frame[r.id].raw&&model.eligible.includes(frame[r.id].status)).map(r=>{
-      const {name,draw,genre}=model.artists[r.id]
-      return {...r,name,draw,genre,fee:100*(4+Math.round(draw/50)+r.id%5),minutes:20+5*(r.id%5)}
+      return {...r,...Bill.terms(r.id,model.artists[r.id])}
     })
     skipped=pool.length-roster.length
     if(!canPredict()&&s.goal==='ai')s.goal='score'
@@ -48,8 +47,8 @@ const Lineup=(()=>{
     const acts=roster.map(a=>({...a,points:s.goal==='ai'?Math.round(10000*a.ai):s.goal==='draw'?a.draw:a.priority}))
     return Bill.solve(acts,s)
   }
-  function poster(plan){
-    const [paper,ink,flare,white]=themes[s.theme]
+  function poster(plan,theme=s.theme,edition=week,credit='FIELDWORK LIVE'){
+    const [paper,ink,flare,white]=themes[theme]
     const acts=plan.schedule.slice().reverse()
     const rings=Array.from({length:28},(_,i)=>`<ellipse rx="${64+i*6}" ry="${28+i*1.85}" transform="rotate(${i*6})" stroke-width="3.8" stroke="${ink}" fill="none"/>`).join('')
     const star=(x,y,scale)=>`<path transform="translate(${x} ${y}) scale(${scale})" d="M0-55 Q3-4 50 0 Q3 4 0 55 Q-3 4-50 0 Q-3-4 0-55Z" fill="${white}"/>`
@@ -63,7 +62,7 @@ const Lineup=(()=>{
     return `<svg xmlns="http://www.w3.org/2000/svg" class="gig-print" role="img" aria-label="Nightfall festival poster" width="640" height="880" viewBox="0 0 640 880" font-family="Helvetica,Arial,sans-serif" fill="${ink}">
       <rect width="640" height="880" fill="${paper}"/>
       <path d="M32 67H608M32 20H608" stroke="${ink}" stroke-width="2"/>
-      <g font-size="18" font-weight="bold" letter-spacing="2"><text x="32" y="50">FIELDWORK LIVE</text><text text-anchor="end" x="608" y="50">VOL. ${String(week).padStart(2,'0')}  /  ONE STAGE</text></g>
+      <g font-size="18" font-weight="bold" letter-spacing="2"><text x="32" y="50">${escapeHTML(credit)}</text><text text-anchor="end" x="608" y="50">VOL. ${String(edition).padStart(2,'0')}  /  ONE STAGE</text></g>
       <text x="27" y="169" font-size="106" textLength="580" lengthAdjust="spacingAndGlyphs" font-weight="900" letter-spacing="-6">NIGHTFALL</text>
       <circle cx="320" cy="367" r="175" fill="${flare}"/>
       <g transform="translate(320 360) scale(1 .78)"><g class="gig-spin">${rings}</g><circle r="22" fill="${ink}"/><circle r="6" fill="${white}"/></g>
@@ -80,8 +79,11 @@ const Lineup=(()=>{
     return `<div class="toolbar"><div><span class="eyebrow">One stage / Week ${week}</span><h2>Program the night</h2></div>
       <div class="short-actions"><a class="link" href="#${joint?joint.path:'scout/shortlist'}">${icon('back',16)} ${joint?'Joint review':'My shortlist'}</a>
       ${select('pool','Artist pool',sets,source)}</div></div>
-      <div class="panel show-controls">
-        ${select('goal','Maximize',goals,s.goal)}
+      ${controls(s,roster,select('goal','Maximize',goals,s.goal))}`
+  }
+  function controls(s,roster,first){
+    return `<div class="panel show-controls">
+        ${first}
         ${select('lock','Headliner',[['auto','Best fit'],...roster.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(a=>[a.id,a.name+' · '+money(a.fee)])],s.lock??'auto')}
         ${select('unique','Genre mix',[[1,'One per genre'],[0,'Allow repeats']],+s.unique)}
         ${slider('budget','Booking budget',s.budget,1000,12000,100,money)}
@@ -139,24 +141,24 @@ const Lineup=(()=>{
       const lines=p.schedule.map(a=>[clock(a.at),clock(a.end),a.name,a.genre,a.fee,a.priority,a.ai,a.draw].join(','))
       download('nightfall.csv',['start,end,artist,genre,fee_usd,priority,ai_probability,draw',...lines].join('\n')+'\n','text/csv')
     }
-    if(k==='poster'){
-      const svg=poster(p)
-      const fallback=()=>download('nightfall.svg',svg,'image/svg+xml')
-      const im=new Image()
-      im.onerror=fallback
-      im.onload=()=>{
-        const canvas=document.createElement('canvas')
-        canvas.width=1280;canvas.height=1760
-        canvas.getContext('2d').drawImage(im,0,0,1280,1760)
-        canvas.toBlob(blob=>blob?download('nightfall.png',blob,'image/png'):fallback())
-      }
-      im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+    if(k==='poster')savePoster(poster(p))
+  }
+  function savePoster(svg,file='nightfall'){
+    const fallback=()=>download(file+'.svg',svg,'image/svg+xml')
+    const im=new Image()
+    im.onerror=fallback
+    im.onload=()=>{
+      const canvas=document.createElement('canvas')
+      canvas.width=1280;canvas.height=1760
+      canvas.getContext('2d').drawImage(im,0,0,1280,1760)
+      canvas.toBlob(blob=>blob?download(file+'.png',blob,'image/png'):fallback())
     }
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
   }
   function method(){
     return `<h3>Stage time, money and one headliner</h3><p>A dynamic program tracks the best score for each act count, dollar cost and elapsed time. Each act costs $100 × (4 + round(draw / 50) + artist index modulo 5), with a 20 to 40 minute set. We reserve the pinned headliner first and group candidates by genre when repeats are off.</p>
       <p>Priority uses the current week’s ratings, or both people’s mean in a joint session. Growth sums forecast probabilities rounded to four decimal places. Draw sums individual audience estimates. All three objectives reward more acts within the chosen limits. Ties favor more sets, lower fees and shorter shows, in that order.</p>
       <p>Compare the optimum to booking in descending score order under the same constraints. Artists play in ascending draw order with the pinned headliner last.</p>`
   }
-  return {open,set,action,method,render:()=>options()+`<div data-live="show">${showPlan()}</div>`,reset:()=>{s=defaults()}}
+  return {open,set,action,method,controls,defaults,poster,savePoster,clock,themes:Object.keys(themes),render:()=>Festival.launcher()+options()+`<div data-live="show">${showPlan()}</div>`,reset:()=>{s=defaults()}}
 })()

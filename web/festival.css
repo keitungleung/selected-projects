@@ -1,0 +1,172 @@
+/* Nightfall · one color for each way to book the night */
+.fest-group {--stock:#ff9070}
+.fest-solo {--stock:#ffe075}
+.fest-ai {--stock:#89dfbe}
+.fest-launch {display:flex;align-items:center;gap:22px;padding:16px 22px;border-radius:10px;background:#192d25;color:#fffef0;margin-bottom:22px}
+.fest-launch b {display:block;font-size:20px;font-weight:550;letter-spacing:-.03em}
+.fest-launch span {color:#d6e4d9;font-size:14px;display:block}
+.fest-launch a {flex:none;color:var(--ink);margin-left:auto}
+.fest-mark {display:flex;flex:none;padding-left:12px}
+.fest-mark i {width:42px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#1a241e 1px,#1a241e 3px,var(--stock) 4px,var(--stock) 5px);border:3px solid var(--stock);margin-left:-12px}
+.fest-mark i:before {content:'';display:block;margin:11px;width:14px;height:14px;border-radius:50%;background:var(--stock)}
+.festival {font-variant-numeric:tabular-nums}
+.festival .toolbar {padding-bottom:10px}
+.festival .show-controls {padding:18px 22px;margin-bottom:14px;gap:14px 24px}
+.fest-note,.fest-caption,.fest-range {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;color:var(--sub);font-size:14px;margin-bottom:14px}
+.fest-note .link {min-height:24px}
+.fest-caption b {color:var(--ink);font-weight:550}
+.fest-tickets {display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;margin-bottom:20px}
+.fest-ticket {position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--stock);border-radius:12px;--pad:clamp(14px,1.65vw,26px)}
+.fest-top {height:auto;border:0;gap:0;padding:var(--pad);padding-bottom:8px}
+.fest-top>div {z-index:1}
+.fest-top span {font:500 clamp(11px,.9vw,14px) var(--mono);text-transform:uppercase;letter-spacing:.025em}
+.fest-top h3 {font-size:clamp(48px,4.7vw,76px);font-weight:550;letter-spacing:-.067em;line-height:1.03;margin:6px 0}
+.fest-top b {font-size:clamp(14px,1.25vw,19px);font-weight:500;letter-spacing:-.02em}
+.fest-seal {width:40%;max-width:184px;flex:none;margin-right:-3%}
+.fest-solo .gig-spin {animation-duration:90s;animation-direction:reverse}
+.fest-ai .gig-spin {animation-duration:66s}
+.fest-cast {flex:1;margin:4px var(--pad) 0;border-top:2px solid}
+.fest-cast button {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 4px;border-bottom:1px solid #17181545}
+.fest-cast button:last-child {border:0}
+.fest-cast span {font:500 clamp(12px,1vw,15px) var(--mono)}
+.fest-cast b {font-size:clamp(16px,1.42vw,23px);line-height:1.12;letter-spacing:-.04em;font-weight:550}
+.fest-cast button:first-child b {font-size:clamp(20px,1.85vw,29px)}
+.fest-cast small {display:block;margin-top:4px;font:11px var(--mono);text-transform:uppercase;color:inherit;letter-spacing:.05em}
+.fest-cast :is(button:hover,.hover-pick,[aria-pressed=true]) {background:#fffff259;border-radius:5px}
+.fest-stub {position:relative;margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:3px;padding:8px var(--pad);border-top:1.5px dashed #17181594;font-size:14px;font-weight:550}
+.fest-stub:before,.fest-stub:after {content:'';position:absolute;top:-11px;left:-10px;width:20px;height:20px;background:var(--paper);border-radius:50%}
+.fest-stub:after {left:auto;right:-10px}
+.fest-stub .link {gap:3px}
+.fest-analysis {display:grid;grid-template-columns:1.14fr 1fr;gap:18px;align-items:start}
+.fest-analysis h2 {font-size:clamp(21px,1.8vw,26px)}
+.fest-map .between {gap:6px 12px}
+.fest-map p {margin:3px 0 0}
+.fest-matrix {margin:15px 0}
+.fest-matrix>* {display:grid;grid-template-columns:1.75fr repeat(var(--n),minmax(0,1fr));gap:5px;align-items:center;width:100%;text-align:left;padding:3px;font-size:14px}
+.fest-matrix span {text-align:center}
+.fest-columns {font-size:13px;color:var(--sub)}
+.fest-columns span:first-child {text-align:left;padding-left:5px}
+.fest-matrix button {border-radius:6px}
+.fest-matrix button span {background:var(--stock,#eeefe8);font:500 14px/30px var(--mono);border-radius:4px}
+.fest-matrix button b {font-weight:500;padding-left:5px}
+.fest-matrix button:is(:hover,.hover-pick,[aria-pressed=true]) {background:#20372e;color:white}
+.fest-matrix button:is(:hover,.hover-pick,[aria-pressed=true]) span {color:var(--ink)}
+.fest-inspect {display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.fest-inspect .artist-line {flex:auto;gap:10px;min-width:0}
+.fest-inspect .picker {flex:auto;min-width:0;font-size:13px;gap:3px}
+.fest-inspect .picker select {height:36px;padding:5px;min-width:0;font-size:14px}
+.fest-inspect .secondary {padding:8px 12px}
+.fest-facts {display:flex;gap:14px}
+.fest-facts b {display:block;font-size:19px;line-height:1.12;letter-spacing:-.035em}
+.fest-facts small {font-size:13px}
+.fest-range {margin:12px 0 0;font-size:13px}
+.fest-stats {margin:18px 0}
+.fest-stats>div {display:grid;align-items:center;grid-template-columns:.8fr repeat(var(--n),minmax(0,1fr));column-gap:14px;font-size:14px}
+.fest-stats>div+div {border-top:1px solid var(--line);padding:20px 0}
+.fest-stats>div:first-child {padding-bottom:9px;color:var(--sub);font-size:13px}
+.fest-stats b {font-weight:550}
+.fest-stats>div>b i {display:inline-block;width:10px;height:10px;background:var(--stock);border-radius:50%;margin-right:5px}
+.fest-stats span b {display:block;font-size:clamp(19px,1.65vw,26px);letter-spacing:-.045em;font-weight:500}
+.fest-stats span i {display:block;height:10px;border-radius:2px;background:#eeeee7;overflow:hidden}
+.fest-stats span i i {background:var(--stock);transform-origin:left center}
+#festival-stage {scroll-margin-top:18px;border-top:1px solid var(--line);padding:24px 0}
+#festival-stage :is(.set-track span,.set-time>b) {background:var(--stock)}
+#festival-stage .run-show>.link {margin-top:10px}
+@media(prefers-reduced-motion:no-preference){
+  .fest-mark i {animation:fest-rise 3s ease-in-out infinite}
+  .fest-mark i:nth-child(2){animation-delay:-2s}
+  .fest-mark i:last-child{animation-delay:-1s}
+  @keyframes fest-rise {50%{transform:translateY(-5px)}}
+}
+@media(max-width:1130px){
+  .fest-analysis,.fest-tickets {gap:12px}
+  .fest-analysis .panel {padding:16px}
+  .fest-stats>div {column-gap:9px}
+  .fest-top span {font-size:10px}
+  .fest-cast button {gap:7px;padding-inline:2px}
+  .fest-stub,.fest-stub .link {font-size:13px}
+}
+@media(max-width:975px){
+  .fest-analysis {grid-template-columns:minmax(0,1fr);gap:0}
+  .fest-stats>div+div {padding:10px 0}
+  .fest-cast button {gap:5px}
+  .fest-cast button:first-child b {font-size:17px}
+  .fest-top h3 {font-size:40px}
+  .fest-seal {width:33%}
+  .fest-top b {font-size:13px}
+  .fest-stub .link svg {display:none}
+  .fest-ticket {--pad:12px}
+  .fest-launch {gap:14px}
+  .fest-mark {display:none}
+}
+@media(max-width:780px){
+  .fest-tickets {grid-template-columns:minmax(0,1fr);margin-bottom:14px}
+  .fest-ticket {--pad:18px}
+  .fest-top {padding-block:12px 6px}
+  .fest-top h3 {font-size:43px;margin-block:2px}
+  .fest-top span {font-size:12px}
+  .fest-seal {width:95px;margin-right:0}
+  .fest-cast button {gap:12px;padding:8px 3px;min-height:39px}
+  .fest-cast b,.fest-cast button:first-child b {font-size:18px}
+  .fest-stub {padding-block:4px}
+  .fest-stub .link svg {display:block}
+  .fest-launch {flex-wrap:wrap;gap:12px}
+  .fest-launch a {margin:0}
+  .festival .show-controls {gap:14px;padding:15px}
+}
+@media(max-width:650px){
+  .festival .room-title .short-actions {gap:8px;justify-content:start}
+  .festival .room-title .primary {padding:10px}
+  .fest-caption,.fest-note {font-size:13px}
+  .fest-launch {padding:16px}
+  .fest-launch b {font-size:18px}
+  .fest-launch span {font-size:13px}
+  .fest-stats>div {grid-template-columns:repeat(calc(var(--n) + 1),minmax(0,1fr));gap:8px;font-size:13px}
+  .fest-stats>div:first-child,.fest-matrix>* {font-size:12px}
+  .fest-stats>div>b i {display:none}
+  .fest-stats span b {font-size:18px}
+  .fest-inspect .artist-line {width:100%}
+  .fest-inspect .secondary {padding:8px;font-size:13px}
+  .fest-matrix button b,.fest-columns span:first-child {padding:0}
+  .fest-matrix button span {font-size:12px;line-height:35px}
+  .fest-facts {gap:9px}
+  .fest-facts b {font-size:17px}
+}
+@media(max-width:380px){
+  .festival .show-controls {padding:12px;gap:12px 8px}
+  .fest-analysis .panel {padding:13px}
+  .festival .picker select {font-size:13px}
+  .fest-ticket {--pad:14px}
+  .fest-stats>div {gap:5px}
+  .fest-stats span b {font-size:16px}
+  .fest-matrix>* {gap:3px}
+  .fest-matrix button span {font-size:11px}
+}
+
+.fest-switch,.fest-limits>button {display:none}
+.fest-swap {background:#1d382f;color:#fff9e6;padding:9px 16px;border-radius:6px;margin:0 0 14px;font-size:14px}
+.fest-swap b {color:#ffdf74;margin-right:10px}
+@media(max-width:780px){
+  .fest-view {scroll-margin-top:12px}
+  .fest-switch {display:block;margin:8px 0 14px}
+  .fest-switch .segments {width:100%}
+  .fest-view:not([data-section=tickets]) .fest-tickets,
+  .fest-view[data-section=tickets] .fest-analysis,
+  .fest-view[data-section=acts] .fest-totals,
+  .fest-view[data-section=totals] .fest-map,
+  .fest-limits:not(.editing) .show-controls {display:none}
+  .fest-limits>button {display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;font-size:14px;font-weight:550;text-align:left;padding:11px 13px;background:#e7ebe1;border-radius:7px;margin-bottom:12px}
+  .fest-limits>button b {flex:none;font-size:13px;border-bottom:1px solid}
+  .fest-limits>button small {font-weight:400;font-size:13px}
+}
+
+.fest-diff {margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.fest-diff>div {display:grid;grid-template-columns:60px 1fr;align-items:start;border-left:4px solid var(--stock);padding-left:10px;margin-top:12px}
+.fest-diff small {display:block;font-size:13px}
+.fest-ballots {display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.fest-ballots span {display:grid;gap:2px;text-align:center}
+.fest-ballots small {font:12px/1.4 var(--mono)}
+.fest-ballots b {min-width:38px;padding:7px 3px;border-radius:4px;font-size:14px;background:linear-gradient(to top,#b1e3c5 var(--rating),#eff0eb var(--rating))}
+@media(max-width:975px){
+  .fest-diff>div {grid-template-columns:52px 1fr}
+}

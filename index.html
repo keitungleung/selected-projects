@@ -1075,6 +1075,179 @@ dialog:has(.directory) {width:min(810px,94%);padding:clamp(18px,3vw,32px)}
   .same-picks strong {font-size:18px}
 }
 @media(max-width:480px){.same-picks {grid-template-columns:1fr}}
+
+/* Nightfall · one color for each way to book the night */
+.fest-group {--stock:#ff9070}
+.fest-solo {--stock:#ffe075}
+.fest-ai {--stock:#89dfbe}
+.fest-launch {display:flex;align-items:center;gap:22px;padding:16px 22px;border-radius:10px;background:#192d25;color:#fffef0;margin-bottom:22px}
+.fest-launch b {display:block;font-size:20px;font-weight:550;letter-spacing:-.03em}
+.fest-launch span {color:#d6e4d9;font-size:14px;display:block}
+.fest-launch a {flex:none;color:var(--ink);margin-left:auto}
+.fest-mark {display:flex;flex:none;padding-left:12px}
+.fest-mark i {width:42px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#1a241e 1px,#1a241e 3px,var(--stock) 4px,var(--stock) 5px);border:3px solid var(--stock);margin-left:-12px}
+.fest-mark i:before {content:'';display:block;margin:11px;width:14px;height:14px;border-radius:50%;background:var(--stock)}
+.festival {font-variant-numeric:tabular-nums}
+.festival .toolbar {padding-bottom:10px}
+.festival .show-controls {padding:18px 22px;margin-bottom:14px;gap:14px 24px}
+.fest-note,.fest-caption,.fest-range {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;color:var(--sub);font-size:14px;margin-bottom:14px}
+.fest-note .link {min-height:24px}
+.fest-caption b {color:var(--ink);font-weight:550}
+.fest-tickets {display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;margin-bottom:20px}
+.fest-ticket {position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--stock);border-radius:12px;--pad:clamp(14px,1.65vw,26px)}
+.fest-top {height:auto;border:0;gap:0;padding:var(--pad);padding-bottom:8px}
+.fest-top>div {z-index:1}
+.fest-top span {font:500 clamp(11px,.9vw,14px) var(--mono);text-transform:uppercase;letter-spacing:.025em}
+.fest-top h3 {font-size:clamp(48px,4.7vw,76px);font-weight:550;letter-spacing:-.067em;line-height:1.03;margin:6px 0}
+.fest-top b {font-size:clamp(14px,1.25vw,19px);font-weight:500;letter-spacing:-.02em}
+.fest-seal {width:40%;max-width:184px;flex:none;margin-right:-3%}
+.fest-solo .gig-spin {animation-duration:90s;animation-direction:reverse}
+.fest-ai .gig-spin {animation-duration:66s}
+.fest-cast {flex:1;margin:4px var(--pad) 0;border-top:2px solid}
+.fest-cast button {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 4px;border-bottom:1px solid #17181545}
+.fest-cast button:last-child {border:0}
+.fest-cast span {font:500 clamp(12px,1vw,15px) var(--mono)}
+.fest-cast b {font-size:clamp(16px,1.42vw,23px);line-height:1.12;letter-spacing:-.04em;font-weight:550}
+.fest-cast button:first-child b {font-size:clamp(20px,1.85vw,29px)}
+.fest-cast small {display:block;margin-top:4px;font:11px var(--mono);text-transform:uppercase;color:inherit;letter-spacing:.05em}
+.fest-cast :is(button:hover,.hover-pick,[aria-pressed=true]) {background:#fffff259;border-radius:5px}
+.fest-stub {position:relative;margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:3px;padding:8px var(--pad);border-top:1.5px dashed #17181594;font-size:14px;font-weight:550}
+.fest-stub:before,.fest-stub:after {content:'';position:absolute;top:-11px;left:-10px;width:20px;height:20px;background:var(--paper);border-radius:50%}
+.fest-stub:after {left:auto;right:-10px}
+.fest-stub .link {gap:3px}
+.fest-analysis {display:grid;grid-template-columns:1.14fr 1fr;gap:18px;align-items:start}
+.fest-analysis h2 {font-size:clamp(21px,1.8vw,26px)}
+.fest-map .between {gap:6px 12px}
+.fest-map p {margin:3px 0 0}
+.fest-matrix {margin:15px 0}
+.fest-matrix>* {display:grid;grid-template-columns:1.75fr repeat(var(--n),minmax(0,1fr));gap:5px;align-items:center;width:100%;text-align:left;padding:3px;font-size:14px}
+.fest-matrix span {text-align:center}
+.fest-columns {font-size:13px;color:var(--sub)}
+.fest-columns span:first-child {text-align:left;padding-left:5px}
+.fest-matrix button {border-radius:6px}
+.fest-matrix button span {background:var(--stock,#eeefe8);font:500 14px/30px var(--mono);border-radius:4px}
+.fest-matrix button b {font-weight:500;padding-left:5px}
+.fest-matrix button:is(:hover,.hover-pick,[aria-pressed=true]) {background:#20372e;color:white}
+.fest-matrix button:is(:hover,.hover-pick,[aria-pressed=true]) span {color:var(--ink)}
+.fest-inspect {display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.fest-inspect .artist-line {flex:auto;gap:10px;min-width:0}
+.fest-inspect .picker {flex:auto;min-width:0;font-size:13px;gap:3px}
+.fest-inspect .picker select {height:36px;padding:5px;min-width:0;font-size:14px}
+.fest-inspect .secondary {padding:8px 12px}
+.fest-facts {display:flex;gap:14px}
+.fest-facts b {display:block;font-size:19px;line-height:1.12;letter-spacing:-.035em}
+.fest-facts small {font-size:13px}
+.fest-range {margin:12px 0 0;font-size:13px}
+.fest-stats {margin:18px 0}
+.fest-stats>div {display:grid;align-items:center;grid-template-columns:.8fr repeat(var(--n),minmax(0,1fr));column-gap:14px;font-size:14px}
+.fest-stats>div+div {border-top:1px solid var(--line);padding:20px 0}
+.fest-stats>div:first-child {padding-bottom:9px;color:var(--sub);font-size:13px}
+.fest-stats b {font-weight:550}
+.fest-stats>div>b i {display:inline-block;width:10px;height:10px;background:var(--stock);border-radius:50%;margin-right:5px}
+.fest-stats span b {display:block;font-size:clamp(19px,1.65vw,26px);letter-spacing:-.045em;font-weight:500}
+.fest-stats span i {display:block;height:10px;border-radius:2px;background:#eeeee7;overflow:hidden}
+.fest-stats span i i {background:var(--stock);transform-origin:left center}
+#festival-stage {scroll-margin-top:18px;border-top:1px solid var(--line);padding:24px 0}
+#festival-stage :is(.set-track span,.set-time>b) {background:var(--stock)}
+#festival-stage .run-show>.link {margin-top:10px}
+@media(prefers-reduced-motion:no-preference){
+  .fest-mark i {animation:fest-rise 3s ease-in-out infinite}
+  .fest-mark i:nth-child(2){animation-delay:-2s}
+  .fest-mark i:last-child{animation-delay:-1s}
+  @keyframes fest-rise {50%{transform:translateY(-5px)}}
+}
+@media(max-width:1130px){
+  .fest-analysis,.fest-tickets {gap:12px}
+  .fest-analysis .panel {padding:16px}
+  .fest-stats>div {column-gap:9px}
+  .fest-top span {font-size:10px}
+  .fest-cast button {gap:7px;padding-inline:2px}
+  .fest-stub,.fest-stub .link {font-size:13px}
+}
+@media(max-width:975px){
+  .fest-analysis {grid-template-columns:minmax(0,1fr);gap:0}
+  .fest-stats>div+div {padding:10px 0}
+  .fest-cast button {gap:5px}
+  .fest-cast button:first-child b {font-size:17px}
+  .fest-top h3 {font-size:40px}
+  .fest-seal {width:33%}
+  .fest-top b {font-size:13px}
+  .fest-stub .link svg {display:none}
+  .fest-ticket {--pad:12px}
+  .fest-launch {gap:14px}
+  .fest-mark {display:none}
+}
+@media(max-width:780px){
+  .fest-tickets {grid-template-columns:minmax(0,1fr);margin-bottom:14px}
+  .fest-ticket {--pad:18px}
+  .fest-top {padding-block:12px 6px}
+  .fest-top h3 {font-size:43px;margin-block:2px}
+  .fest-top span {font-size:12px}
+  .fest-seal {width:95px;margin-right:0}
+  .fest-cast button {gap:12px;padding:8px 3px;min-height:39px}
+  .fest-cast b,.fest-cast button:first-child b {font-size:18px}
+  .fest-stub {padding-block:4px}
+  .fest-stub .link svg {display:block}
+  .fest-launch {flex-wrap:wrap;gap:12px}
+  .fest-launch a {margin:0}
+  .festival .show-controls {gap:14px;padding:15px}
+}
+@media(max-width:650px){
+  .festival .room-title .short-actions {gap:8px;justify-content:start}
+  .festival .room-title .primary {padding:10px}
+  .fest-caption,.fest-note {font-size:13px}
+  .fest-launch {padding:16px}
+  .fest-launch b {font-size:18px}
+  .fest-launch span {font-size:13px}
+  .fest-stats>div {grid-template-columns:repeat(calc(var(--n) + 1),minmax(0,1fr));gap:8px;font-size:13px}
+  .fest-stats>div:first-child,.fest-matrix>* {font-size:12px}
+  .fest-stats>div>b i {display:none}
+  .fest-stats span b {font-size:18px}
+  .fest-inspect .artist-line {width:100%}
+  .fest-inspect .secondary {padding:8px;font-size:13px}
+  .fest-matrix button b,.fest-columns span:first-child {padding:0}
+  .fest-matrix button span {font-size:12px;line-height:35px}
+  .fest-facts {gap:9px}
+  .fest-facts b {font-size:17px}
+}
+@media(max-width:380px){
+  .festival .show-controls {padding:12px;gap:12px 8px}
+  .fest-analysis .panel {padding:13px}
+  .festival .picker select {font-size:13px}
+  .fest-ticket {--pad:14px}
+  .fest-stats>div {gap:5px}
+  .fest-stats span b {font-size:16px}
+  .fest-matrix>* {gap:3px}
+  .fest-matrix button span {font-size:11px}
+}
+
+.fest-switch,.fest-limits>button {display:none}
+.fest-swap {background:#1d382f;color:#fff9e6;padding:9px 16px;border-radius:6px;margin:0 0 14px;font-size:14px}
+.fest-swap b {color:#ffdf74;margin-right:10px}
+@media(max-width:780px){
+  .fest-view {scroll-margin-top:12px}
+  .fest-switch {display:block;margin:8px 0 14px}
+  .fest-switch .segments {width:100%}
+  .fest-view:not([data-section=tickets]) .fest-tickets,
+  .fest-view[data-section=tickets] .fest-analysis,
+  .fest-view[data-section=acts] .fest-totals,
+  .fest-view[data-section=totals] .fest-map,
+  .fest-limits:not(.editing) .show-controls {display:none}
+  .fest-limits>button {display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;font-size:14px;font-weight:550;text-align:left;padding:11px 13px;background:#e7ebe1;border-radius:7px;margin-bottom:12px}
+  .fest-limits>button b {flex:none;font-size:13px;border-bottom:1px solid}
+  .fest-limits>button small {font-weight:400;font-size:13px}
+}
+
+.fest-diff {margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.fest-diff>div {display:grid;grid-template-columns:60px 1fr;align-items:start;border-left:4px solid var(--stock);padding-left:10px;margin-top:12px}
+.fest-diff small {display:block;font-size:13px}
+.fest-ballots {display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.fest-ballots span {display:grid;gap:2px;text-align:center}
+.fest-ballots small {font:12px/1.4 var(--mono)}
+.fest-ballots b {min-width:38px;padding:7px 3px;border-radius:4px;font-size:14px;background:linear-gradient(to top,#b1e3c5 var(--rating),#eff0eb var(--rating))}
+@media(max-width:975px){
+  .fest-diff>div {grid-template-columns:52px 1fr}
+}
 </style>
 </head>
 <body>
@@ -1626,7 +1799,7 @@ const projects = [
     question:'Can a neural network spot lasting audience growth better than a simple historical average?',
     scale:'Five artist folds · three test weeks' },
   { id:'lineup', name:'Lineup studio', field:'Festival programming', tech:'Dynamic programming',
-    description:'Turn your picks into a one-night festival. Pin a headliner, set a budget and take home a custom show poster.',
+    description:'Book a festival with your live room. Compare the group’s lineup with your picks and AI, then print the poster.',
     question:'Who makes the bill when time, money and musical variety all matter?',
     scale:'Six slots · one stage' }
 ]
@@ -4148,7 +4321,44 @@ const Bill=(()=>{
       })
     return {...best,schedule,simple}
   }
-  return {solve,change}
+  function terms(id,{name,draw,genre}){
+    return {id,name,draw,genre,fee:100*(4+Math.round(draw/50)+id%5),minutes:20+5*(id%5)}
+  }
+
+  // A group mean can have any denominator from 1 through 25. Their least
+  // common multiple keeps sums exact, even across partially rated artists.
+  // The maximum six-set total stays below Number.MAX_SAFE_INTEGER.
+  const scale={group:26771144400,solo:1,ai:10000}
+  function festival(pool,rules){
+    const roster=[]
+    for(const row of pool){
+      if(row.host===null||row.solo===null)continue
+      const marks=row.raw.filter(n=>n!==null)
+      const votes=marks.length
+      if(!rules.guests)marks.push(row.host)
+      if(!marks.length)continue
+      const total=marks.reduce((s,n)=>s+n,0)
+      roster.push({...row,votes,group:total/marks.length,units:{
+        group:total*(scale.group/marks.length),solo:row.solo,
+        ai:row.ai===null?null:Math.round(scale.ai*row.ai)
+      }})
+    }
+    const keys=['group','solo']
+    if(roster.length&&roster.every(a=>a.ai!==null))keys.push('ai')
+    const plans={}
+    for(const k of keys){
+      const p=solve(roster.map(a=>({...a,points:a.units[k]})),rules)
+      if(!p?.acts.length)continue
+      // Evaluate every lineup on all available objectives. Compare within
+      // a column only, since human priorities and probabilities differ.
+      const totals=Object.fromEntries(keys.map(f=>[f,p.acts.reduce((n,a)=>n+a.units[f],0)/scale[f]]))
+      plans[k]={...p,totals}
+    }
+    const ties=roster.map(a=>({...a,on:keys.filter(k=>plans[k]?.acts.some(x=>x.id===a.id))}))
+      .sort((a,b)=>b.on.length-a.on.length||b.group-a.group||a.id-b.id)
+    return {roster,keys,plans,ties}
+  }
+  return {solve,change,terms,festival}
 })()
 if(typeof module!=='undefined')module.exports=Bill
 
@@ -4185,8 +4395,7 @@ const Lineup=(()=>{
     }
     const frame=model.frames[model.weeks.indexOf(week)]
     roster=pool.filter(r=>r.priority!==null&&frame[r.id].raw&&model.eligible.includes(frame[r.id].status)).map(r=>{
-      const {name,draw,genre}=model.artists[r.id]
-      return {...r,name,draw,genre,fee:100*(4+Math.round(draw/50)+r.id%5),minutes:20+5*(r.id%5)}
+      return {...r,...Bill.terms(r.id,model.artists[r.id])}
     })
     skipped=pool.length-roster.length
     if(!canPredict()&&s.goal==='ai')s.goal='score'
@@ -4202,8 +4411,8 @@ const Lineup=(()=>{
     const acts=roster.map(a=>({...a,points:s.goal==='ai'?Math.round(10000*a.ai):s.goal==='draw'?a.draw:a.priority}))
     return Bill.solve(acts,s)
   }
-  function poster(plan){
-    const [paper,ink,flare,white]=themes[s.theme]
+  function poster(plan,theme=s.theme,edition=week,credit='FIELDWORK LIVE'){
+    const [paper,ink,flare,white]=themes[theme]
     const acts=plan.schedule.slice().reverse()
     const rings=Array.from({length:28},(_,i)=>`<ellipse rx="${64+i*6}" ry="${28+i*1.85}" transform="rotate(${i*6})" stroke-width="3.8" stroke="${ink}" fill="none"/>`).join('')
     const star=(x,y,scale)=>`<path transform="translate(${x} ${y}) scale(${scale})" d="M0-55 Q3-4 50 0 Q3 4 0 55 Q-3 4-50 0 Q-3-4 0-55Z" fill="${white}"/>`
@@ -4217,7 +4426,7 @@ const Lineup=(()=>{
     return `<svg xmlns="http://www.w3.org/2000/svg" class="gig-print" role="img" aria-label="Nightfall festival poster" width="640" height="880" viewBox="0 0 640 880" font-family="Helvetica,Arial,sans-serif" fill="${ink}">
       <rect width="640" height="880" fill="${paper}"/>
       <path d="M32 67H608M32 20H608" stroke="${ink}" stroke-width="2"/>
-      <g font-size="18" font-weight="bold" letter-spacing="2"><text x="32" y="50">FIELDWORK LIVE</text><text text-anchor="end" x="608" y="50">VOL. ${String(week).padStart(2,'0')}  /  ONE STAGE</text></g>
+      <g font-size="18" font-weight="bold" letter-spacing="2"><text x="32" y="50">${escapeHTML(credit)}</text><text text-anchor="end" x="608" y="50">VOL. ${String(edition).padStart(2,'0')}  /  ONE STAGE</text></g>
       <text x="27" y="169" font-size="106" textLength="580" lengthAdjust="spacingAndGlyphs" font-weight="900" letter-spacing="-6">NIGHTFALL</text>
       <circle cx="320" cy="367" r="175" fill="${flare}"/>
       <g transform="translate(320 360) scale(1 .78)"><g class="gig-spin">${rings}</g><circle r="22" fill="${ink}"/><circle r="6" fill="${white}"/></g>
@@ -4234,8 +4443,11 @@ const Lineup=(()=>{
     return `<div class="toolbar"><div><span class="eyebrow">One stage / Week ${week}</span><h2>Program the night</h2></div>
       <div class="short-actions"><a class="link" href="#${joint?joint.path:'scout/shortlist'}">${icon('back',16)} ${joint?'Joint review':'My shortlist'}</a>
       ${select('pool','Artist pool',sets,source)}</div></div>
-      <div class="panel show-controls">
-        ${select('goal','Maximize',goals,s.goal)}
+      ${controls(s,roster,select('goal','Maximize',goals,s.goal))}`
+  }
+  function controls(s,roster,first){
+    return `<div class="panel show-controls">
+        ${first}
         ${select('lock','Headliner',[['auto','Best fit'],...roster.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(a=>[a.id,a.name+' · '+money(a.fee)])],s.lock??'auto')}
         ${select('unique','Genre mix',[[1,'One per genre'],[0,'Allow repeats']],+s.unique)}
         ${slider('budget','Booking budget',s.budget,1000,12000,100,money)}
@@ -4293,26 +4505,26 @@ const Lineup=(()=>{
       const lines=p.schedule.map(a=>[clock(a.at),clock(a.end),a.name,a.genre,a.fee,a.priority,a.ai,a.draw].join(','))
       download('nightfall.csv',['start,end,artist,genre,fee_usd,priority,ai_probability,draw',...lines].join('\n')+'\n','text/csv')
     }
-    if(k==='poster'){
-      const svg=poster(p)
-      const fallback=()=>download('nightfall.svg',svg,'image/svg+xml')
-      const im=new Image()
-      im.onerror=fallback
-      im.onload=()=>{
-        const canvas=document.createElement('canvas')
-        canvas.width=1280;canvas.height=1760
-        canvas.getContext('2d').drawImage(im,0,0,1280,1760)
-        canvas.toBlob(blob=>blob?download('nightfall.png',blob,'image/png'):fallback())
-      }
-      im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+    if(k==='poster')savePoster(poster(p))
+  }
+  function savePoster(svg,file='nightfall'){
+    const fallback=()=>download(file+'.svg',svg,'image/svg+xml')
+    const im=new Image()
+    im.onerror=fallback
+    im.onload=()=>{
+      const canvas=document.createElement('canvas')
+      canvas.width=1280;canvas.height=1760
+      canvas.getContext('2d').drawImage(im,0,0,1280,1760)
+      canvas.toBlob(blob=>blob?download(file+'.png',blob,'image/png'):fallback())
     }
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
   }
   function method(){
     return `<h3>Stage time, money and one headliner</h3><p>A dynamic program tracks the best score for each act count, dollar cost and elapsed time. Each act costs $100 × (4 + round(draw / 50) + artist index modulo 5), with a 20 to 40 minute set. We reserve the pinned headliner first and group candidates by genre when repeats are off.</p>
       <p>Priority uses the current week’s ratings, or both people’s mean in a joint session. Growth sums forecast probabilities rounded to four decimal places. Draw sums individual audience estimates. All three objectives reward more acts within the chosen limits. Ties favor more sets, lower fees and shorter shows, in that order.</p>
       <p>Compare the optimum to booking in descending score order under the same constraints. Artists play in ascending draw order with the pinned headliner last.</p>`
   }
-  return {open,set,action,method,render:()=>options()+`<div data-live="show">${showPlan()}</div>`,reset:()=>{s=defaults()}}
+  return {open,set,action,method,controls,defaults,poster,savePoster,clock,themes:Object.keys(themes),render:()=>Festival.launcher()+options()+`<div data-live="show">${showPlan()}</div>`,reset:()=>{s=defaults()}}
 })()
 
 // An invitation and a completed review have separate, immutable URL snapshots.
@@ -4725,7 +4937,7 @@ const Room=(()=>{
   const label=id=>model.artists[id].name
   const display=n=>n===null?'—':Number(n.toFixed(1))
   let id,connection,view,pending,state,fatal,editing,cursor,selected,replay,member,forecast,sharing
-  let previewing=false
+  let previewing=false,setup
   const link=()=>fatal?'scout/shortlist':'scout/room/'+id
   const available=()=>RoomSync.possible()
   function invitation(){
@@ -4754,16 +4966,17 @@ const Room=(()=>{
       }
     }
   }
-  function recent(){
+  function recent(studio=false){
     if(!available())return ''
     const rooms=Sessions.rooms().filter(r=>r.role!==null)
     if(!rooms.length)return ''
     return `<details class="prior-rooms"><summary>My live rooms (${rooms.length})</summary>
-      <div>${rooms.map(r=>`<a href="#scout/room/${r.id}"><b>Room ${title(r.id)} · ${r.role===0?'Host':alias(Number(r.role))} ${icon('next',14)}</b>
+      <div>${rooms.map(r=>`<a href="#${studio?'lineup':'scout'}/room/${r.id}"><b>Room ${title(r.id)} · ${r.role===0?'Host':alias(Number(r.role))} ${icon('next',14)}</b>
         <small>Week ${r.week} · ${r.size} artists · Until ${when(r.until)}</small></a>`).join('')}</div></details>`
   }
 
-  function open(room){
+  function open(room,returnSetup){
+    setup=returnSetup
     id=room;view=null;pending=new Map();state='Connecting';fatal=''
     editing=null;cursor=0;selected=null;replay=false;member=0;forecast=null;previewing=false
     if(!Panel.roomId(id))fatal='Incomplete room link. Ask the host for the full invitation.'
@@ -4793,12 +5006,13 @@ const Room=(()=>{
     if(!previewing||fatal)paint()
     if((first&&view)||(wasSaving&&view?.panel))$('#lab').scrollIntoView({block:'start'})
   }
+  function forecastFor({week,panel:{epochs,seed,method}}){
+    const values=new Map()
+    if(week>12)for(const r of Learning.fit(model,week,epochs,seed).rows)values.set(r.artist,r[method])
+    return values
+  }
   function comparison(){
-    if(!forecast){
-      const {epochs,seed,method}=view.panel
-      forecast=new Map()
-      if(view.week>12)for(const r of Learning.fit(model,view.week,epochs,seed).rows)forecast.set(r.artist,r[method])
-    }
+    forecast??=forecastFor(view)
     const entries=Panel.scores(view,forecast,member)
     const ranks=Object.fromEntries(['host','guest','ai'].map(field=>[field,Sessions.ranked(entries,field)]))
     return {entries,ranks}
@@ -4870,6 +5084,7 @@ const Room=(()=>{
         ${metric('Host’s first pick',lead(ranks.host),pick(ranks.host))}
         ${metric('Group’s first pick',total?label(first.id):'Waiting',total?display(first.average)+' / 100 · '+first.count+' rated':'Guests only')}
         ${metric('AI’s first pick',lead(ranks.ai),ai?percent(ai.ai)+' chance of lift':'No eligible forecast')}</div>
+      ${Festival.launcher(id,setup)}
       <div class="between compare-title"><div><h2>Compare the picks</h2><small>${Shortlist.methods[view.panel.method]} · AI predicts sustained eight-week growth.</small></div>
         ${select('member','Middle ranking',[[0,'Group average'],...guests.map((_,i)=>[i+1,alias(i+1)+(view.role===i+1?' (you)':'')])],member)}</div>
       ${Review.lanes(ranks,selected,entries.length,middle)}
@@ -4887,7 +5102,7 @@ const Room=(()=>{
       <a class="link" href="#scout/shortlist">My shortlist ${icon('next')}</a></section>`
     if(!view)return `<section class="panel"><h2>Joining the listening room</h2><p role="status">${state}…</p>
         <button class="link" data-action="retry-room">Retry now</button></section>`
-    const guest=`<p class="round-intro">${view.role?alias(view.role)+' · ':''}Scores are shared automatically with the host. Finish your list to see everyone’s picks. Keep using this browser to edit your scores.</p>`
+    const guest=`<p class="round-intro">${view.role?alias(view.role)+' · ':''}Scores are shared automatically with the host. Finish your list to see everyone’s picks${setup?' and build the festival lineup':''}. Keep using this browser to edit your scores.</p>`
     const session={entries:view.ids.map(id=>({id})),week:view.week}
     return `<section class="live-room">${header()}
       ${editing?guest+Review.grade(session,ratings(),cursor,state):view.panel?board():'<div class="panel" role="status">Saving your last scores…</div>'}
@@ -4933,7 +5148,341 @@ const Room=(()=>{
   }
   const method=()=>`<h3>One invitation, many independent ratings</h3><p>The host’s week, scoring snapshot and model settings stay fixed. The group ranks artists by the unrounded average of guest ratings received so far. A guest revising a score replaces that one cell. Missing values don’t count. Equal scores share a rank, then artist IDs settle ties for the replay.</p>
     <p>Each browser has a separate edit key. Another browser looks like a new scout. The host sees scores as they arrive. Guests see the group once they finish scoring. Anyone with the link can join. A room expires seven days after creation.</p>`
-  return {open,leave,render,set,action,method,link,start,recent,available,invitation,preview:()=>{previewing=true}}
+  return {open,leave,render,set,action,method,link,start,recent,available,invitation,forecastFor,preview:()=>{previewing=true}}
+})()
+
+// One live ballot, three independent schedules. The URL carries show
+// preferences only. RoomSync checks the viewer's seat on every read.
+const Festival=(()=>{
+  const model=data.scout,{themes,clock}=Lineup
+  const order=['group','solo','ai']
+  const defaults=()=>({...Lineup.defaults(),guests:false,bill:'group'})
+  const points=n=>Number(n.toFixed(1)).toString()
+  const measure=(k,n)=>k==='ai'?n.toFixed(2):points(n)
+  const badge=id=>id.slice(0,4).toUpperCase()
+  let room,view,state,fatal,connection,forecast,s,mine,selected,dragging,changes,example
+  let section,editing,previousBill,rev,swaps
+  function encode(){
+    return [s.budget,s.duration,s.slots,+s.unique,(s.lock??-1)+1,+s.guests,
+      order.indexOf(s.bill),themes.indexOf(s.theme)].join('.')
+  }
+  function decode(code){
+    if(typeof code!=='string'||!/^\d{1,5}(\.\d{1,3}){7}$/.test(code))return null
+    const [budget,duration,slots,unique,pin,guests,bill,theme]=code.split('.').map(Number)
+    if(budget<1000||budget>12000||budget%100||duration<60||duration>270||duration%5||
+      slots<1||slots>6||unique>1||pin>240||guests>1||!order[bill]||!themes[theme])return null
+    return {budget,duration,slots,unique:!!unique,lock:pin?pin-1:null,guests:!!guests,bill:order[bill],theme:themes[theme]}
+  }
+  const link=()=>fatal?'lineup':(example?'lineup/compare/':'lineup/room/'+room+'/')+encode()
+  function remember(){
+    dragging=false
+    if(!fatal&&view?.panel)history.replaceState(null,'','#'+link())
+  }
+  function invitation(){
+    if(fatal)return share('lineup')
+    share(link(),example?'Share this practice show with its fictional votes and your current stage settings.':
+      'Anyone with this link can join. New guests score the artists first. The link opens the same budget, headliner and stage rules. Scores update live. Later changes to the show settings stay in each browser.','Share festival setup')
+  }
+  function launcher(id,setup){
+    const target=id?'room/'+id+(setup?'/'+setup:''):'compare'
+    return `<div class="fest-launch">
+      <div class="fest-mark" aria-hidden="true">${order.map(k=>`<i class="fest-${k}"></i>`).join('')}</div>
+      <div><b>${id?'Take the room to Lineup studio':'Festival comparison'}</b>
+        <span>${id?'Watch new scores change the bill. Compare the room, your picks and AI.':'Try three lineups with fictional votes, or open a live room from your shortlist.'}</span></div>
+      <a class="secondary" href="#lineup/${target}">${id?'Build festival lineup':'Try the comparison'} ${icon('next',16)}</a></div>
+      ${id?'':Room.recent(true)}`
+  }
+  // A stand-alone practice ballot. It never enters the live transport.
+  function sample(){
+    return {week:36,role:0,ids:[15,20,21,72,88,95,158,176,208,223],panel:{
+      method:'blend',epochs:60,seed:41,host:[90,83,65,81,62,49,86,52,60,94],
+      guests:[[50,89,98,60,97,76,44,51,80,45],[72,88,95,46,94,81,60,76,75,66],
+        [62,82,93,72,99,87,69,61,55,37],[38,80,92,84,96,70,51,79,67,40]]}}
+  }
+  function reset(){
+    s=defaults()
+    mine=false;selected=null;dragging=false;changes=''
+    section='tickets';editing=false;previousBill=[];rev=null;swaps=''
+  }
+  function open(parts){
+    reset()
+    example=parts[1]==='compare'
+    room=example?null:parts[2]
+    view=null;state='Connecting';fatal='';forecast=null
+    const i=example?2:3
+    if(parts.length>i){
+      const options=decode(parts[i])
+      if(!options||parts.length!==i+1){fatal='Incomplete festival setup. Ask for the full link.';return}
+      s=options
+    }
+    if(example)view=sample()
+    else if(!Panel.roomId(room))fatal='Incomplete room link. Ask for the full invitation.'
+    else if(!Room.available())fatal='Open the invitation on the published site to use a live room.'
+    else connection=RoomSync.connect(room,receive)
+  }
+  function leave(){
+    connection?.close()
+    connection=null;view=null;forecast=null;previousBill=[];changes='';swaps=''
+  }
+  function receive(next){
+    const previous=view
+    state=next.state;fatal=next.fatal;view=next.view
+    if(fatal){
+      view=null;forecast=null;changes='';previousBill=[];swaps=''
+      if(dialog.open&&$('.share-box'))dialog.close()
+    }else if(view&&!view.panel){
+      // A shared setup follows the guest through blind scoring and back.
+      location.replace('#scout/room/'+room+'/'+encode())
+      return
+    }else if(previous?.panel&&view?.panel&&previous.rev!==view.rev){
+      const updated=view.ids.filter((_,i)=>view.panel.guests.some((row,j)=>row[i]!==null&&row[i]!==previous.panel.guests[j]?.[i]))
+      if(updated.length)changes=updated.length===1?'New score for '+model.artists[updated[0]].name:updated.length+' updated ratings'
+    }
+    if(!dragging||fatal)paint()
+    if(!previous&&view)$('#lab').scrollIntoView({block:'start'})
+  }
+  function labels(){
+    return {group:s.guests?'Guests':'Room',solo:mine||(!example&&!view.role)?'You':'Host',ai:'AI'}
+  }
+  function pool(){
+    forecast??=Room.forecastFor(view)
+    const frame=model.frames[model.weeks.indexOf(view.week)]
+    return Panel.scores(view,forecast).flatMap((r,i)=>{
+      const row=frame[r.id]
+      if(!row?.raw||!model.eligible.includes(row.status)||r.host===null)return []
+      return [{...Bill.terms(r.id,model.artists[r.id]),raw:r.raw,host:r.host,ai:r.ai,
+        solo:mine?view.own[i]:r.host}]
+    })
+  }
+  function title(){
+    const count=view.panel.guests.reduce((n,a)=>n+a.filter(Panel.validScore).length,0)
+    const online=['Live','Auto-refresh'].includes(state)
+    const home=example?'lineup':'scout/room/'+room+'/'+encode()
+    const name=example?'Practice room · Fictional votes':'Room '+badge(room)
+    return `<div class="toolbar room-title">
+      <div><div class="eyebrow">${name} / Week ${view.week}</div><h2>Nightfall Festival</h2></div>
+      <div class="short-actions">
+        ${example?'':`<span class="live-state ${online?'online':''}" role="status">${state}</span>`}
+        <a class="link" href="#${home}">${icon('back',15)} ${example?'Solo studio':'Listening room'}</a>
+        <button class="primary" data-action="festival-share">${icon('share',16)} Share setup</button></div></div>
+      ${!example&&!online?`<p class="room-notice">Reconnecting to the room. Showing the last received scores. <button class="link" data-action="retry-room">Retry now</button></p>`:''}
+      <div class="fest-note"><span role="status">${view.panel.guests.length} guest${view.panel.guests.length===1?'':'s'} · ${count} guest rating${count===1?'':'s'}${changes?' · '+changes:''}</span>
+        ${view.role?segments('mine',[[0,'Host picks'],[1,'My picks']],+mine,'Personal lineup'):''}
+        ${example?'<a href="#scout/shortlist/sample" class="link">Start from a shortlist '+icon('next',15)+'</a>':''}</div>`
+  }
+
+  function seal(k){
+    // Hand-drawn record, sun and orbital marks turn independently.
+    const lines=Array.from({length:24},(_,i)=>{
+      if(k==='group')return `<ellipse rx="61" ry="23" transform="rotate(${i*7.5})"/>`
+      if(k==='solo')return `<path d="M-3-30 1-65 5-30Z" fill="currentColor" transform="rotate(${i*15})"/>`
+      return `<ellipse cx="22" rx="42" ry="17" transform="rotate(${i*15})"/>`
+    }).join('')
+    return `<svg class="fest-seal" viewBox="-72 -72 144 144" aria-hidden="true">
+      <circle r="48" fill="${{group:'#ffe383',solo:'#ff9675',ai:'#b2a5ff'}[k]}"/>
+      <g class="gig-spin" fill="none" stroke="currentColor" stroke-width="1.6">${lines}</g>
+      <circle r="19"/><circle r="5" fill="#fffad7"/></svg>`
+  }
+  function ticket(k,plan,index){
+    const names=labels(),name=names[k]
+    const value=a=>k==='ai'?percent(a.ai):points(a[k])
+    const acts=plan.schedule.slice().reverse()
+    const unit=k==='ai'?'expected lifts':'priority pts'
+    return `<article class="fest-ticket fest-${k}" aria-label="${name} lineup">
+      <header class="fest-top"><div><span>0${index+1} / ${k==='ai'?'Growth forecast':k==='group'?'Group vote':'Personal'}</span>
+        <h3>${name}</h3><b>${measure(k,plan.totals[k])} ${unit}</b></div>${seal(k)}</header>
+      <div class="fest-cast">${acts.map((a,i)=>`<button data-control="trace-${k}" value="${a.id}" data-artist-id="${a.id}" aria-pressed="${selected===a.id}">
+        <span>${clock(a.at)}</span><b>${a.name}${i?'':'<small>Headliner</small>'}</b><span>${value(a)}</span></button>`).join('')}</div>
+      <div class="fest-stub"><span>${money(plan.cost)} · ${plan.minutes} min</span>
+        <button class="link" data-control="printBill" value="${k}" aria-label="View ${name} schedule and poster">Poster ${icon('arrow',15)}</button></div>
+      </article>`
+  }
+  function totals({keys,plans}){
+    const names=labels()
+    const titles={group:names.group+' pts',solo:mine||(!example&&!view.role)?'Your pts':'Host pts',ai:'Expected lifts'}
+    return `<section class="panel fest-totals">
+      <div class="between"><h2>How each lineup scores</h2>
+        <button class="link" data-action="festival-csv">${icon('download',16)} Compare CSV</button></div>
+      <div class="fest-stats" style="--n:${keys.length}" role="table" aria-label="Totals by lineup">
+        <div role="row"><b role="columnheader">Lineup</b>${keys.map(k=>`<b role="columnheader">${titles[k]}</b>`).join('')}</div>
+        ${keys.map(k=>`<div role="row" class="fest-${k}"><b role="rowheader"><i></i>${names[k]}</b>
+          ${keys.map(f=>{
+            const score=plans[k].totals[f],best=plans[f].totals[f]
+            return `<span role="cell"><b>${measure(f,score)}</b><i><i style="width:${best?100*score/best:0}%"></i></i></span>`
+          }).join('')}</div>`).join('')}
+      </div>
+      <p class="hint">Each bar shows the share of the best total in its column.
+        ${keys.includes('ai')?'Expected lifts add each act’s chance of sustained growth over eight weeks. Model · '+Shortlist.methods[view.panel.method]+'.':'AI needs an earlier checkpoint for training. Only human ratings are available for this pool.'}</p>
+      ${tradeoffs(plans,names)}
+    </section>`
+  }
+  function tradeoffs(plans,names){
+    const solo=plans.solo
+    const only=(a,b)=>a.acts.filter(x=>!b.acts.some(y=>x.id===y.id)).map(x=>x.name)
+    const signed=(n,format)=>n?(n>0?'+':'−')+format(Math.abs(n)):format(0)
+    const title=names.solo==='You'?'your lineup':'the host’s lineup'
+    return `<div class="fest-diff"><b>Changes from ${title}</b>
+      ${['group','ai'].filter(k=>plans[k]).map(k=>{
+        const p=plans[k],added=only(p,solo),removed=only(solo,p)
+        const desc=[]
+        if(added.length)desc.push('In · '+added.join(', '))
+        if(removed.length)desc.push('Out · '+removed.join(', '))
+        return `<div class="fest-${k}"><b>${names[k]}</b><div>${desc.length?desc.join('<br>'):'Same artists'}
+          <small>${signed(p.cost-solo.cost,money)} · ${signed(p.minutes-solo.minutes,String)} min</small></div></div>`
+      }).join('')}</div>`
+  }
+  function votesFor(row){
+    const cell=(n,label)=>`<span><small>${label}</small><b style="--rating:${n??0}%">${n??'—'}</b></span>`
+    return `<div class="fest-ballots" aria-label="Individual ratings">
+      ${s.guests?'':cell(row.host,'Host')}${row.raw.map((n,i)=>cell(n,String(i+1).padStart(2,'0'))).join('')}</div>`
+  }
+  function overlap({keys,ties,plans}){
+    const common=ties.filter(r=>r.on.length===keys.length)
+    const unique=ties.filter(r=>r.on.length===1).length
+    const names=labels()
+    const row=ties.find(r=>r.id===selected)??common[0]??ties[0]
+    const heading=common.length?common.length+' on every lineup':'No unanimous picks'
+    const summary=common.map(r=>r.name).join(' · ')||'Each lineup has a different mix.'
+    const cut=ties.filter(a=>a.on.length)
+    const votes=[...(s.guests?[]:[row.host]),...row.raw].filter(Panel.validScore)
+    const fill=k=>k==='ai'?percent(row.ai):points(row[k])
+    return `<section class="panel fest-map">
+      <div class="between"><div><h2>${heading}</h2><p class="hint">${summary}</p></div>
+        <small>${unique} exclusive · ${cut.length} booked across ${keys.length} lineups</small></div>
+      <div class="fest-matrix" style="--n:${keys.length}">
+        <div class="fest-columns"><span>Artist</span>${keys.map(k=>`<span>${names[k]}</span>`).join('')}</div>
+        ${cut.map(r=>`<button data-control="trace-map" data-artist-id="${r.id}" value="${r.id}" aria-pressed="${row.id===r.id}">
+          <b>${r.name}</b>${keys.map(k=>{
+            const a=plans[k].schedule.find(a=>a.id===r.id)
+            return a?`<span class="fest-${k}">${clock(a.at)}</span>`:'<span>—</span>'
+          }).join('')}</button>`).join('')}
+      </div>
+      <div class="fest-inspect">
+        <div class="artist-line">${Scout.sleeve(row.id)}
+          ${select('inspect-act','Inspect any eligible act',ties.map(r=>[r.id,r.name+(r.on.length?'':' · Off bill')]),row.id)}</div>
+        <div class="fest-facts">${keys.map(k=>`<div><small>${names[k]}${k==='ai'?' lift':''}</small><b>${fill(k)}</b></div>`).join('')}</div>
+        <button class="secondary" data-control="pin" value="${s.lock===row.id?'auto':row.id}">${s.lock===row.id?'Unpin':'Pin as'} headliner</button>
+      </div>
+      <div class="fest-range"><span>${row.genre} · ${money(row.fee)} · ${row.minutes} min</span>
+        <span>${votes.length} rating${votes.length===1?'':'s'} · ${votes.length>1?'Range '+Math.min(...votes)+'–'+Math.max(...votes):'Single score'}</span></div>
+      ${votesFor(row)}
+    </section>`
+  }
+  function poster(p,k){
+    const credit={group:s.guests?'GUEST PICKS':'ROOM PICKS',solo:mine?'MY PICKS':'HOST PICKS',ai:'AI PICKS'}
+    return Lineup.poster(p,s.theme,view.week,credit[k])
+  }
+  function stage({keys,plans}){
+    const k=keys.includes(s.bill)?s.bill:'group',p=plans[k]
+    const names=labels()
+    const line=p.schedule.map((a,i)=>`<span style="left:${100*(a.at-1080)/s.duration}%;width:${100*a.minutes/s.duration}%" title="${a.name}">${i+1}</span>`).join('')
+    return `<section id="festival-stage" class="show-grid fest-${k}">
+      <div class="panel run-show">
+        <div class="between"><h2>Running order</h2>${segments('bill',keys.map(f=>[f,names[f]]),k,'Choose lineup')}</div>
+        <div class="show-numbers">
+          <div><small>Booked</small><strong>${money(p.cost)}</strong><small>${money(s.budget-p.cost)} left</small></div>
+          <div><small>On stage</small><strong>${p.minutes} min</strong><small>${s.duration-p.minutes} min free</small></div>
+          <div><small>Acts</small><strong>${p.acts.length} of ${s.slots}</strong><small>${new Set(p.acts.map(a=>a.genre)).size} genres</small></div>
+        </div>
+        <div class="between"><small>18:00 start</small><small>${clock(1080+s.duration)} curfew</small></div>
+        <div class="set-track" aria-hidden="true">${line}</div>
+        ${p.schedule.map((a,i)=>`<div class="set-time"><b>${i+1}</b>
+          <span>${clock(a.at)}<small>${a.minutes} min</small></span>
+          <div><b>${a.name}</b><small>${a.genre}${i===p.acts.length-1?' · Headliner':''}</small></div>
+          <div><b>${money(a.fee)}</b><small>${k==='ai'?percent(a.ai)+' lift':points(a[k])+' pts'}</small></div></div>`).join('')}
+        <p class="hint">From 18:00 to ${clock(1080+p.minutes)} with ${Bill.change} min between sets. The artist with the largest draw closes, unless you pin a headliner. All fees and artist histories are fictional.</p>
+        <button class="link" data-action="festival-csv">${icon('download',16)} All running orders CSV</button>
+      </div>
+      <div class="print-side">${poster(p,k)}
+        <div class="between">${segments('theme',themes.map(t=>[t,t]),s.theme,'Poster colors')}
+          <button class="primary" data-action="festival-poster">${icon('download',16)} Save poster</button></div></div>
+    </section>`
+  }
+
+  function results(acts){
+    const result=Bill.festival(acts,s)
+    const {roster,keys,plans}=result
+    const exclusions=view.ids.length-acts.length
+    const counts=`${roster.length} of ${view.ids.length} acts in play${exclusions?' · '+exclusions+' excluded for history, label status or missing host scores':''}`
+    const noVotes=!acts.some(a=>a.raw.some(Panel.validScore))
+    const rule=s.guests?'Guests only. All lineups use acts with at least one guest rating.':
+      noVotes?'Host only so far. The room lineup updates when guest scores arrive.':
+        'Room scores average the host and each guest who rated that artist. Blanks stay out.'
+    const current=plans.group?.schedule.map(a=>a.id)??[]
+    if(rev!==null&&rev!==view.rev){
+      const diff=(a,b,verb)=>a.filter(id=>!b.includes(id)).map(id=>model.artists[id].name+' '+verb)
+      swaps=[...diff(current,previousBill,'in'),...diff(previousBill,current,'out')].join(' · ')
+    }
+    rev=view.rev;previousBill=current
+    const note=`<div class="fest-caption"><b>${counts}</b><span>${rule}${roster.length&&!keys.includes('ai')?' No AI forecast for this pool.':''}</span></div>
+      ${swaps?`<div class="fest-swap" role="status"><b>Lineup change</b> ${swaps}</div>`:''}`
+    if(!plans.group){
+      const fixed=roster.find(a=>a.id===s.lock)
+      const message=!acts.length?'No eligible scored artists at this checkpoint. Try a different shortlist.':
+        !roster.length?'Waiting for the first eligible guest vote. Choose Whole room to include the host.':
+        s.lock!==null&&!fixed?'The pinned act is outside this pool. Unpin the headliner to continue.':
+        `Increase the budget to ${money(fixed?.fee??Math.min(...roster.map(a=>a.fee)))}${fixed?' or unpin the headliner':''}.`
+      return note+`<div class="panel"><h2>No lineup yet</h2><p>${message}</p>
+        ${s.lock!==null?'<button class="primary" data-control="pin" value="auto">Unpin headliner</button>':''}</div>`
+    }
+    return note+`<div class="fest-view" data-section="${section}">
+      <div class="fest-switch">${segments('section',[['tickets','Lineups'],['acts','Shared acts'],['totals','Scores']],section,'Festival view')}</div>
+      <div class="fest-tickets" style="--n:${keys.length}">${keys.map((k,i)=>ticket(k,plans[k],i)).join('')}</div>
+      <div class="fest-analysis">${overlap(result)}${totals(result)}</div></div>${stage(result)}`
+  }
+  function render(){
+    if(fatal)return `<section class="panel"><h2>Room unavailable</h2><p>${fatal}</p>
+      <a class="link" href="#lineup">Lineup studio ${icon('next')}</a></section>`
+    if(!view?.panel)return `<section class="panel"><h2>Opening the festival</h2><p role="status">${state}…</p>
+      <button class="link" data-action="retry-room">Retry now</button></section>`
+    const acts=pool()
+    const group=select('guests','Group score',[[0,'Whole room'],[1,'Guests only']],+s.guests)
+    const pinned=acts.find(a=>a.id===s.lock)
+    return `<div class="festival">${title()}
+      <div class="fest-limits ${editing?'editing':''}">
+        <button data-control="limits" aria-expanded="${editing}"><span>${money(s.budget)} · ${s.duration} min · ${s.slots} max<br><small>${s.unique?'One per genre':'Repeats allowed'}${pinned?' · '+pinned.name+' closes':''}</small></span>
+        <b>${editing?'Done':'Edit rules'}</b></button>
+        ${Lineup.controls(s,acts,group)}</div>
+      <div data-live="festival">${results(acts)}</div>
+      <div class="room-bottom"><a class="link" href="#lineup">${icon('back',16)} Solo studio</a>
+        <small>${example?'Practice votes stay in this example.':'Anyone with the link can join · Expires '+new Date(view.until).toLocaleString('en-US')}</small></div></div>`
+  }
+  function set(k,v){
+    if(k==='limits')editing=!editing
+    if(k==='section')section=v
+    if(['lock','pin','unique','guests','duration','slots','budget'].includes(k))swaps=''
+    if(k==='lock'||k==='pin')s.lock=v==='auto'?null:+v
+    if(k==='pin')section='tickets'
+    if(k==='lock'&&s.lock!==null)selected=s.lock
+    if(k.startsWith('trace-'))section='acts'
+    if(k==='mine')mine=!!+v
+    if(k==='unique'||k==='guests')s[k]=!!+v
+    if(['duration','slots','budget'].includes(k))s[k]=+v
+    if(k==='bill'||k==='printBill')s.bill=v
+    if(k==='theme')s.theme=v
+    if(k==='inspect-act'||k.startsWith('trace-'))selected=+v
+  }
+  function action(k){
+    if(k==='retry-room')return connection?.refresh()
+    if(k==='festival-share')return invitation()
+    if(!view?.panel)return
+    const {keys,plans}=Bill.festival(pool(),s)
+    if(!plans.group)return
+    const tab=keys.includes(s.bill)?s.bill:'group'
+    if(k==='festival-poster')Lineup.savePoster(poster(plans[tab],tab),'nightfall-'+tab)
+    if(k==='festival-csv'){
+      const names={group:s.guests?'guests':'room',solo:mine?'my_picks':'host',ai:'ai'}
+      const rows=keys.flatMap(f=>plans[f].schedule.map(a=>[names[f],view.week,clock(a.at),clock(a.end),
+        model.artists[a.id].id,a.name,a.genre,a.fee,a.group,a.votes,a.host,mine?a.solo:'',a.ai].join(',')))
+      download('nightfall-lineups.csv',['lineup,week,start,end,id,artist,genre,fee_usd,group_mean,guest_votes,host,my_guest_score,ai_probability',...rows].join('\n')+'\n','text/csv')
+    }
+  }
+  const method=()=>`<h3>One stage, different priorities</h3>
+    <p>Whole room averages the host’s original priority and all guest ratings received for each artist. Guests only matches the listening room’s guest average and limits every lineup to guest-rated artists. Each browser contributes its latest score once. Zero counts. Blank scores do not.</p>
+    <p>Each lineup maximizes a total over the same eligible artists and booking limits. Guests can compare their own scores in place of the host’s. The AI uses the room’s chosen forecast of sustained eight-week growth. The bars compare each bill with the best total on that same measure.</p>
+    <p>Only ratings update live. Share setup copies the current show settings. Guests score first and open the studio from the results. A room closes after seven days or when the host deletes it.</p>`+Lineup.method()
+  return {open,leave,render,method,link,set,action,reset,invitation,launcher,remember,
+    preview:()=>{dragging=true},finish:()=>{if(dragging){remember();paint()}},validSetup:code=>!!decode(code)}
 })()
 
 const modules = { scout:Scout, fans:Fans, tour:Tour, deal:Deal, identity:Identity, sync:Sync,
@@ -5059,6 +5608,19 @@ function show(title, html) {
 
 // Carry the same artist or vehicle from the previous frame into the next.
 function captureMotion(){
+  if(!paused&&active===Festival){
+    const acts=()=>[...main.querySelectorAll('.fest-cast button')]
+    const key=b=>b.dataset.control+'/'+b.value
+    const prior=new Map(acts().map(b=>[key(b),b.offsetTop]))
+    return ()=>{
+      if(!prior.size)return
+      for(const b of acts()){
+        const y=prior.get(key(b)),dy=y-b.offsetTop
+        if(y===undefined)b.animate?.([{opacity:0,translate:'-14px 0'},{opacity:1,translate:'0 0'}],{duration:430})
+        else if(dy)b.animate?.([{translate:'0 '+dy+'px'},{translate:'0 0'}],{duration:390,easing:'ease-out'})
+      }
+    }
+  }
   if(paused||!(route==='scout'||route==='tour'))return ()=>{}
   const before=new Map([...main.querySelectorAll('.blip,#van')].map(el=>[el.id||el.value,el.getBoundingClientRect()]))
   return ()=>{
@@ -5106,7 +5668,7 @@ function paint() {
 
 function navigate() {
   if (dialog.open) dialog.close()
-  if(active===Room)Room.leave()
+  if(active===Room||active===Festival)active.leave()
   active?.stop?.()
   const parts=location.hash.slice(1).split('/')
   const [id,code,week]=parts
@@ -5121,7 +5683,8 @@ function navigate() {
   }
   if(id==='scout'&&code==='room'){
     active=Room
-    Room.open(parts.length===3?week:null)
+    const setup=parts.length===4&&Festival.validSetup(parts[3])?parts[3]:null
+    Room.open(parts.length===3||setup?week:null,setup)
     jumpTo='lab'
   }
   if(id==='scout'&&code==='session'){
@@ -5129,7 +5692,13 @@ function navigate() {
     Review.open(parts.length===3?week:null)
     jumpTo='lab'
   }
-  if(id==='lineup')Lineup.open(code,parts.length===3?week:null)
+  if(id==='lineup'){
+    if(code==='room'||code==='compare'){
+      active=Festival
+      Festival.open(parts)
+      jumpTo='lab'
+    }else Lineup.open(code,parts.length===3?week:null)
+  }
   if(id==='scout'&&['map','compare'].includes(code)){
     Scout.set('clear',1)
     Scout.set('tab',code==='map'?'Map':'Compare')
@@ -5153,7 +5722,7 @@ function navigate() {
   motion()
   main.innerHTML = active ? card(projects[i],i) : route === 'methods' ? methods() : home()
   $('footer').innerHTML = `<span>Fieldwork &nbsp; / &nbsp; Engineering portfolio</span>
-    <span>${active===Room?'Fictional artists · Participant ratings':'100% synthetic data'}</span><button class="plain" data-action="top">Back to top ${icon('up',16)}</button>`
+    <span>${active===Room||active===Festival&&code==='room'?'Fictional artists · Participant ratings':'100% synthetic data'}</span><button class="plain" data-action="top">Back to top ${icon('up',16)}</button>`
   paint()
   const section = jumpTo && document.getElementById(jumpTo)
   jumpTo = null
@@ -5172,7 +5741,16 @@ function handleControl(el) {
   if(active===Scout&&['tab','to-list','example','inspect-profile','clear','snapshot','versus'].includes(el.dataset.control)){
     history.replaceState(null,'','#'+Scout.link())
   }
+  if(active===Festival)Festival.remember()
   paint()
+  if(active===Festival){
+    const name=el.dataset.control
+    if(name==='printBill')$(window.innerWidth<=780?'#festival-stage .print-side':'#festival-stage')?.scrollIntoView({block:'start'})
+    if(window.innerWidth<=780&&(name==='pin'||name.startsWith('trace-')&&name!=='trace-map')){
+      $('.fest-view')?.scrollIntoView({block:'start'})
+      $('.fest-switch [aria-pressed=true]')?.focus({preventScroll:true})
+    }
+  }
   if((active===Review||active===Room)&&el.dataset.control==='highlight'&&!el.closest('.lanes'))$('.lanes-box')?.scrollIntoView({block:'center'})
   if((active===Review||active===Room)&&['advance','revise','slot'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
   if(['versus','case','inspect-profile','peek','cell'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
@@ -5191,7 +5769,7 @@ for(const event of ['pointerover','pointerout','focusin','focusout']){
     const button=e.target.closest?.('button[data-artist-id]')
     if(!button||button.contains(e.relatedTarget))return
     const on=event==='pointerover'||event==='focusin'
-    for(const el of document.querySelectorAll(`:is(.rank-grid,.lanes) [data-artist-id="${button.dataset.artistId}"]`)){
+    for(const el of document.querySelectorAll(`:is(.rank-grid,.lanes,.festival) [data-artist-id="${button.dataset.artistId}"]`)){
       el.classList.toggle('hover-pick',on)
     }
   })
@@ -5229,7 +5807,8 @@ document.addEventListener('click', e => {
     case 'motion': paused=!paused;motion();if(route==='scout')paint();break
     case 'new-room': Room.start(active.roomSeed()); break
     case 'share':
-      if(active===Room&&el.value.startsWith('scout/room/'))Room.invitation()
+      if(active===Festival&&el.value!=='work')Festival.invitation()
+      else if(active===Room&&el.value.startsWith('scout/room/'))Room.invitation()
       else if(active===Scout&&el.value==='scout/shortlist'&&Scout.count()){
         if(Room.available())Room.start(Scout.roomSeed())
         else Scout.invite()
@@ -5270,6 +5849,7 @@ WHERE period = 12;</pre>`)
     case 'reset':
       active.reset()
       if(active===Scout)history.replaceState(null,'','#scout')
+      if(active===Festival)Festival.remember()
       paint(); break
     case 'top': window.scrollTo(0,0); $('#header a').focus(); break
     default: active?.action?.(el.dataset.action, el.value)
@@ -5299,6 +5879,7 @@ document.addEventListener('input', e => {
     el.closest('label').querySelector('output').value=priority
     return
   }
+  if(active===Festival)Festival.preview()
   active.set(el.dataset.control, el.value)
   const tmp = document.createElement('div')
   tmp.innerHTML = active.render()
@@ -5324,6 +5905,14 @@ dialog.addEventListener('click', e => {
       dialog.close()
   }
 })
+// A slider that returns to its starting value may never emit change.
+for(const event of ['pointerup','pointercancel','focusout']){
+  document.addEventListener(event,e=>{
+    if(active===Festival&&e.target.matches('input[type=range]'))setTimeout(()=>{
+      if(active===Festival)Festival.finish()
+    },0)
+  })
+}
 window.addEventListener('hashchange', navigate)
 navigate()
 

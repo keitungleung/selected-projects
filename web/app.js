@@ -121,6 +121,19 @@ function show(title, html) {
 
 // Carry the same artist or vehicle from the previous frame into the next.
 function captureMotion(){
+  if(!paused&&active===Festival){
+    const acts=()=>[...main.querySelectorAll('.fest-cast button')]
+    const key=b=>b.dataset.control+'/'+b.value
+    const prior=new Map(acts().map(b=>[key(b),b.offsetTop]))
+    return ()=>{
+      if(!prior.size)return
+      for(const b of acts()){
+        const y=prior.get(key(b)),dy=y-b.offsetTop
+        if(y===undefined)b.animate?.([{opacity:0,translate:'-14px 0'},{opacity:1,translate:'0 0'}],{duration:430})
+        else if(dy)b.animate?.([{translate:'0 '+dy+'px'},{translate:'0 0'}],{duration:390,easing:'ease-out'})
+      }
+    }
+  }
   if(paused||!(route==='scout'||route==='tour'))return ()=>{}
   const before=new Map([...main.querySelectorAll('.blip,#van')].map(el=>[el.id||el.value,el.getBoundingClientRect()]))
   return ()=>{
@@ -168,7 +181,7 @@ function paint() {
 
 function navigate() {
   if (dialog.open) dialog.close()
-  if(active===Room)Room.leave()
+  if(active===Room||active===Festival)active.leave()
   active?.stop?.()
   const parts=location.hash.slice(1).split('/')
   const [id,code,week]=parts
@@ -183,7 +196,8 @@ function navigate() {
   }
   if(id==='scout'&&code==='room'){
     active=Room
-    Room.open(parts.length===3?week:null)
+    const setup=parts.length===4&&Festival.validSetup(parts[3])?parts[3]:null
+    Room.open(parts.length===3||setup?week:null,setup)
     jumpTo='lab'
   }
   if(id==='scout'&&code==='session'){
@@ -191,7 +205,13 @@ function navigate() {
     Review.open(parts.length===3?week:null)
     jumpTo='lab'
   }
-  if(id==='lineup')Lineup.open(code,parts.length===3?week:null)
+  if(id==='lineup'){
+    if(code==='room'||code==='compare'){
+      active=Festival
+      Festival.open(parts)
+      jumpTo='lab'
+    }else Lineup.open(code,parts.length===3?week:null)
+  }
   if(id==='scout'&&['map','compare'].includes(code)){
     Scout.set('clear',1)
     Scout.set('tab',code==='map'?'Map':'Compare')
@@ -215,7 +235,7 @@ function navigate() {
   motion()
   main.innerHTML = active ? card(projects[i],i) : route === 'methods' ? methods() : home()
   $('footer').innerHTML = `<span>Fieldwork &nbsp; / &nbsp; Engineering portfolio</span>
-    <span>${active===Room?'Fictional artists · Participant ratings':'100% synthetic data'}</span><button class="plain" data-action="top">Back to top ${icon('up',16)}</button>`
+    <span>${active===Room||active===Festival&&code==='room'?'Fictional artists · Participant ratings':'100% synthetic data'}</span><button class="plain" data-action="top">Back to top ${icon('up',16)}</button>`
   paint()
   const section = jumpTo && document.getElementById(jumpTo)
   jumpTo = null
@@ -234,7 +254,16 @@ function handleControl(el) {
   if(active===Scout&&['tab','to-list','example','inspect-profile','clear','snapshot','versus'].includes(el.dataset.control)){
     history.replaceState(null,'','#'+Scout.link())
   }
+  if(active===Festival)Festival.remember()
   paint()
+  if(active===Festival){
+    const name=el.dataset.control
+    if(name==='printBill')$(window.innerWidth<=780?'#festival-stage .print-side':'#festival-stage')?.scrollIntoView({block:'start'})
+    if(window.innerWidth<=780&&(name==='pin'||name.startsWith('trace-')&&name!=='trace-map')){
+      $('.fest-view')?.scrollIntoView({block:'start'})
+      $('.fest-switch [aria-pressed=true]')?.focus({preventScroll:true})
+    }
+  }
   if((active===Review||active===Room)&&el.dataset.control==='highlight'&&!el.closest('.lanes'))$('.lanes-box')?.scrollIntoView({block:'center'})
   if((active===Review||active===Room)&&['advance','revise','slot'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
   if(['versus','case','inspect-profile','peek','cell'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
@@ -253,7 +282,7 @@ for(const event of ['pointerover','pointerout','focusin','focusout']){
     const button=e.target.closest?.('button[data-artist-id]')
     if(!button||button.contains(e.relatedTarget))return
     const on=event==='pointerover'||event==='focusin'
-    for(const el of document.querySelectorAll(`:is(.rank-grid,.lanes) [data-artist-id="${button.dataset.artistId}"]`)){
+    for(const el of document.querySelectorAll(`:is(.rank-grid,.lanes,.festival) [data-artist-id="${button.dataset.artistId}"]`)){
       el.classList.toggle('hover-pick',on)
     }
   })
@@ -291,7 +320,8 @@ document.addEventListener('click', e => {
     case 'motion': paused=!paused;motion();if(route==='scout')paint();break
     case 'new-room': Room.start(active.roomSeed()); break
     case 'share':
-      if(active===Room&&el.value.startsWith('scout/room/'))Room.invitation()
+      if(active===Festival&&el.value!=='work')Festival.invitation()
+      else if(active===Room&&el.value.startsWith('scout/room/'))Room.invitation()
       else if(active===Scout&&el.value==='scout/shortlist'&&Scout.count()){
         if(Room.available())Room.start(Scout.roomSeed())
         else Scout.invite()
@@ -332,6 +362,7 @@ WHERE period = 12;</pre>`)
     case 'reset':
       active.reset()
       if(active===Scout)history.replaceState(null,'','#scout')
+      if(active===Festival)Festival.remember()
       paint(); break
     case 'top': window.scrollTo(0,0); $('#header a').focus(); break
     default: active?.action?.(el.dataset.action, el.value)
@@ -361,6 +392,7 @@ document.addEventListener('input', e => {
     el.closest('label').querySelector('output').value=priority
     return
   }
+  if(active===Festival)Festival.preview()
   active.set(el.dataset.control, el.value)
   const tmp = document.createElement('div')
   tmp.innerHTML = active.render()
@@ -386,5 +418,13 @@ dialog.addEventListener('click', e => {
       dialog.close()
   }
 })
+// A slider that returns to its starting value may never emit change.
+for(const event of ['pointerup','pointercancel','focusout']){
+  document.addEventListener(event,e=>{
+    if(active===Festival&&e.target.matches('input[type=range]'))setTimeout(()=>{
+      if(active===Festival)Festival.finish()
+    },0)
+  })
+}
 window.addEventListener('hashchange', navigate)
 navigate()
