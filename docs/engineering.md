@@ -27,9 +27,13 @@ ledger + listening + pricing results → cited claims → context compiler
 all project data + local UI sources → index.html → browser controls
 ```
 
-[The builder](../fieldwork/site.py) embeds a JSON snapshot, a stylesheet and an explicit list of JavaScript files. It escapes markup delimiters in the data. The page requests no external resources and the content policy disables connections and form submission. Optional external reading links come from a [reviewed directory](../web/reading.json) and open in a separate tab without sending a referrer. Navigation stays in the URL fragment. [Scouting sessions](../web/sessions.js) store only the portfolio’s shortlist, scores, controls and bounded guest drafts in this browser. Other experiments use in-memory state. File import and downloads run locally at the reader’s request.
+[The builder](../fieldwork/site.py) embeds a JSON snapshot, a stylesheet and an explicit list of JavaScript files. It escapes markup delimiters in the data. All assets ship in the file. Only opening or creating a live room contacts the room service. The content policy allows HTTPS and secure WebSockets to the single room endpoint and disables form submission. Optional external reading links come from a [reviewed directory](../web/reading.json) and open in a separate tab without sending a referrer. Navigation stays in the URL fragment. [Scouting sessions](../web/sessions.js) store the portfolio’s shortlist, scores, controls, bounded guest drafts and per-room edit keys in this browser. Other experiments use in-memory state. File import and downloads run locally at the reader’s request.
 
-### Review links
+### Live rooms
+
+The [room service](../rooms/README.md) coordinates multiple guest ballots for one immutable host snapshot. The [browser transport](../web/room-sync.js) sends edits in order, keeps outstanding votes when the page reloads, and uses socket notifications with an HTTPS fallback to re-read the current role’s view. The [group calculation](../web/panel.js) keeps the mean independent from the host and the model. Guest scores never enter training.
+
+### Fixed review links
 
 The URL fragment contains a versioned, URL-safe encoding of small unsigned integers. It carries the roster version, invite or reply marker, week, AI method, passes, 32-bit model seed and artist count. Each artist has an index, an effective priority (255 for missing) and, on replies, a guest priority. The parser checks length, unique IDs, ranges and canonical ordering by re-encoding the payload. A reply with all 240 artists fits in 975 characters of encoded data. The fragment is readable by anyone with the link.
 

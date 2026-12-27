@@ -10,7 +10,7 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g,
   c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c])
 const projects = [
 { id:'scout', name:'A&R radar', field:'Artist discovery', tech:'Python · Ranking',
-    description:'Find emerging artists outside the three major groups. Save a shortlist, invite a second scout and compare both rankings with AI.',
+    description:'Find emerging artists outside the three major groups. Build a shortlist, invite a group to score it live and compare everyone’s picks with AI.',
     question:'Who deserves a first listen, and what do we know about their recording deal?',
     scale:`${data.scout.artists.length} artists` },
   { id:'fans', name:'Fan retention', field:'Growth', tech:'Experiments',

@@ -33,11 +33,24 @@ The CSV keeps the weighted score, optional manual score, effective priority, ran
 
 ![The A&R radar reranks artists under balanced, growth and loyalty weights](images/ranking.gif)
 
+## Live group scoring
+
+In [Shortlist](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample) choose **Start a live room**. The host’s artists, week, priorities and training settings are fixed when the room starts. Starting from a completed two-person comparison uses its host scores and begins with no guest votes. Send the same link to the whole panel.
+
+- A guest receives the observation week and fictional artist IDs. Moving a slider commits a score on release. Saving an untouched slider gives 50 points. A guest can refresh partway through and finish later in the same browser.
+- The host sees partial results immediately. A guest sees the table when every artist has a rating. All participants with access to the table can export scores. Anyone with the link can join, so send it only to the intended panel.
+- **Group average** uses one latest rating per guest per artist. A zero counts. An empty cell does not. Neither the host nor the AI enters this mean. Results are provisional while votes arrive. Rankings use full precision and the chart displays one decimal at most.
+- Choose a numbered scout in **Middle ranking** for an individual comparison. **Shared favorites** and the replay compare only artists with host, middle and AI scores. **Biggest split** shows the widest range between guests who rated the same artist.
+- Each browser keeps a random edit key for each room. Only the creating browser can delete the room. Keep its site data to preserve access. **My live rooms** lists active rooms on this browser. Anyone using a different browser will get a separate seat. There is no identity verification.
+- Rooms hold up to 24 guests and expire in seven days. The host can delete one sooner. Deletion leaves the personal shortlist and previously downloaded CSVs intact.
+
+[Service design](../rooms/README.md) · [Ranking calculations](../web/panel.js) · [Group example](images/room.png)
+
 ## Invite a second scout
 
-Open **Shortlist → Invite a scorer** and copy the link. The invitation holds the selected week, the IDs of all saved artists, their effective priorities or a missing value, and the prediction method, seed and training passes. It omits other weeks, individual weights, future outcomes and names. The browser loads each fictional profile by ID. The guest reviews the artists in ID order without seeing the host’s rankings or predictions.
+For a fixed snapshot open **Shortlist → Send a snapshot** or **Invite a scorer** in the offline file and copy the link. The invitation holds the selected week, the IDs of all saved artists, their effective priorities or a missing value, and the prediction method, seed and training passes. It omits other weeks, individual weights, future outcomes and names. The browser loads each fictional profile by ID. The guest reviews the artists in ID order without seeing the host’s rankings or predictions.
 
-[Try scoring a sample invitation](https://keitungleung.github.io/selected-projects/#scout/session/ASkAJAA8AAAAKQoPTxRJFUdIQFhKXzqeSbBL0EjfTA) or [inspect a completed comparison](https://keitungleung.github.io/selected-projects/#scout/session/ASkBJAA8AAAAKQoPT1UUSTwVR1tIQDBYSj9fOk6eSVewS0jQSEXfTF8). The guest selects **Share results** and returns that second link to the host. Each link is a fixed, readable snapshot. Anyone who has it can inspect or change its contents. The hidden scores help reduce anchoring during review. There is no sign-in, secrecy guarantee, server inbox or live synchronization.
+[Try scoring a sample invitation](https://keitungleung.github.io/selected-projects/#scout/session/ASkAJAA8AAAAKQoPTxRJFUdIQFhKXzqeSbBL0EjfTA) or [inspect a completed comparison](https://keitungleung.github.io/selected-projects/#scout/session/ASkBJAA8AAAAKQoPT1UUSTwVR1tIQDBYSj9fOk6eSVewS0jQSEXfTF8). The guest selects **Share results** and returns that second link to the host. Each link is a fixed, readable snapshot. Anyone who has it can inspect or change its contents. The hidden scores help reduce anchoring during review. Only the live room mode synchronizes scores.
 
 ![An artist traced across the host, guest and forecast rankings](images/panel.png)
 

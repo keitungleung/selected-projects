@@ -1,4 +1,4 @@
-// Only these three names are used. A review draft never writes to the personal list.
+// Room identities, guest drafts and the personal list use separate keys.
 const Sessions=(()=>{
   const weeks=[12,20,28,36], methods=['blend','net','peers'], passes=[5,20,60,160]
   const uint=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
@@ -22,6 +22,26 @@ const Sessions=(()=>{
       if(value===null)store.removeItem(version+key)
       else store.setItem(version+key,JSON.stringify(value))
     }catch{blocked=true}
+  }
+  // A browser has a different random edit key for every room. Keep keys
+  // out of links, exports and rating snapshots. Re-read across open tabs.
+  function rooms(){
+    if(!blocked)memory.delete('rooms')
+    const rows=read('rooms')
+    const current=Array.isArray(rows)?rows.filter(r=>r&&Panel.roomId(r.id)&&
+      typeof r.key==='string'&&/^[0-9a-f]{64}$/.test(r.key)&&Number.isSafeInteger(r.until)&&
+      r.until>Date.now()&&[12,20,28,36].includes(r.week)&&Number.isInteger(r.size)&&r.size>0&&r.size<=240):[]
+    if(Array.isArray(rows)&&current.length<rows.length)write('rooms',current)
+    return current
+  }
+  function rememberRoom(r){
+    const list=rooms().filter(x=>x.id!==r.id)
+    if(r.key)list.unshift(r)
+    write('rooms',list)
+    return !blocked
+  }
+  function newKey(){
+    return Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('')
   }
   function snapshot(s,saved,ratings){
     const {week,predictor,preset,custom,weights,view,order,id}=s
@@ -136,6 +156,6 @@ const Sessions=(()=>{
     const sorted=entries.filter(r=>r[field]!==null).sort((a,b)=>b[field]-a[field]||a.id-b.id)
     return sorted.map((r,i)=>({...r,rank:sorted.findIndex(x=>x[field]===r[field])+1}))
   }
-  return {columns,fromCSV,status,restore,save,training,saveTraining,snapshot,validate,pack,unpack,draft,saveDraft,wasRevealed,ranked}
+  return {rooms,rememberRoom,newKey,canStore:()=>!blocked,columns,fromCSV,status,restore,save,training,saveTraining,snapshot,validate,pack,unpack,draft,saveDraft,wasRevealed,ranked}
 })()
 if(typeof module!=='undefined')module.exports=Sessions

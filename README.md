@@ -8,7 +8,7 @@ Fieldwork is a collection of twelve working projects. Follow an artist from disc
 
 [![Fieldwork gallery with A&R radar, Forecast room, Lineup studio and nine more projects](docs/images/fieldwork.png)](https://keitungleung.github.io/selected-projects/)
 
-Open any card or use **All 12** to switch projects. Share individual views from the project toolbar. Everything runs locally in the browser, including model training. For offline use, save [index.html](index.html). Only the optional reading links require an internet connection.
+Open any card or use **All 12** to switch projects. Share individual views from the project toolbar. The experiments and model training run in your browser. Save [index.html](index.html) for offline use. Live rooms and optional reading links require an internet connection.
 
 ## Start in the A&R radar
 
@@ -25,10 +25,22 @@ Open any card or use **All 12** to switch projects. Share individual views from 
 
 [![Two ranked lists linked by artist, with the selected artist’s personal score and model forecasts](docs/images/shortlist.png)](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample)
 
-## Invite another scout
+## Run a live listening room
+
+1. [Open a shortlist](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample), adjust the scores and select **Start a live room**. Confirm the week and artist count.
+2. Send the same link to up to 24 guests. Their scores arrive automatically. Each browser gets a number on its first vote.
+3. Follow the group average, switch to any scout, and compare the picks with your own and the AI. Inspect every score, see who agreed on the top three and reveal the next eight weeks.
+
+The host sees ratings as they arrive. Guests see the table after scoring every artist. Anyone with the link can join. Reopen **My live rooms** from the same browser. Rooms expire after seven days and the host can delete them sooner.
+
+[![Group rankings, shared favorites and a table of individual ratings](docs/images/room.png)](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample)
+
+[How rooms work](docs/scout.md#live-group-scoring) · [Service and release guide](rooms/README.md) · [Multi-browser checks](tests/rooms-browser.cjs)
+
+## Send a fixed snapshot
 
 1. Change a score and refresh. Your shortlist, weekly scores and forecast settings stay in this browser. You can also move an exported Fieldwork shortlist between browsers with **Import CSV**.
-2. Use **Invite a scorer** to send a snapshot of one week. The guest rates the same artists before seeing the host or AI scores. [Try the guest view](https://keitungleung.github.io/selected-projects/#scout/session/ASkAJAA8AAAAKQoPTxRJFUdIQFhKXzqeSbBL0EjfTA).
+2. Use **Send a snapshot** (or **Invite a scorer** offline) for a one-week copy. The guest rates the same artists before seeing the host or AI scores. [Try the guest view](https://keitungleung.github.io/selected-projects/#scout/session/ASkAJAA8AAAAKQoPTxRJFUdIQFhKXzqeSbBL0EjfTA).
 3. The guest selects **Share results** to send back both rankings. Select a name to follow it across all three lists. Reveal the next eight weeks or build a joint festival lineup.
 
 Anyone holding the link can read the included ratings. Later changes need a fresh link. [How scoring and storage work](docs/scout.md#invite-a-second-scout)
