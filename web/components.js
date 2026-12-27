@@ -10,7 +10,7 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g,
   c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c])
 const projects = [
 { id:'scout', name:'A&R radar', field:'Artist discovery', tech:'Python · Ranking',
-    description:'Find emerging artists outside the three major groups. Trace label ties, adjust the score and test your shortlist.',
+    description:'Find emerging artists outside the three major groups. Save a shortlist, invite a second scout and compare both rankings with AI.',
     question:'Who deserves a first listen, and what do we know about their recording deal?',
     scale:`${data.scout.artists.length} artists` },
   { id:'fans', name:'Fan retention', field:'Growth', tech:'Experiments',
@@ -52,7 +52,11 @@ const projects = [
   { id:'forecast', name:'Forecast room', field:'Machine learning', tech:'Neural networks',
     description:'Train a neural network to predict an artist’s next eight weeks. Change the evidence, make your own call and see who was closer.',
     question:'Can a neural network spot lasting audience growth better than a simple historical average?',
-    scale:'Five artist folds · three test weeks' }
+    scale:'Five artist folds · three test weeks' },
+  { id:'lineup', name:'Lineup studio', field:'Festival programming', tech:'Dynamic programming',
+    description:'Turn your picks into a one-night festival. Pin a headliner, set a budget and take home a custom show poster.',
+    question:'Who makes the bill when time, money and musical variety all matter?',
+    scale:'Six slots · one stage' }
 ]
 const icons = {
   menu:'M4 5h16M4 12h16M4 19h16', pause:'M8 5v14M16 5v14', play:'M6 4l13 8-13 8z', share:'M5 12v8h14v-8M12 3v12M7 8l5-5 5 5',

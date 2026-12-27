@@ -45,7 +45,7 @@ class PublicationTests(unittest.TestCase):
         # Only the explicit reading list may contain outbound addresses.
         directory = json.loads((site.WEB / "reading.json").read_text())
         self.assertEqual(self.data["reading"], directory)
-        self.assertEqual(len(directory), 11)
+        self.assertEqual(len(directory), 12)
         permitted = {"musicbrainz.org", "artists.spotify.com", "support.spotify.com",
                      "scikit-learn.org", "www.statsmodels.org", "developers.google.com",
                      "numpy.org", "isrc.ifpi.org", "docs.python.org", "www.iswc.org",
@@ -62,7 +62,10 @@ class PublicationTests(unittest.TestCase):
                 urls.append(url)
         addresses = re.findall(r'https?://(?!www\.w3\.org/2000/svg)[^"\s<>]+', self.html, re.I)
         self.assertCountEqual(addresses, urls)
-        self.assertNotRegex(self.html, r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|indexedDB)\b")
+        self.assertNotRegex(self.html, r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|indexedDB)\b")
+        sessions = (site.WEB / "sessions.js").read_text()
+        self.assertIn(sessions, self.html)
+        self.assertNotRegex(self.html.replace(sessions, ""), r"\blocalStorage\b")
         self.assertLess(len(self.html.encode()), 1_700_000)
 
     def test_data_cannot_end_the_script_tag(self):

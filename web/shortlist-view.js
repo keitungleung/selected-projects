@@ -13,8 +13,9 @@ const ShortlistView=(()=>{
       <h2>Your picks vs. the model</h2>
       <p>Star an artist in Scout to compare your listening priorities with the AI’s eight-week growth forecast. You can also start with ten fictional artists and change their scores.</p>
       <div class="short-actions"><button class="primary" data-control="example" value="1">Try 10 artists ${icon('next')}</button>
-        <button class="secondary" data-control="tab" value="Scout">Browse artists</button></div>
-      <small>Picks and personal ratings stay in this tab.</small></div>
+        <button class="secondary" data-control="tab" value="Scout">Browse artists</button>
+        <button class="link" data-action="import-list">Import CSV</button></div>
+      <small>This browser remembers your picks and personal scores.</small></div>
       <div class="short-art">${Art.print(10)}</div></section>`
   }
 
@@ -129,14 +130,18 @@ const ShortlistView=(()=>{
     const count=board.all.filter(r=>r.valid).length
     return `<div class="short-heading"><div><span class="eyebrow">Forecast room · Shortlist</span>
       <strong>${board.all.length} saved · ${n} forecast${n===1?'':'s'}</strong></div>
-      <div class="short-actions">${n?`<button class="link" data-control="outcomes" value="${s.outcomes?0:1}">${s.outcomes?'Hide results':'Reveal results'}</button>`:''}
+      <div class="short-actions"><button class="primary" data-action="invite">${icon('share')} Invite a scorer</button>
+        ${n?`<button class="link" data-control="outcomes" value="${s.outcomes?0:1}">${s.outcomes?'Hide results':'Reveal results'}</button>`:''}
       <button class="secondary" data-action="scout-csv" ${!count?'disabled':''}>${icon('download')} Export shortlist</button></div>
     </div>
+    <div class="save-info"><span role="status">${Sessions.status()}</span><a class="link" href="#lineup/mine">Build a lineup ${icon('next',15)}</a>
+      <button class="link" data-action="import-list">Import CSV</button>
+      <button class="link" data-action="clear-picks">Clear shortlist</button></div>
     <div class="short-pair">
       <div data-live="rank-chart">${boardView(board,selected,s)}</div>
       ${detail(selected,run,s,sleeve)}
     </div>
-    <p class="hint short-caption">Your score sets listening priority. The AI estimates the chance of beating the recent median by both 20% and 1,000 listeners in at least five of the next eight weeks. Both rankings include only artists with forecasts. Personal ratings apply to one week and stay in this tab.</p>
+    <p class="hint short-caption">Your score sets listening priority. The AI estimates the chance of beating the recent median by both 20% and 1,000 listeners in at least five of the next eight weeks. Both rankings include only artists with forecasts. Each personal rating applies to one week. Invitations include the current scores only.</p>
     ${s.outcomes&&n?`<div data-live="audit-results">${audit(board)}</div>`:''}
     ${board.missing.length?`<section class="panel holds"><h2>Saved without forecasts</h2>
       <p class="hint">Recording status and coverage are checked again each week. Only eligible artists export.</p>

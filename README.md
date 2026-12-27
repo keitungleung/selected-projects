@@ -1,14 +1,14 @@
 # Fieldwork · Music and data engineering
 
-**[Try all 11 projects in your browser](https://keitungleung.github.io/selected-projects/)** · [My picks vs. AI](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample) · [A&R discovery map](https://keitungleung.github.io/selected-projects/#scout/map) · [Forecast room](https://keitungleung.github.io/selected-projects/#forecast) · [Engineering guide](docs/engineering.md)
+**[Try all 12 projects in your browser](https://keitungleung.github.io/selected-projects/)** · [My picks vs. AI](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample) · [Three-way comparison](https://keitungleung.github.io/selected-projects/#scout/session/ASkBJAA8AAAAKQoPT1UUSTwVR1tIQDBYSj9fOk6eSVewS0jQSEXfTF8) · [Lineup studio](https://keitungleung.github.io/selected-projects/#lineup) · [A&R discovery map](https://keitungleung.github.io/selected-projects/#scout/map) · [Forecast room](https://keitungleung.github.io/selected-projects/#forecast) · [Engineering guide](docs/engineering.md)
 
 If I had ten listening slots this week, which artists would I put in them? I want to hear who is gaining a repeat audience. I also want to know whether an artist has a recording agreement, a distributor, or a gap in the paperwork.
 
-Fieldwork is a collection of eleven working projects. Follow an artist from discovery through touring and recording offers, check a license or try beating a neural network at forecasting audience growth. Every artist, deal, audience and outcome is fictional.
+Fieldwork is a collection of twelve working projects. Follow an artist from discovery through touring and recording offers, check a license or try beating a neural network at forecasting audience growth. Every artist, deal, audience and outcome is fictional.
 
-[![Fieldwork gallery with A&R radar, Forecast room and nine more projects](docs/images/fieldwork.png)](https://keitungleung.github.io/selected-projects/)
+[![Fieldwork gallery with A&R radar, Forecast room, Lineup studio and nine more projects](docs/images/fieldwork.png)](https://keitungleung.github.io/selected-projects/)
 
-Open any card or use **All 11** to switch projects. Share individual views from the project toolbar. Everything runs locally in the browser, including model training. For offline use, save [index.html](index.html). Only the optional reading links require an internet connection.
+Open any card or use **All 12** to switch projects. Share individual views from the project toolbar. Everything runs locally in the browser, including model training. For offline use, save [index.html](index.html). Only the optional reading links require an internet connection.
 
 ## Start in the A&R radar
 
@@ -24,6 +24,24 @@ Open any card or use **All 11** to switch projects. Share individual views from 
 [Try ten fictional artists](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample) or star your own picks in A&R radar. Follow the lines from your priority ranking to the AI’s growth ranking. Move **My score** to override a weighted score, switch the model or sort **All scores** by the largest disagreements. Reveal the following eight weeks to compare the top three from each list.
 
 [![Two ranked lists linked by artist, with the selected artist’s personal score and model forecasts](docs/images/shortlist.png)](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample)
+
+## Invite another scout
+
+1. Change a score and refresh. Your shortlist, weekly scores and forecast settings stay in this browser. You can also move an exported Fieldwork shortlist between browsers with **Import CSV**.
+2. Use **Invite a scorer** to send a snapshot of one week. The guest rates the same artists before seeing the host or AI scores. [Try the guest view](https://keitungleung.github.io/selected-projects/#scout/session/ASkAJAA8AAAAKQoPTxRJFUdIQFhKXzqeSbBL0EjfTA).
+3. The guest selects **Share results** to send back both rankings. Select a name to follow it across all three lists. Reveal the next eight weeks or build a joint festival lineup.
+
+Anyone holding the link can read the included ratings. Later changes need a fresh link. [How scoring and storage work](docs/scout.md#invite-a-second-scout)
+
+[![Host, guest and AI picks connected across three rankings](docs/images/panel.png)](https://keitungleung.github.io/selected-projects/#scout/session/ASkBJAA8AAAAKQoPT1UUSTwVR1tIQDBYSj9fOk6eSVewS0jQSEXfTF8)
+
+## Lineup studio
+
+[Book a fictional festival](https://keitungleung.github.io/selected-projects/#lineup) with a $5,200 budget and 165 minutes on one stage. Booking the highest priorities first gets three acts and 229 points. A different combination fits four acts and 292 points. Change the headliner, try a different goal or bring in your own shortlist. Save the running order and poster.
+
+[![Four acts, a stage schedule and an original Nightfall poster](docs/images/lineup.png)](https://keitungleung.github.io/selected-projects/#lineup)
+
+[12 · Planning rules and worked example](docs/lineup.md) · [Optimizer](web/bill.js) · [Exhaustive checks](tests/bill.test.cjs)
 
 ## Forecast room
 

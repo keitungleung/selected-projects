@@ -15,3 +15,4 @@ study:
 
 browser:
 	node tests/browser.cjs
+	node tests/sessions-browser.cjs

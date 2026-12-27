@@ -196,8 +196,17 @@ function radar() {
       ${net}${hubs}${repeat(4,i=>circle(602,155,22+i*15,'none',black,1))}
       <g class="beacon">${circle(602,155,26,black)}${circle(602,155,9,'#fd6a3c')}</g>`
   }
-  const drawings = [radar, retention, tour, money, identity, rights, vinyl, terrain, wave, pages, brain]
-  const colors = ['#fbd74f','#fba6b2','#8dd3b2','#f3b177','#acb0ff','#83cced','#ff5a35','#729dff','#d0ee55','#c9affa','#9ee5c0']
+  function stage(){
+    const stars=[[115,125,13],[595,79,24],[538,162,9],[480,39,12],[221,57,17]]
+    const sky=stars.map(([x,y,k])=>path(`M${x} ${y-k*1.5}q0 ${k*1.5} ${k} ${k*1.5}q-${k} 0 -${k} ${k*1.5}q0 -${k*1.5} -${k} -${k*1.5}q${k} 0 ${k} -${k*1.5}`,black,1,paper)).join('')
+    return `${circle(350,155,142,'#ffe96e')}${sky}
+      <g transform="translate(350 155)"><g class="gig-spin">${repeat(29,i=>`<ellipse rx="${52+i*5.6}" ry="${21+i*1.6}" transform="rotate(${i*6})" stroke="${black}" stroke-width="3.4" fill="none"/>`)}</g>
+      ${circle(0,0,17,black)}${circle(0,0,5,paper)}</g>
+      <path d="M0 203Q330 360 700 209V310H0Z" fill="${black}"/>
+      ${repeat(14,i=>path(`M0 ${205+8*i}Q330 ${360+2*i} 700 ${211+8*i}`,'#ff805f',1.6))}`
+  }
+  const drawings = [radar, retention, tour, money, identity, rights, vinyl, terrain, wave, pages, brain, stage]
+  const colors = ['#fbd74f','#fba6b2','#8dd3b2','#f3b177','#acb0ff','#83cced','#ff5a35','#729dff','#d0ee55','#c9affa','#9ee5c0','#ff805f']
 
   const cache = new Map()
   function print(i) {
