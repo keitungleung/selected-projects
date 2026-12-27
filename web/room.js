@@ -6,7 +6,7 @@ const Room=(()=>{
   const label=id=>model.artists[id].name
   const display=n=>n===null?'—':Number(n.toFixed(1))
   let id,connection,view,pending,state,fatal,editing,cursor,selected,replay,member,forecast,sharing
-  let previewing=false
+  let previewing=false,setup
   const link=()=>fatal?'scout/shortlist':'scout/room/'+id
   const available=()=>RoomSync.possible()
   function invitation(){
@@ -35,16 +35,17 @@ const Room=(()=>{
       }
     }
   }
-  function recent(){
+  function recent(studio=false){
     if(!available())return ''
     const rooms=Sessions.rooms().filter(r=>r.role!==null)
     if(!rooms.length)return ''
     return `<details class="prior-rooms"><summary>My live rooms (${rooms.length})</summary>
-      <div>${rooms.map(r=>`<a href="#scout/room/${r.id}"><b>Room ${title(r.id)} · ${r.role===0?'Host':alias(Number(r.role))} ${icon('next',14)}</b>
+      <div>${rooms.map(r=>`<a href="#${studio?'lineup':'scout'}/room/${r.id}"><b>Room ${title(r.id)} · ${r.role===0?'Host':alias(Number(r.role))} ${icon('next',14)}</b>
         <small>Week ${r.week} · ${r.size} artists · Until ${when(r.until)}</small></a>`).join('')}</div></details>`
   }
 
-  function open(room){
+  function open(room,returnSetup){
+    setup=returnSetup
     id=room;view=null;pending=new Map();state='Connecting';fatal=''
     editing=null;cursor=0;selected=null;replay=false;member=0;forecast=null;previewing=false
     if(!Panel.roomId(id))fatal='Incomplete room link. Ask the host for the full invitation.'
@@ -74,12 +75,13 @@ const Room=(()=>{
     if(!previewing||fatal)paint()
     if((first&&view)||(wasSaving&&view?.panel))$('#lab').scrollIntoView({block:'start'})
   }
+  function forecastFor({week,panel:{epochs,seed,method}}){
+    const values=new Map()
+    if(week>12)for(const r of Learning.fit(model,week,epochs,seed).rows)values.set(r.artist,r[method])
+    return values
+  }
   function comparison(){
-    if(!forecast){
-      const {epochs,seed,method}=view.panel
-      forecast=new Map()
-      if(view.week>12)for(const r of Learning.fit(model,view.week,epochs,seed).rows)forecast.set(r.artist,r[method])
-    }
+    forecast??=forecastFor(view)
     const entries=Panel.scores(view,forecast,member)
     const ranks=Object.fromEntries(['host','guest','ai'].map(field=>[field,Sessions.ranked(entries,field)]))
     return {entries,ranks}
@@ -151,6 +153,7 @@ const Room=(()=>{
         ${metric('Host’s first pick',lead(ranks.host),pick(ranks.host))}
         ${metric('Group’s first pick',total?label(first.id):'Waiting',total?display(first.average)+' / 100 · '+first.count+' rated':'Guests only')}
         ${metric('AI’s first pick',lead(ranks.ai),ai?percent(ai.ai)+' chance of lift':'No eligible forecast')}</div>
+      ${Festival.launcher(id,setup)}
       <div class="between compare-title"><div><h2>Compare the picks</h2><small>${Shortlist.methods[view.panel.method]} · AI predicts sustained eight-week growth.</small></div>
         ${select('member','Middle ranking',[[0,'Group average'],...guests.map((_,i)=>[i+1,alias(i+1)+(view.role===i+1?' (you)':'')])],member)}</div>
       ${Review.lanes(ranks,selected,entries.length,middle)}
@@ -168,7 +171,7 @@ const Room=(()=>{
       <a class="link" href="#scout/shortlist">My shortlist ${icon('next')}</a></section>`
     if(!view)return `<section class="panel"><h2>Joining the listening room</h2><p role="status">${state}…</p>
         <button class="link" data-action="retry-room">Retry now</button></section>`
-    const guest=`<p class="round-intro">${view.role?alias(view.role)+' · ':''}Scores are shared automatically with the host. Finish your list to see everyone’s picks. Keep using this browser to edit your scores.</p>`
+    const guest=`<p class="round-intro">${view.role?alias(view.role)+' · ':''}Scores are shared automatically with the host. Finish your list to see everyone’s picks${setup?' and build the festival lineup':''}. Keep using this browser to edit your scores.</p>`
     const session={entries:view.ids.map(id=>({id})),week:view.week}
     return `<section class="live-room">${header()}
       ${editing?guest+Review.grade(session,ratings(),cursor,state):view.panel?board():'<div class="panel" role="status">Saving your last scores…</div>'}
@@ -214,5 +217,5 @@ const Room=(()=>{
   }
   const method=()=>`<h3>One invitation, many independent ratings</h3><p>The host’s week, scoring snapshot and model settings stay fixed. The group ranks artists by the unrounded average of guest ratings received so far. A guest revising a score replaces that one cell. Missing values don’t count. Equal scores share a rank, then artist IDs settle ties for the replay.</p>
     <p>Each browser has a separate edit key. Another browser looks like a new scout. The host sees scores as they arrive. Guests see the group once they finish scoring. Anyone with the link can join. A room expires seven days after creation.</p>`
-  return {open,leave,render,set,action,method,link,start,recent,available,invitation,preview:()=>{previewing=true}}
+  return {open,leave,render,set,action,method,link,start,recent,available,invitation,forecastFor,preview:()=>{previewing=true}}
 })()

@@ -51,6 +51,43 @@ const Bill=(()=>{
       })
     return {...best,schedule,simple}
   }
-  return {solve,change}
+  function terms(id,{name,draw,genre}){
+    return {id,name,draw,genre,fee:100*(4+Math.round(draw/50)+id%5),minutes:20+5*(id%5)}
+  }
+
+  // A group mean can have any denominator from 1 through 25. Their least
+  // common multiple keeps sums exact, even across partially rated artists.
+  // The maximum six-set total stays below Number.MAX_SAFE_INTEGER.
+  const scale={group:26771144400,solo:1,ai:10000}
+  function festival(pool,rules){
+    const roster=[]
+    for(const row of pool){
+      if(row.host===null||row.solo===null)continue
+      const marks=row.raw.filter(n=>n!==null)
+      const votes=marks.length
+      if(!rules.guests)marks.push(row.host)
+      if(!marks.length)continue
+      const total=marks.reduce((s,n)=>s+n,0)
+      roster.push({...row,votes,group:total/marks.length,units:{
+        group:total*(scale.group/marks.length),solo:row.solo,
+        ai:row.ai===null?null:Math.round(scale.ai*row.ai)
+      }})
+    }
+    const keys=['group','solo']
+    if(roster.length&&roster.every(a=>a.ai!==null))keys.push('ai')
+    const plans={}
+    for(const k of keys){
+      const p=solve(roster.map(a=>({...a,points:a.units[k]})),rules)
+      if(!p?.acts.length)continue
+      // Evaluate every lineup on all available objectives. Compare within
+      // a column only, since human priorities and probabilities differ.
+      const totals=Object.fromEntries(keys.map(f=>[f,p.acts.reduce((n,a)=>n+a.units[f],0)/scale[f]]))
+      plans[k]={...p,totals}
+    }
+    const ties=roster.map(a=>({...a,on:keys.filter(k=>plans[k]?.acts.some(x=>x.id===a.id))}))
+      .sort((a,b)=>b.on.length-a.on.length||b.group-a.group||a.id-b.id)
+    return {roster,keys,plans,ties}
+  }
+  return {solve,change,terms,festival}
 })()
 if(typeof module!=='undefined')module.exports=Bill

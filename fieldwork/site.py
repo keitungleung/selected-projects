@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 MODULES = ("engine", "music", "art", "components", "ledger", "resale", "signals", "compiler",
            "learning", "sessions", "forecast", "shortlist", "shortlist-view", "scout", "fans", "tour", "deal", "identity", "sync",
-           "bill", "lineup", "review", "panel", "room-sync", "room", "app")
-STYLES = ("style", "music", "tour", "studio", "shortlist", "sessions", "room")
+           "bill", "lineup", "review", "panel", "room-sync", "room", "festival", "app")
+STYLES = ("style", "music", "tour", "studio", "shortlist", "sessions", "room", "festival")
 
 
 def dataset(seed=41):

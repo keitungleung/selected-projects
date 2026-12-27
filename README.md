@@ -1,6 +1,6 @@
 # Fieldwork · Music and data engineering
 
-**[Try all 12 projects in your browser](https://keitungleung.github.io/selected-projects/)** · [My picks vs. AI](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample) · [Three-way comparison](https://keitungleung.github.io/selected-projects/#scout/session/ASkBJAA8AAAAKQoPT1UUSTwVR1tIQDBYSj9fOk6eSVewS0jQSEXfTF8) · [Lineup studio](https://keitungleung.github.io/selected-projects/#lineup) · [A&R discovery map](https://keitungleung.github.io/selected-projects/#scout/map) · [Forecast room](https://keitungleung.github.io/selected-projects/#forecast) · [Engineering guide](docs/engineering.md)
+**[Try all 12 projects in your browser](https://keitungleung.github.io/selected-projects/)** · [My picks vs. AI](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample) · [Three-way comparison](https://keitungleung.github.io/selected-projects/#scout/session/ASkBJAA8AAAAKQoPT1UUSTwVR1tIQDBYSj9fOk6eSVewS0jQSEXfTF8) · [Compare festival lineups](https://keitungleung.github.io/selected-projects/#lineup/compare) · [A&R discovery map](https://keitungleung.github.io/selected-projects/#scout/map) · [Forecast room](https://keitungleung.github.io/selected-projects/#forecast) · [Engineering guide](docs/engineering.md)
 
 If I had ten listening slots this week, which artists would I put in them? I want to hear who is gaining a repeat audience. I also want to know whether an artist has a recording agreement, a distributor, or a gap in the paperwork.
 
@@ -30,6 +30,7 @@ Open any card or use **All 12** to switch projects. Share individual views from 
 1. [Open a shortlist](https://keitungleung.github.io/selected-projects/#scout/shortlist/sample), adjust the scores and select **Start a live room**. Confirm the week and artist count.
 2. Send the same link to up to 24 guests. Their scores arrive automatically. Each browser gets a number on its first vote.
 3. Follow the group average, switch to any scout, and compare the picks with your own and the AI. Inspect every score, see who agreed on the top three and reveal the next eight weeks.
+4. Choose **Build festival lineup** to keep the same guests, ratings and forecast. Use **Share setup** to invite people with your stage rules already in place. New guests score the list first.
 
 The host sees ratings as they arrive. Guests see the table after scoring every artist. Anyone with the link can join. Reopen **My live rooms** from the same browser. Rooms expire after seven days and the host can delete them sooner.
 
@@ -48,6 +49,12 @@ Anyone holding the link can read the included ratings. Later changes need a fres
 [![Host, guest and AI picks connected across three rankings](docs/images/panel.png)](https://keitungleung.github.io/selected-projects/#scout/session/ASkBJAA8AAAAKQoPT1UUSTwVR1tIQDBYSj9fOk6eSVewS0jQSEXfTF8)
 
 ## Lineup studio
+
+[Compare three festival lineups](https://keitungleung.github.io/selected-projects/#lineup/compare) in a practice room with ten fictional artists and four simulated guests. The room books Kivo Nevra as headliner. The host closes with Yori Velune and the AI chooses Veyo Nevra. Select a name to follow it across all three bills, see individual ratings and try a different headliner.
+
+[![Room, host and AI lineups with stage times, ratings and a breakdown of who changes](docs/images/festival.png)](https://keitungleung.github.io/selected-projects/#lineup/compare)
+
+In a live room, new ratings automatically update the lineup. **Whole room** counts the host and every guest who rated the artist. **Guests only** matches the listening room’s group average. The AI uses the room’s forecast of sustained growth. The same budget, curfew, genre rule and headliner apply to every bill. [See the comparison rules](docs/lineup.md#program-a-live-room).
 
 [Book a fictional festival](https://keitungleung.github.io/selected-projects/#lineup) with a $5,200 budget and 165 minutes on one stage. Booking the highest priorities first gets three acts and 229 points. A different combination fits four acts and 292 points. Change the headliner, try a different goal or bring in your own shortlist. Save the running order and poster.
 
