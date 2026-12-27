@@ -5,7 +5,8 @@ const { mkdtempSync, mkdirSync, rmSync } = require('node:fs')
 const { tmpdir } = require('node:os')
 const { join, resolve } = require('node:path')
 const { pathToFileURL } = require('node:url')
-const output = resolve(__dirname,'../docs/images')
+const Sessions = require('../web/sessions')
+const output = process.env.FIELDWORK_PREVIEWS || resolve(__dirname,'../docs/images')
 const home = pathToFileURL(resolve(__dirname,'../index.html')).href
 
 async function capture(browser, temp) {
@@ -16,7 +17,7 @@ async function capture(browser, temp) {
   await page.screenshot({path:join(output,'fieldwork.png'),
     clip:{ x:0,y:0,width:1440,height:Math.ceil(await bottom('.gallery'))+40 }})
   await page.setViewportSize({width:1200,height:3200})
-  for (const id of ['scout','fans','deal','tour','identity','sync','ledger','resale','signals','compiler','forecast']) {
+  for (const id of ['scout','fans','deal','tour','identity','sync','ledger','resale','signals','compiler','forecast','lineup']) {
     await page.goto(home+'#'+id)
     await page.locator('.stamp').waitFor()
     const frame = async path=>{
@@ -48,7 +49,22 @@ async function capture(browser, temp) {
       const top=Math.floor((await page.locator('.short-heading').boundingBox()).y)-12
       const end=Math.ceil(await bottom('.short-pair'))+8
       await page.screenshot({path:join(output,'shortlist.png'),clip:{x:36,y:top,width:1128,height:end-top}})
-      await page.locator('[data-action=reset]').click()
+      await page.locator('[data-action=invite]').click()
+      const invite=await page.locator('.share-box input').inputValue()
+      await page.keyboard.press('Escape')
+      const snapshot=Sessions.unpack(invite.split('/').pop())
+      const demo=[85,60,91,48,63,78,87,72,69,95]
+      snapshot.entries.forEach((r,i)=>{r.guest=demo[i]})
+      const result='#scout/session/'+Sessions.pack(snapshot,true)
+      console.log('Example invitation',invite,'\nExample comparison',result)
+      await page.goto(home+result)
+      await page.locator('.lanes').waitFor()
+      await page.mouse.move(0,0)
+      const y=Math.floor((await page.locator('.round').boundingBox()).y)
+      await page.screenshot({path:join(output,'panel.png'),clip:{x:36,y,width:1128,height:Math.ceil(await bottom('.selected-review'))-y+14}})
+    } else if (id==='lineup') {
+      await page.locator('.gig-print').waitFor()
+      await page.locator('#lab').screenshot({path:join(output,'lineup.png')})
     } else if (id==='ledger') {
       for (let i=0; i<3; i++) {
         await page.locator(`[data-control=stage][value="${i}"]`).click()

@@ -3,8 +3,18 @@ const Scout = (() => {
   const defaults=()=>({week:36,status:'Eligible',genre:'All',market:'All',preset:'Balanced',id:null,
     tab:'Scout',predictor:'blend',view:'lines',order:'mine',outcomes:false,showDossier:false,
     compare:[],y:1,playing:false,page:0,weights:[...model.weights.Balanced],depth:10,custom:false,reveal:false,query:'',dist:'Any',feed:'All',early:'All'})
-  let s=defaults()
-  const saved=new Set(),ratings=new Map()
+  const prior=Sessions.restore(model)
+  let s={...defaults(),...prior?.settings}
+  const saved=prior?.saved||new Set(),ratings=prior?.ratings||new Map()
+  function persist(){Sessions.save(s,saved,ratings)}
+  function startOver(){
+    stop();saved.clear();ratings.clear();s=defaults();persist()
+  }
+  function clearPrompt(){
+    show('Clear saved shortlist?',`<p>Remove all ${saved.size} saved artists and their scores from this browser? Existing shared links and independent reviews stay intact.</p>
+      <div class="short-actions"><button class="secondary" data-action="close">Cancel</button>
+      <button class="primary" data-action="erase">Clear shortlist</button></div>`)
+  }
   const active=()=>model.frames[model.weeks.indexOf(s.week)]
   const eligible=r=>model.eligible.includes(r.status) && r.score!==null
   const distributed=r=>r.proof.some(p=>p.active && p.kind==='Distribution' && model.groups.includes(p.path.at(-1)))
@@ -159,6 +169,7 @@ const Scout = (() => {
       s=defaults()
       const ids=Shortlist.sample(graded(),eligible,Forecast.experiment(s.week))
       for(const id of ids)saved.add(id)
+      persist()
     }
     s.tab='Shortlist'
     s.page=0
@@ -193,10 +204,12 @@ const Scout = (() => {
       <rect x="5" y="44" width="33" height="23" rx="2" fill="#181a15"/>
       <text x="21" y="61" text-anchor="middle" fill="#fffde9" font-weight="600" font-size="16">${a.name.split(' ').map(n=>n[0]).join('')}</text></svg>`
   }
-  function focus(artist,week=36,retain=false){
-    const prev=s
-    s={...defaults(),week,status:'All',id:artist,query:artists[artist].id}
-    if(retain)Object.assign(s,{weights:prev.weights,preset:prev.preset,custom:prev.custom})
+  function preferences(){
+    const {preset,custom,weights,predictor,view,order}=s
+    return {preset,custom,weights,predictor,view,order}
+  }
+  function focus(artist,week=36){
+    s={...defaults(),...preferences(),week,status:'All',id:artist,query:artists[artist].id}
   }
   function timeline(r) {
     const a=person(r.artist)
@@ -348,7 +361,11 @@ const Scout = (() => {
       </section>
       ${s.tab==='Intake'?intake():s.tab==='Replay'?replay():`<div data-live="prospects">${s.tab==='Map'?mapView():s.tab==='Compare'?compare():list()}</div>`}`
   }
-  function set(k,v) {
+  function set(k,v){
+    change(k,v)
+    if(k==='star'||k==='pin'||saved.size&&(k==='week'||k==='preset'||k==='custom'||/^w\d$/.test(k)||s.tab==='Shortlist'))persist()
+  }
+  function change(k,v) {
     stop()
     if(k==='example'){openList(true);return}
     if(k==='to-list'){s.id=+v;openList();return}
@@ -366,7 +383,7 @@ const Scout = (() => {
       ratings.get(s.week).set(id,Number(v))
       s.id=id;return
     }
-    if(k==='snapshot'){const [id,week]=v.split(',').map(Number);focus(id,week,true);return}
+    if(k==='snapshot'){const [id,week]=v.split(',').map(Number);focus(id,week);return}
     if(k==='expand'){s.expand=+v;return}
     if(k==='dot'){s.id=+v;s.reveal=false;return}
     if(k==='versus'){s.compare=peers(+v);s.tab='Compare';return}
@@ -375,12 +392,12 @@ const Scout = (() => {
       s.compare=[...document.querySelectorAll('select[data-control^="slot"]')].map(el=>+el.value)
       return
     }
-    if(k==='inspect-profile'){focus(+v,s.week,true);return}
+    if(k==='inspect-profile'){focus(+v,s.week);return}
     if(k==='tab'&&v==='Compare')s.compare=[]
     if(k==='tab'&&s.query.startsWith('AR-'))s.query=''
     if(k==='tab'&&v==='Map'&&s.status==='All')s.status='Eligible'
-    if(k==='browse'){s={...defaults(),week:s.week,feed:v};return}
-    if(k==='clear'){s=defaults();return}
+    if(k==='browse'){s={...defaults(),...preferences(),week:s.week,feed:v};return}
+    if(k==='clear'){s={...defaults(),...preferences()};return}
     if(k==='custom'){s.custom=!s.custom; if(!s.custom)s.weights=[...model.weights[s.preset]];return}
     if(k==='reveal'){s.reveal=Boolean(+v);return}
     if(k==='pin'||k==='star'){
@@ -401,7 +418,51 @@ const Scout = (() => {
     else if(k==='preset'){s.preset=v;s.weights=[...model.weights[v]];s.custom=false}
     else s[k]=['week','page','depth','y'].includes(k)?Number(v):v
   }
+  function importList(){
+    show('Import shortlist',`<p>Choose an unedited Fieldwork shortlist CSV. This browser checks the fictional artists and rebuilds their forecasts locally.</p>
+      <input type="file" accept=".csv,text/csv" aria-label="Fieldwork shortlist CSV">
+      <p role="status"></p><button class="primary" data-import disabled>Merge shortlist</button>`)
+    const picker=$('dialog input[type=file]'),button=$('[data-import]'),status=$('dialog [role=status]')
+    picker.onchange=async()=>{
+      button.disabled=true
+      const file=picker.files[0]
+      let parsed
+      try{
+        if(file&&file.size<=250000)parsed=Sessions.fromCSV(await file.text(),model,Music.score)
+      }catch{/* Invalid or unreadable files leave the current list untouched. */}
+      if(file!==picker.files[0])return
+      if(!parsed){
+        status.textContent='Unable to import. Choose the original CSV from Export shortlist.'
+        return
+      }
+      const {entries,week,fit,...controls}=parsed
+      const overlap=[...entries.keys()].filter(id=>saved.has(id)).length
+      status.textContent=`Week ${week} · ${entries.size-overlap} new, ${overlap} already saved. Merge applies the exported weights, forecast settings and scores for these artists. Other personal ratings stay saved.`
+      button.disabled=false
+      button.onclick=()=>{
+        if(!ratings.has(week))ratings.set(week,new Map())
+        for(const [id,manual] of entries){
+          saved.add(id)
+          if(manual===null)ratings.get(week).delete(id)
+          else ratings.get(week).set(id,manual)
+        }
+        s={...defaults(),week,...controls,tab:'Shortlist',id:entries.keys().next().value}
+        if(fit)Forecast.restoreFit(fit)
+        persist()
+        dialog.close();paint()
+        $('#lab').scrollIntoView({block:'start'})
+      }
+    }
+  }
   function action(name,value) {
+    if(name==='import-list')return importList()
+    if(name==='invite')return invite()
+    if(name==='clear-picks')return clearPrompt()
+    if(name==='erase'){
+      startOver();dialog.close()
+      history.replaceState(null,'','#scout')
+      paint();return
+    }
     if(name==='evidence'){
       s.showDossier=true
       $('.review-dossier').open=true
@@ -421,10 +482,7 @@ const Scout = (() => {
         item.manual,item.priority,item.mine,s.predictor,item.p,item.ai,item.shift,f?.net,f?.peers,f?.blend,
         run?.epochs,run?.seed,item.reason].join(',')
     })
-    const header=['week','id','artist','genre','market','discovery','months','status','major_distribution','score','tier','deduction',
-      ...model.factors.map(x=>'percentile '+x),...model.factors.map(x=>'weight '+x),'evidence','manual_score','my_score','my_rank','forecast_model',
-      'growth_probability','ai_rank','places_higher_in_ai','neural_probability','neighbor_probability',
-      'blend_probability','epochs','seed','forecast_hold']
+    const header=Sessions.columns(model)
     download('scout-w'+s.week+'.csv',[header.join(','),...lines].join('\n')+'\n','text/csv')
   }
   function method() {
@@ -437,12 +495,20 @@ const Scout = (() => {
       <p>Both lists rank only eligible, forecastable picks. Equal values share a rank, then artist IDs order ties. The difference counts places. Growth probabilities describe this simulation only.</p>
       <code>fieldwork/scout.py · web/music.js · web/shortlist.js</code>`
   }
+  function invite(){
+    if(!saved.size)return
+    const {board,run}=shortlist()
+    const session={week:s.week,method:s.predictor,...(run?{seed:run.seed,epochs:run.epochs}:Sessions.training()),
+      entries:board.all.map(r=>({id:r.id,host:r.priority}))}
+    const encoded=Sessions.pack(session)
+    share('scout/session/'+encoded,`Week ${s.week} · ${saved.size} artists · ${board.mine.length} forecasts. Anyone with this link can read this week’s scores and model settings. Your guest scores independently before the page shows your picks. Ask them to copy the results link back to you.`,'Invite a scorer')
+  }
   function link(){
     if(s.tab==='Shortlist')return 'scout/shortlist'
     if(['Map','Compare'].includes(s.tab))return 'scout/'+s.tab.toLowerCase()
     if(s.tab==='Scout'&&s.query===person(s.id)?.id)return 'scout/'+s.query+'/'+s.week
     return 'scout'
   }
-  return {render,set,action,method,focus,stop,link,openList,has:id=>saved.has(id),dossier:open=>{s.showDossier=open},
-    reset:()=>{stop();s=defaults();saved.clear();ratings.clear()}}
+  return {render,set,action,method,focus,stop,link,openList,shortlist,sleeve,invite,count:()=>saved.size,has:id=>saved.has(id),dossier:open=>{s.showDossier=open},
+    reset:()=>{stop();s={...defaults(),...preferences(),week:saved.size?s.week:36}}}
 })()

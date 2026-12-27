@@ -87,6 +87,12 @@
       "https://otexts.com/fpp3/tscv.html"
     ]
   ],
+  "lineup": [
+    [
+      "Knapsack optimization",
+      "https://developers.google.com/optimization/pack/knapsack"
+    ]
+  ],
   "compiler": [
     [
       "Knapsack optimization",

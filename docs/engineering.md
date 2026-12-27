@@ -27,12 +27,19 @@ ledger + listening + pricing results → cited claims → context compiler
 all project data + local UI sources → index.html → browser controls
 ```
 
-[The builder](../fieldwork/site.py) embeds a JSON snapshot, a stylesheet and an explicit list of JavaScript files. It escapes markup delimiters in the data. The page requests no external resources and the content policy disables connections and form submission. Optional external reading links come from a [reviewed directory](../web/reading.json) and open in a separate tab without sending a referrer. Navigation stays in the URL fragment. State lives in memory. Downloads are local blobs initiated by the reader.
+[The builder](../fieldwork/site.py) embeds a JSON snapshot, a stylesheet and an explicit list of JavaScript files. It escapes markup delimiters in the data. The page requests no external resources and the content policy disables connections and form submission. Optional external reading links come from a [reviewed directory](../web/reading.json) and open in a separate tab without sending a referrer. Navigation stays in the URL fragment. [Scouting sessions](../web/sessions.js) store only the portfolio’s shortlist, scores, controls and bounded guest drafts in this browser. Other experiments use in-memory state. File import and downloads run locally at the reader’s request.
+
+### Review links
+
+The URL fragment contains a versioned, URL-safe encoding of small unsigned integers. It carries the roster version, invite or reply marker, week, AI method, passes, 32-bit model seed and artist count. Each artist has an index, an effective priority (255 for missing) and, on replies, a guest priority. The parser checks length, unique IDs, ranges and canonical ordering by re-encoding the payload. A reply with all 240 artists fits in 975 characters of encoded data. The fragment is readable by anyone with the link.
+
+The receiving browser recalculates growth probabilities from the same synthetic observations. Review links never update the local personal list. The current guest draft is keyed by invitation. Changing a host rating creates a new invitation. See [scoring, sharing and migration](scout.md#invite-a-second-scout).
 
 The source of the page shell is [web/index.html](../web/index.html). Edit the source and rebuild with `make build`. The top-level HTML file is generated. Its inclusion lets a visitor open one file without running a server or installing dependencies.
 
 | Boundary | Build-time responsibility | Browser responsibility |
 | --- | --- | --- |
+| [Festival planner](../web/bill.js) | Synthetic fees and set lengths, shared artist IDs | Find an exact lineup under budget, curfew and genre limits |
 | [Scouting](../fieldwork/scout.py) | Resolve three feeds, apply dated affiliation rules and rank features by genre | Reweight scores, replay later outcomes and export approved prospects |
 | [Campaigns](../fieldwork/fans.py) | Simulate retention milestones and reference estimates for each artist | Standardize audience mix, compute intervals and change campaign assumptions |
 | [Shows](../web/tour.js) | Package venue calendars and opening draw | Optimize exact dates, compare greedy routing and export a travel schedule |
@@ -79,7 +86,7 @@ make browser
 node tools/previews.cjs
 ```
 
-The [integration suite](../tests/browser.cjs) opens a fresh offline context at 320, 375, 768, 1024, 1440 and 1920 pixels. It checks navigation, keyboard changes, modal dialogs, CSV and text downloads, recording identity across views, artist handoffs, shortlist exclusions, missing routes, changes to grants and unexpected requests. The [preview generator](../tools/previews.cjs) captures the rendered work. Font rendering and screenshot bytes can vary by platform.
+The [integration suite](../tests/browser.cjs) opens a fresh offline context at 320, 375, 768, 1024, 1440 and 1920 pixels. It checks navigation, keyboard changes, modal dialogs, CSV and text downloads, recording identity across views, artist handoffs, shortlist exclusions, missing routes, changes to grants and unexpected requests. The [two-browser suite](../tests/sessions-browser.cjs) verifies separate profiles, reloads, the invitation and reply, CSV migration, missing forecasts, the three-way replay and a downloadable poster at four widths. The [preview generator](../tools/previews.cjs) captures the rendered work. Font rendering and screenshot bytes can vary by platform.
 
 ## Keep the publication self-contained
 

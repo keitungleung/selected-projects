@@ -14,7 +14,7 @@ The [discovery map](https://keitungleung.github.io/selected-projects/#scout/map)
 
 ![Genre percentiles and audience histories for three fictional artists](images/compare.png)
 
-A profile link preserves the artist ID and checkpoint. A brief includes the current weights and the visible filings. Shortlists and weight changes stay in the browser tab. The [forecast experiment](forecast.md) estimates future growth independently from the scouting score.
+A profile link preserves the artist ID and checkpoint. A brief includes the current weights and the visible filings. This browser saves the shortlist and its score settings locally. The [forecast experiment](forecast.md) estimates future growth independently from the scouting score.
 
 ## Compare listening priority with predicted growth
 
@@ -22,16 +22,35 @@ Star artists in the roster and open **Shortlist**. For a worked example, [open t
 
 In this example, Yori Velune ranks first for listening priority and tenth for forecast growth. The weighted score is 79 out of 100. The neural network gives a 37.5% chance of sustained growth, while 3 of the 15 nearest earlier artists achieved it. The equal blend is 28.8% using unrounded probabilities. Comparing their positions puts the difference at nine places.
 
-- **My score** lets you replace the weighted priority from 0 to 100 for one artist at one checkpoint. **Use weights** restores the formula. Removing an artist clears their personal ratings. Picks and ratings stay in memory for this tab.
+- **My score** lets you replace the weighted priority from 0 to 100 for one artist at one checkpoint. **Use weights** restores the formula. Removing an artist clears their personal ratings. Picks and ratings survive a reload when browser storage is available.
 - **AI forecast** selects the neural network, neighboring artists or their equal blend. The comparison reuses Forecast Room’s training settings and original observations. What-if edits remain separate. Week 12 has no earlier training outcomes.
 - **Rank lines** compares all saved artists with a forecast for the selected week. Equal values share a rank and ties display in artist ID order. **All scores** sorts by either ranking or the absolute rank difference. Artists without a forecast remain visible with a reason.
 - **Reveal results** compares up to three selections per side with the same eight-week success criterion as Replay. Missing follow-up stays ungraded. Artist ID breaks a tie at the last slot. Editing priorities after looking at outcomes makes this a retrospective exercise.
 
-The CSV keeps the weighted score, optional manual score, effective priority, ranks, model settings, all three forecast probabilities on a 0–1 scale and any reason a forecast is unavailable. A positive rank change means AI ranks the artist higher. Only currently eligible artists export. Sharing the tool does not share individual ratings.
+The CSV keeps the weighted score, optional manual score, effective priority, ranks, model settings, all three forecast probabilities on a 0–1 scale and any reason a forecast is unavailable. A positive rank change means AI ranks the artist higher. Only currently eligible artists export. Sharing a single artist profile leaves your ratings out.
 
 [Ranking logic](../web/shortlist.js) · [Comparison view](../web/shortlist-view.js) · [Tests](../tests/shortlist.test.cjs)
 
 ![The A&R radar reranks artists under balanced, growth and loyalty weights](images/ranking.gif)
+
+## Invite a second scout
+
+Open **Shortlist → Invite a scorer** and copy the link. The invitation holds the selected week, the IDs of all saved artists, their effective priorities or a missing value, and the prediction method, seed and training passes. It omits other weeks, individual weights, future outcomes and names. The browser loads each fictional profile by ID. The guest reviews the artists in ID order without seeing the host’s rankings or predictions.
+
+[Try scoring a sample invitation](https://keitungleung.github.io/selected-projects/#scout/session/ASkAJAA8AAAAKQoPTxRJFUdIQFhKXzqeSbBL0EjfTA) or [inspect a completed comparison](https://keitungleung.github.io/selected-projects/#scout/session/ASkBJAA8AAAAKQoPT1UUSTwVR1tIQDBYSj9fOk6eSVewS0jQSEXfTF8). The guest selects **Share results** and returns that second link to the host. Each link is a fixed, readable snapshot. Anyone who has it can inspect or change its contents. The hidden scores help reduce anchoring during review. There is no sign-in, secrecy guarantee, server inbox or live synchronization.
+
+![An artist traced across the host, guest and forecast rankings](images/panel.png)
+
+Both scouts rate listening priority from 0 to 100. AI ranks the chance of sustained growth using the original observations for each eligible artist. Every guest rating appears, even when a historical checkpoint lacks a host score or AI forecast. Ties share a rank with artist ID deciding display order. **Reveal next 8 weeks** selects up to three artists per ranking from the pool with all three values. Missing outcomes leave the hit-rate denominator. A different goal is available in [Lineup studio](lineup.md), which can use both scouts’ mean ratings for bookings.
+
+### Keep or move your work
+
+- **Reset** resets the scouting view and preserves saved picks. **Clear shortlist** removes the picks and their scores after confirmation. Old shared links remain readable.
+- This browser retains saved IDs, ratings by observation week, score controls, forecast settings and up to twelve separate guest reviews. A review can be restarted from its scoring screen. The results view never replaces the personal shortlist. Clearing site storage removes local copies. If storage is unavailable, the page warns that changes will expire on reload.
+- To move one checkpoint, use **Export shortlist** and **Import CSV**. Only eligible artists are exported. Choose the original file, check the new and existing artist counts and confirm **Merge shortlist**. The import applies its weights and forecast settings, updates the included artists for that week, and preserves other manual scores. The browser verifies the fictional IDs and recalculates the predictions locally.
+- A browser with an older version open can export its eligible picks before reloading. A file opened offline can have separate storage from the published site.
+
+[Link and storage format](../web/sessions.js) · [Two-browser checks](../tests/sessions-browser.cjs)
 
 ## Find leads before ranking them
 
@@ -109,6 +128,6 @@ python3 -m unittest tests.test_music -v
 node --test tests/music.test.cjs
 ```
 
-The CLI emits ranked identities, evidence paths, weights, percentiles and a replay. In the browser, a saved list lives only in the current tab. Export its eligible picks with their input weights and evidence. From the dossier, follow the same artist into [fan retention](fans.md), [tour planning](tour.md) or [deal terms](deal.md).
+The CLI emits ranked identities, evidence paths, weights, percentiles and a replay. Export its eligible picks with their input weights and evidence. From the dossier, follow the same artist into [fan retention](fans.md), [tour planning](tour.md) or [deal terms](deal.md).
 
 [Full workbench image](images/scout.png) · [Back to Fieldwork](../README.md)

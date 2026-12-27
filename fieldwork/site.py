@@ -8,8 +8,9 @@ from . import briefs, catalog, fans, identity, ledger, resale, rights, scout, si
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 MODULES = ("engine", "music", "art", "components", "ledger", "resale", "signals", "compiler",
-           "learning", "forecast", "shortlist", "shortlist-view", "scout", "fans", "tour", "deal", "identity", "sync", "app")
-STYLES = ("style", "music", "tour", "studio", "shortlist")
+           "learning", "sessions", "forecast", "shortlist", "shortlist-view", "scout", "fans", "tour", "deal", "identity", "sync",
+           "bill", "lineup", "review", "app")
+STYLES = ("style", "music", "tour", "studio", "shortlist", "sessions")
 
 
 def dataset(seed=41):

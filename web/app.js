@@ -1,5 +1,5 @@
 const modules = { scout:Scout, fans:Fans, tour:Tour, deal:Deal, identity:Identity, sync:Sync,
-  ledger:Payments, resale:Resale, signals:Signals, compiler:Compiler, forecast:Forecast }
+  ledger:Payments, resale:Resale, signals:Signals, compiler:Compiler, forecast:Forecast, lineup:Lineup }
 const main = $('#main')
 const dialog = $('#modal')
 const wordmark = `<a class="brand" href="#work" aria-label="Fieldwork home">
@@ -25,13 +25,16 @@ function motion(){
 }
 reduced.addEventListener('change',()=>{paused=reduced.matches;motion();paint()})
 
-function share(fragment){
+function share(fragment,description='',title='Share this view'){
   const url=new URL(location.href)
   url.search=''
   url.hash=fragment
   const file=url.protocol==='file:'
   const value=file?url.hash:url.href
-  show('Share this view',`<p>${fragment==='scout/shortlist'?'This link opens the shortlist tool. Your picks, personal scores and weights stay in this tab.':file?'This copy is offline. This fragment opens the view when appended to the public portfolio address.':'This link opens the example with default settings. Custom weights, scenarios and decisions stay in this tab.'}</p>
+  if(!description)description=fragment.startsWith('scout/session/')?
+    'Anyone with this link can read the included ratings and forecast settings. Changes after sharing stay on this browser.':
+    'This opens the example. Your saved scores, settings and decisions stay on your browser.'
+  show(title,`<p>${description}</p>${file?'<p>Offline copy. Add this fragment to the public portfolio address to send a complete link.</p>':''}
     <div class="share-box"><input aria-label="Link" readonly value="${escapeHTML(value)}">
       <button class="primary" data-action="copy">Copy link</button></div><p role="status"></p>`)
   $('.share-box input').select()
@@ -43,21 +46,39 @@ function resources(id){
     <small>External guides · All examples here are fictional.</small></aside>`
 }
 
+// Overlapping filters let visitors find a project by the decision or the technique.
+const collections=[
+  ['All',projects.map(p=>p.id)],
+  ['Artists',['scout','fans','deal','tour','forecast','lineup']],
+  ['Catalog',['identity','sync','ledger','signals']],
+  ['AI & models',['forecast','resale','compiler','signals','scout']],
+  ['Planning',['tour','deal','lineup','compiler']]
+]
+function directory(){
+  show('All projects',`<div class="collections" role="group" aria-label="Project category">
+    ${collections.map(([title,ids],i)=>`<button data-action="category" value="${i}" aria-pressed="${i===0}">${title} <span>${ids.length}</span></button>`).join('')}</div>
+    <div class="directory">${projects.map((p,i)=>`<a href="#${p.id}" ${route===p.id?'aria-current="page"':''}>
+      <div class="index-pic">${Art.print(i)}</div><span>${p.name}<small>${p.tech}</small></span>${icon('next',16)}</a>`).join('')}</div>
+    <div class="between"><button class="link" data-action="share" value="work">${icon('share')} Share portfolio</button>
+      <button class="link" data-action="run">${icon('run')} Run locally</button></div>`)
+}
+
 function home() {
   const lead=projects[0]
   return `<section class="intro"><h1>Selected <em>work.</em></h1>
-    <p>Eleven projects in music, data engineering and AI. Pick a project and try it in your browser. All data is fictional.</p></section>
+    <div><p>Twelve interactive projects in music, data engineering and AI. All data is fictional.</p>
+      <a class="link resume" href="#scout/shortlist${Scout.count()?'':'/sample'}">${Scout.count()?'Resume shortlist · '+Scout.count()+' saved':'Try a ten-artist shortlist'} ${icon('next',16)}</a></div></section>
     <a href="#scout" class="feature piece"><div class="feature-text">
       <span class="eyebrow">01 &nbsp; / &nbsp; Artist discovery</span>
       <h2>A&amp;R radar</h2><p>${lead.description}</p>
       <span class="primary">Scout ${data.scout.artists.length} artists ${icon('next')}</span></div>
       <div class="cover">${Art.print(0)}</div></a>
-    <a href="#forecast" class="feature piece ai-feature"><div class="feature-text">
-        <span class="eyebrow">11 &nbsp; / &nbsp; Machine learning</span>
-        <h2>Forecast room</h2><p>${projects.at(-1).description}</p>
-        <span class="primary">Train the model ${icon('next')}</span></div>
-        <div class="cover">${Art.print(10)}</div></a>
-    <div class="gallery">${projects.slice(1,-1).map((p,i) => `<a class="piece" href="#${p.id}">
+    <div class="duet">${[10,11].map(i=>`<a class="piece feature" href="#${projects[i].id}" style="background:${Art.colors[i]}">
+      <div class="cover">${Art.print(i)}</div><div class="feature-text">
+        <span class="eyebrow">${i+1} &nbsp; / &nbsp; ${projects[i].field}</span>
+        <h2>${projects[i].name}</h2><p>${projects[i].description}</p>
+        <span class="primary">${i===10?'Train the model':'Plan a show'} ${icon('next')}</span></div></a>`).join('')}</div>
+    <div class="gallery">${projects.slice(1,10).map((p,i) => `<a class="piece" href="#${p.id}">
       <div class="poster">${Art.print(i+1)}</div>
       <div class="piece-head"><h2>${p.name}</h2>${icon('arrow',24)}</div>
       <div class="discipline">${p.field}<b>/</b>${p.tech}</div>
@@ -71,7 +92,7 @@ function methods() {
       <a class="method-pic" href="#${p.id}">${Art.print(i)}<h2>${p.name} ${icon('arrow',22)}</h2></a>
       <div><span class="eyebrow">${p.scale} / ${p.tech}</span>${modules[p.id].method()}</div>
     </article>`).join('')}</div>
-    <section class="panel"><h2>Reproduce the results</h2><p>All eleven projects share one deterministic build. The single HTML file works offline. The repository includes the generators, SQL views, model evaluation and tests.</p><button class="primary" data-action="run">${icon('run')} Run locally</button></section>`
+    <section class="panel"><h2>Reproduce the results</h2><p>All twelve projects share one deterministic build. The single HTML file works offline. The repository includes the generators, SQL views, model evaluation and tests.</p><button class="primary" data-action="run">${icon('run')} Run locally</button></section>`
 }
 
 function card(p, i) {
@@ -79,7 +100,7 @@ function card(p, i) {
   return `<div class="crumb"><a href="#work">${icon('back')} All work</a>
     <div><button class="plain" data-action="share" value="${p.id}">${icon('share')} Share</button>
     <button class="plain" data-action="method">${icon('notes')} Method</button>
-    <button class="plain" data-action="reset">${icon('reset')} Reset</button></div></div>
+    ${active===Review?'':`<button class="plain" data-action="reset">${icon('reset')} Reset</button>`}</div></div>
     <div class="project-head"><div><div class="eyebrow">${String(i+1).padStart(2,"0")} &nbsp; / &nbsp; ${p.field}</div>
       <h1>${p.name}</h1><p>${p.question}</p></div>
       <div class="stamp">${Art.print(i)}</div>
@@ -87,7 +108,8 @@ function card(p, i) {
     <div id="lab"></div>
     ${resources(p.id)}
     <div class="next"><a href="#methods">Read the methods ${icon('arrow')}</a>
-      <a href="#${next.id}">Next &nbsp; / &nbsp; ${next.name} ${icon('next')}</a></div>`
+      <a class="next-preview" href="#${next.id}"><div class="index-pic">${Art.print((i+1)%projects.length)}</div>
+        <span><small>Next project</small>${next.name}</span> ${icon('next')}</a></div>`
 }
 
 function show(title, html) {
@@ -124,12 +146,12 @@ function paint() {
   const k = focus.dataset.control, value = focus.value
   const group = k && [...document.querySelectorAll(`[data-control="${k}"]`)]
   const index = group ? group.indexOf(focus) : -1
-  const top=$('.rank-frame,.review-table')?.scrollTop||0
+  const top=$('.rank-frame,.review-table,.lane-scroll,.review-roster')?.scrollTop||0
   const pos = [...document.querySelectorAll('#lab .scroll')].map(x => x.scrollLeft)
   const move=captureMotion()
   $('#lab').innerHTML = active.render()
   move()
-  const frame=$('.rank-frame,.review-table')
+  const frame=$('.rank-frame,.review-table,.lane-scroll,.review-roster')
   if(frame)frame.scrollTop=top
   const shareButton=$('.crumb [data-action=share]')
   if(shareButton)shareButton.value=active.link?.()||route
@@ -145,15 +167,23 @@ function paint() {
 function navigate() {
   if (dialog.open) dialog.close()
   active?.stop?.()
-  const [id,code,week]=location.hash.slice(1).split('/')
+  const parts=location.hash.slice(1).split('/')
+  const [id,code,week]=parts
   const artist=data.scout.artists.findIndex(a=>a.id===code)
   const i = projects.findIndex(p => p.id === id)
   route = i !== -1 ? id : id === 'methods' ? id : 'work'
   active = i === -1 ? null : modules[route]
   if(id==='scout'&&code==='shortlist'){
     Scout.openList(week==='sample')
+    if(week==='sample')history.replaceState(null,'','#scout/shortlist')
     jumpTo='lab'
   }
+  if(id==='scout'&&code==='session'){
+    active=Review
+    Review.open(parts.length===3?week:null)
+    jumpTo='lab'
+  }
+  if(id==='lineup')Lineup.open(code,parts.length===3?week:null)
   if(id==='scout'&&['map','compare'].includes(code)){
     Scout.set('clear',1)
     Scout.set('tab',code==='map'?'Map':'Compare')
@@ -173,7 +203,7 @@ function navigate() {
     <nav aria-label="Main"><a href="#work" ${route !== 'methods' ? 'aria-current="page"' : ''}>Work</a>
       <a href="#methods" ${route === 'methods' ? 'aria-current="page"' : ''}>Methods</a>
       <button data-action="motion" class="motion"></button>
-      <button data-action="directory" class="primary" aria-label="Browse all projects">${icon('menu')} All 11</button></nav>`
+      <button data-action="directory" class="primary" aria-label="Browse all projects">${icon('menu')} All ${projects.length}</button></nav>`
   motion()
   main.innerHTML = active ? card(projects[i],i) : route === 'methods' ? methods() : home()
   $('footer').innerHTML = `<span>Fieldwork &nbsp; / &nbsp; Engineering portfolio</span>
@@ -193,7 +223,12 @@ function navigate() {
 function handleControl(el) {
   if (!active) return
   active.set(el.dataset.control, el.value)
+  if(active===Scout&&['tab','to-list','example','inspect-profile','clear','snapshot','versus'].includes(el.dataset.control)){
+    history.replaceState(null,'','#'+Scout.link())
+  }
   paint()
+  if(active===Review&&el.dataset.control==='highlight'&&!el.closest('.lanes'))$('.lanes-box')?.scrollIntoView({block:'center'})
+  if(active===Review&&['advance','revise','slot'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
   if(['versus','case','inspect-profile','peek','cell'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
   if(el.dataset.control==='to-list'||el.dataset.control==='example')$('#lab').scrollIntoView({block:'start'})
   const anchor = {review:'score-detail',pick:'dossier',dot:'dossier',row:'recording',inspect:'permission'}[el.dataset.control]
@@ -210,7 +245,7 @@ for(const event of ['pointerover','pointerout','focusin','focusout']){
     const button=e.target.closest?.('button[data-artist-id]')
     if(!button||button.contains(e.relatedTarget))return
     const on=event==='pointerover'||event==='focusin'
-    for(const el of document.querySelectorAll(`.rank-grid [data-artist-id="${button.dataset.artistId}"]`)){
+    for(const el of document.querySelectorAll(`:is(.rank-grid,.lanes) [data-artist-id="${button.dataset.artistId}"]`)){
       el.classList.toggle('hover-pick',on)
     }
   })
@@ -246,7 +281,10 @@ document.addEventListener('click', e => {
   switch (el.dataset.action) {
     case 'close': dialog.close(); break
     case 'motion': paused=!paused;motion();if(route==='scout')paint();break
-    case 'share': share(el.value); break
+    case 'share':
+      if(active===Scout&&el.value==='scout/shortlist'&&Scout.count())Scout.invite()
+      else share(el.value)
+      break
     case 'copy': {
       const input=$('.share-box input')
       input.select()
@@ -256,11 +294,10 @@ document.addEventListener('click', e => {
       else status.textContent='Copy the selected text to share.'
       break
     }
-    case 'directory':
-      show('All projects',`<div class="directory">${projects.map((p,i)=>`<a href="#${p.id}">
-        <b style="background:${Art.colors[i]}">${String(i+1).padStart(2,'0')}</b> ${p.name} ${icon('next',16)}</a>`).join('')}</div>
-        <div class="between"><button class="link" data-action="share" value="work">${icon('share')} Share portfolio</button>
-          <button class="link" data-action="run">${icon('run')} Run locally</button></div>`)
+    case 'directory': directory(); break
+    case 'category':
+      for(const b of dialog.querySelectorAll('.collections button'))b.setAttribute('aria-pressed',b===el)
+      for(const a of dialog.querySelectorAll('.directory a'))a.hidden=!collections[+el.value][1].includes(a.hash.slice(1))
       break
     case 'run':
       show('Run locally', `<p>Everything runs in your browser. Save the HTML file for offline use. Only the optional reading links need a connection.</p>
@@ -279,7 +316,10 @@ FROM close_status
 WHERE period = 12;</pre>`)
       break
     case 'method': show(projects.find(p => p.id === route).name, active.method()); break
-    case 'reset': active.reset(); paint(); break
+    case 'reset':
+      active.reset()
+      if(active===Scout)history.replaceState(null,'','#scout')
+      paint(); break
     case 'top': window.scrollTo(0,0); $('#header a').focus(); break
     default: active?.action?.(el.dataset.action, el.value)
   }

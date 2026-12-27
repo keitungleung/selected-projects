@@ -2,7 +2,7 @@ const Forecast=(()=>{
   const model=data.scout, artists=model.artists
   const defaults=()=>({week:36,artist:model.featured,epochs:60,seed:41,panel:'Predict',threshold:35,
     method:'blend',guess:50,reveal:false,changes:{}})
-  let s=defaults(), cache
+  let s={...defaults(),...Sessions.training()}, cache
   const methods={net:'Neural net',peers:'15 neighbors',blend:'Equal blend',base:'Training rate'}
   const signed=x=>(x>=0?'+':'')+(x*100).toFixed(1)+' pp'
   const fmt=(i,x)=>[x+'%',x+'%',(x/10).toFixed(1)+'%',(x/100).toFixed(2),x+'%',x+'/11',num(Math.round(10**x)),x][i]
@@ -165,8 +165,9 @@ function render(){
     if(k==='restore'){s.changes={};return}
     if(k==='unlock'){s.reveal=true;return}
     if(k==='case'){s.artist=+v;s.panel='Predict'}
-    else if(k==='retrain')s.seed++
+    else if(k==='retrain')s.seed=(s.seed+1)>>>0
     else s[k]=['method','panel'].includes(k)?v:+v
+    if(k==='retrain'||k==='epochs')Sessions.saveTraining(s)
     if(['artist','case','week','retrain','epochs'].includes(k)){
       s.reveal=false;s.changes={};s.guess=50
       if(k==='week')s.artist=chosen().artist
@@ -187,5 +188,9 @@ function render(){
       <code>web/learning.js · web/forecast.js</code>`
   }
   const link=()=>`forecast/${artists[chosen().artist].id}/${s.week}`
-  return {render,set,action,method,focus,link,experiment,reset:()=>{s=defaults()}}
+  function restoreFit({seed,epochs}){
+    s={...defaults(),seed,epochs}
+    Sessions.saveTraining(s)
+  }
+  return {render,set,action,method,focus,link,experiment,restoreFit,reset:()=>{s=defaults();Sessions.saveTraining(s)}}
 })()
