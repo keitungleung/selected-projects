@@ -495,12 +495,15 @@ const Scout = (() => {
       <p>Both lists rank only eligible, forecastable picks. Equal values share a rank, then artist IDs order ties. The difference counts places. Growth probabilities describe this simulation only.</p>
       <code>fieldwork/scout.py · web/music.js · web/shortlist.js</code>`
   }
+  function roomSeed(){
+    const {board,run}=shortlist()
+    return {week:s.week,method:s.predictor,...(run?{seed:run.seed,epochs:run.epochs}:Sessions.training()),
+      entries:board.all.map(r=>({id:r.id,host:r.priority}))}
+  }
   function invite(){
     if(!saved.size)return
-    const {board,run}=shortlist()
-    const session={week:s.week,method:s.predictor,...(run?{seed:run.seed,epochs:run.epochs}:Sessions.training()),
-      entries:board.all.map(r=>({id:r.id,host:r.priority}))}
-    const encoded=Sessions.pack(session)
+    const {board}=shortlist()
+    const encoded=Sessions.pack(roomSeed())
     share('scout/session/'+encoded,`Week ${s.week} · ${saved.size} artists · ${board.mine.length} forecasts. Anyone with this link can read this week’s scores and model settings. Your guest scores independently before the page shows your picks. Ask them to copy the results link back to you.`,'Invite a scorer')
   }
   function link(){
@@ -509,6 +512,6 @@ const Scout = (() => {
     if(s.tab==='Scout'&&s.query===person(s.id)?.id)return 'scout/'+s.query+'/'+s.week
     return 'scout'
   }
-  return {render,set,action,method,focus,stop,link,openList,shortlist,sleeve,invite,count:()=>saved.size,has:id=>saved.has(id),dossier:open=>{s.showDossier=open},
+  return {render,set,action,method,focus,stop,link,openList,shortlist,sleeve,invite,roomSeed,count:()=>saved.size,has:id=>saved.has(id),dossier:open=>{s.showDossier=open},
     reset:()=>{stop();s={...defaults(),...preferences(),week:saved.size?s.week:36}}}
 })()

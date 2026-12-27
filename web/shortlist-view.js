@@ -8,7 +8,7 @@ const ShortlistView=(()=>{
   const flag=r=>tag(result(r),r.row.hit===null?'':r.row.hit?'good':'warn')
 
   function empty(){
-    return `<section class="panel short-empty"><div>
+    return Room.recent()+`<section class="panel short-empty"><div>
       <span class="eyebrow">Forecast room &nbsp; / &nbsp; A&amp;R</span>
       <h2>Your picks vs. the model</h2>
       <p>Star an artist in Scout to compare your listening priorities with the AI’s eight-week growth forecast. You can also start with ten fictional artists and change their scores.</p>
@@ -128,9 +128,11 @@ const ShortlistView=(()=>{
   function render({s,board,selected,run,sleeve,card}){
     const n=board.mine.length
     const count=board.all.filter(r=>r.valid).length
-    return `<div class="short-heading"><div><span class="eyebrow">Forecast room · Shortlist</span>
+    return Room.recent()+`<div class="short-heading"><div><span class="eyebrow">Forecast room · Shortlist</span>
       <strong>${board.all.length} saved · ${n} forecast${n===1?'':'s'}</strong></div>
-      <div class="short-actions"><button class="primary" data-action="invite">${icon('share')} Invite a scorer</button>
+      <div class="short-actions">
+        ${Room.available()?`<button class="primary" data-action="new-room">${icon('share')} Start a live room</button>`:''}
+        <button class="${Room.available()?'link':'primary'}" data-action="invite">${Room.available()?'Send a snapshot':'Invite a scorer'}</button>
         ${n?`<button class="link" data-control="outcomes" value="${s.outcomes?0:1}">${s.outcomes?'Hide results':'Reveal results'}</button>`:''}
       <button class="secondary" data-action="scout-csv" ${!count?'disabled':''}>${icon('download')} Export shortlist</button></div>
     </div>

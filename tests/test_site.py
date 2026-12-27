@@ -35,14 +35,17 @@ class PublicationTests(unittest.TestCase):
         match = re.search(r'id="dataset">([^<]+)</script>', cls.html)
         cls.data = json.loads(match[1])
 
-    def test_page_has_no_external_dependencies_or_collection(self):
+    def test_offline_by_default_only_live_rooms_may_connect(self):
         page = OfflinePage()
         page.feed(self.html)
         self.assertEqual(page.references, [])
         self.assertEqual(len(page.policies), 1)
-        for directive in ("connect-src 'none'", "default-src 'none'", "form-action 'none'"):
+        gateway = "fieldwork-scout-rooms.pages.dev/v1"
+        policy = [p.strip() for p in page.policies[0].split(";") if p.strip().startswith("connect-src")]
+        self.assertEqual(policy, [f"connect-src https://{gateway} wss://{gateway}"])
+        for directive in ("default-src 'none'", "form-action 'none'"):
             self.assertIn(directive, page.policies[0])
-        # Only the explicit reading list may contain outbound addresses.
+        # Only the room transport and policy may mention the API.
         directory = json.loads((site.WEB / "reading.json").read_text())
         self.assertEqual(self.data["reading"], directory)
         self.assertEqual(len(directory), 12)
@@ -60,9 +63,13 @@ class PublicationTests(unittest.TestCase):
                 self.assertIn(parts.netloc, permitted)
                 self.assertFalse(parts.query or parts.fragment)
                 urls.append(url)
-        addresses = re.findall(r'https?://(?!www\.w3\.org/2000/svg)[^"\s<>]+', self.html, re.I)
+        network = (site.WEB / "room-sync.js").read_text()
+        self.assertIn(network, self.html)
+        self.assertEqual(self.html.count(gateway), 3)
+        without_rooms = self.html.replace(network, "").replace(policy[0], "")
+        addresses = re.findall(r'https?://(?!www\.w3\.org/2000/svg)[^"\s<>]+', without_rooms, re.I)
         self.assertCountEqual(addresses, urls)
-        self.assertNotRegex(self.html, r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|indexedDB)\b")
+        self.assertNotRegex(without_rooms, r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|indexedDB)\b")
         sessions = (site.WEB / "sessions.js").read_text()
         self.assertIn(sessions, self.html)
         self.assertNotRegex(self.html.replace(sessions, ""), r"\blocalStorage\b")

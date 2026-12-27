@@ -100,7 +100,7 @@ function card(p, i) {
   return `<div class="crumb"><a href="#work">${icon('back')} All work</a>
     <div><button class="plain" data-action="share" value="${p.id}">${icon('share')} Share</button>
     <button class="plain" data-action="method">${icon('notes')} Method</button>
-    ${active===Review?'':`<button class="plain" data-action="reset">${icon('reset')} Reset</button>`}</div></div>
+    ${active===Review||active===Room?'':`<button class="plain" data-action="reset">${icon('reset')} Reset</button>`}</div></div>
     <div class="project-head"><div><div class="eyebrow">${String(i+1).padStart(2,"0")} &nbsp; / &nbsp; ${p.field}</div>
       <h1>${p.name}</h1><p>${p.question}</p></div>
       <div class="stamp">${Art.print(i)}</div>
@@ -147,12 +147,14 @@ function paint() {
   const group = k && [...document.querySelectorAll(`[data-control="${k}"]`)]
   const index = group ? group.indexOf(focus) : -1
   const top=$('.rank-frame,.review-table,.lane-scroll,.review-roster')?.scrollTop||0
+  const gridTop=$('.vote-sheet .scroll')?.scrollTop||0
   const pos = [...document.querySelectorAll('#lab .scroll')].map(x => x.scrollLeft)
   const move=captureMotion()
   $('#lab').innerHTML = active.render()
   move()
   const frame=$('.rank-frame,.review-table,.lane-scroll,.review-roster')
   if(frame)frame.scrollTop=top
+  if(gridTop&&$('.vote-sheet .scroll'))$('.vote-sheet .scroll').scrollTop=gridTop
   const shareButton=$('.crumb [data-action=share]')
   if(shareButton)shareButton.value=active.link?.()||route
   document.querySelectorAll('#lab .scroll').forEach((x,i) => x.scrollLeft = pos[i] || 0)
@@ -166,6 +168,7 @@ function paint() {
 
 function navigate() {
   if (dialog.open) dialog.close()
+  if(active===Room)Room.leave()
   active?.stop?.()
   const parts=location.hash.slice(1).split('/')
   const [id,code,week]=parts
@@ -176,6 +179,11 @@ function navigate() {
   if(id==='scout'&&code==='shortlist'){
     Scout.openList(week==='sample')
     if(week==='sample')history.replaceState(null,'','#scout/shortlist')
+    jumpTo='lab'
+  }
+  if(id==='scout'&&code==='room'){
+    active=Room
+    Room.open(parts.length===3?week:null)
     jumpTo='lab'
   }
   if(id==='scout'&&code==='session'){
@@ -207,7 +215,7 @@ function navigate() {
   motion()
   main.innerHTML = active ? card(projects[i],i) : route === 'methods' ? methods() : home()
   $('footer').innerHTML = `<span>Fieldwork &nbsp; / &nbsp; Engineering portfolio</span>
-    <span>100% synthetic data</span><button class="plain" data-action="top">Back to top ${icon('up',16)}</button>`
+    <span>${active===Room?'Fictional artists · Participant ratings':'100% synthetic data'}</span><button class="plain" data-action="top">Back to top ${icon('up',16)}</button>`
   paint()
   const section = jumpTo && document.getElementById(jumpTo)
   jumpTo = null
@@ -227,8 +235,8 @@ function handleControl(el) {
     history.replaceState(null,'','#'+Scout.link())
   }
   paint()
-  if(active===Review&&el.dataset.control==='highlight'&&!el.closest('.lanes'))$('.lanes-box')?.scrollIntoView({block:'center'})
-  if(active===Review&&['advance','revise','slot'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
+  if((active===Review||active===Room)&&el.dataset.control==='highlight'&&!el.closest('.lanes'))$('.lanes-box')?.scrollIntoView({block:'center'})
+  if((active===Review||active===Room)&&['advance','revise','slot'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
   if(['versus','case','inspect-profile','peek','cell'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
   if(el.dataset.control==='to-list'||el.dataset.control==='example')$('#lab').scrollIntoView({block:'start'})
   const anchor = {review:'score-detail',pick:'dossier',dot:'dossier',row:'recording',inspect:'permission'}[el.dataset.control]
@@ -281,8 +289,13 @@ document.addEventListener('click', e => {
   switch (el.dataset.action) {
     case 'close': dialog.close(); break
     case 'motion': paused=!paused;motion();if(route==='scout')paint();break
+    case 'new-room': Room.start(active.roomSeed()); break
     case 'share':
-      if(active===Scout&&el.value==='scout/shortlist'&&Scout.count())Scout.invite()
+      if(active===Room&&el.value.startsWith('scout/room/'))Room.invitation()
+      else if(active===Scout&&el.value==='scout/shortlist'&&Scout.count()){
+        if(Room.available())Room.start(Scout.roomSeed())
+        else Scout.invite()
+      }
       else share(el.value)
       break
     case 'copy': {
@@ -300,7 +313,7 @@ document.addEventListener('click', e => {
       for(const a of dialog.querySelectorAll('.directory a'))a.hidden=!collections[+el.value][1].includes(a.hash.slice(1))
       break
     case 'run':
-      show('Run locally', `<p>Everything runs in your browser. Save the HTML file for offline use. Only the optional reading links need a connection.</p>
+      show('Run locally', `<p>Everything runs in your browser. Save the HTML file for offline use. Live rooms and optional reading links need a connection.</p>
         <h3>From the repository root</h3><p>Use Python 3.10+ for the models and Node.js 18+ for the JavaScript checks.</p>
         <pre>python3 -m fieldwork scout --limit 10
 python3 -m fieldwork report
@@ -341,6 +354,13 @@ document.addEventListener('input', e => {
   }
   if (!e.target.matches('input[type="range"]')) return
   const el = e.target
+  if(active===Room&&el.dataset.control==='guest'){
+    Room.preview()
+    const priority=el.value+' / 100'
+    el.setAttribute('aria-valuetext',priority)
+    el.closest('label').querySelector('output').value=priority
+    return
+  }
   active.set(el.dataset.control, el.value)
   const tmp = document.createElement('div')
   tmp.innerHTML = active.render()

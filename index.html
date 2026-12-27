@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src https://fieldwork-scout-rooms.pages.dev/v1 wss://fieldwork-scout-rooms.pages.dev/v1">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Fieldwork. Twelve interactive engineering projects in music discovery, rights, touring, pricing and AI. Every scenario uses fictional data.">
   <meta property="og:title" content="Fieldwork — Music, data &amp; machine learning">
@@ -1000,6 +1000,81 @@ dialog:has(.directory) {width:min(810px,94%);padding:clamp(18px,3vw,32px)}
   .collections button {font-size:13px;padding:7px 10px}
   .next-preview .index-pic {width:70px}
 }
+
+/* Live scouting room */
+.prior-rooms {border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.prior-rooms summary {cursor:pointer;font-weight:550;font-size:15px}
+.prior-rooms>div {display:flex;gap:12px;overflow-x:auto;padding:12px 0 0}
+.prior-rooms a {min-width:max-content;display:grid;border-radius:7px;background:#e4efe3;padding:12px 16px;font-size:14px}
+.prior-rooms a:hover {background:#d4e9ce}
+.prior-rooms a svg {vertical-align:middle}
+.room-choices {margin-top:20px}
+.room-title h2 {margin-top:4px;font-size:clamp(32px,4vw,58px);font-weight:500}
+.live-state {display:flex;align-items:center;gap:8px;border-radius:20px;padding:7px 13px;background:#f9e7c5;font-size:14px;font-weight:550}
+.live-state:before {content:'';width:9px;height:9px;border-radius:50%;background:#ab611d}
+.live-state.online {background:#dcecdc;color:#114b35}
+.live-state.online:before {background:#298959}
+.room-notice {background:#ffedb4;color:var(--ink);border-radius:6px;padding:8px 14px;margin:0 0 15px;font-size:14px}
+.room-band {display:grid;grid-template-columns:1fr 1.06fr 1fr;gap:clamp(14px,3vw,44px);align-items:center;padding:24px 28px;margin-bottom:16px;border-radius:12px;background:#ffe074}
+.room-band>div:not(.seat-wave) {display:grid;gap:3px;font-size:14px;line-height:1.4}
+.room-band .eyebrow {color:#4d4518;font-size:12px}
+.room-band strong,.room-band .link {min-height:0;font-size:clamp(23px,2vw,33px);letter-spacing:-.045em;justify-content:start;line-height:1.18;font-weight:550;text-align:left}
+.seat-wave {height:68px;display:flex;gap:4px}
+.seat-wave i {display:flex;align-items:end;flex:1;border-radius:6px;background:#352d161f}
+.seat-wave b {width:100%;border-radius:6px;background:#153829;min-height:2px}
+.live-board .metrics {margin-bottom:24px}
+.live-board .metric:nth-child(2) {background:#ffeddf;border-radius:5px}
+.compare-title,.room-bottom {flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.compare-title h2 {margin-bottom:5px}
+.compare-title .picker {flex-direction:row;align-items:center;gap:12px}
+.room-bottom {display:flex;align-items:center;justify-content:space-between}
+.vote-sheet .scroll {max-height:540px;overflow:auto}
+.vote-sheet table {border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vote-sheet table :is(th,td) {padding:7px 9px;text-align:center}
+.vote-sheet th {background:var(--white);color:var(--ink);font-size:13px;text-transform:none;letter-spacing:0}
+.vote-sheet thead th {position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+.vote-sheet thead th:first-child {z-index:3}
+.vote-sheet th:first-child {text-align:left;position:sticky;left:0}
+.vote-sheet th small {display:block;font-size:12px}
+.vote-sheet th[scope=row] {z-index:1;font-size:14px}
+.vote-sheet tr.chosen th[scope=row] {background:#fff2bc}
+.vote-sheet tr:hover th[scope=row],.vote-sheet button:hover {text-decoration:underline}
+.vote-sheet td span {display:inline-block;padding:6px 9px;min-width:52px;border-radius:5px;color:#1e271a}
+.vote-sheet td:nth-child(3) {font-weight:650}
+.live-board .lanes {min-height:var(--lane-h)}
+@media(prefers-reduced-motion:no-preference){
+  .live-state.online:before {animation:online-light 2.7s ease-in-out infinite}
+  @keyframes online-light {50%{box-shadow:0 0 0 4px #459d6638}}
+}
+@media(max-width:950px){
+  .room-band {grid-template-columns:1fr 1fr;padding:18px 20px}
+  .seat-wave {grid-column:1/-1;grid-row:2;height:27px}
+}
+@media(max-width:650px){
+  .room-band {padding:14px;gap:14px}
+  .room-band>div:not(.seat-wave) {font-size:13px}
+  .room-band .link,.room-band strong {font-size:21px}
+  .seat-wave {gap:3px}
+  .room-title .short-actions {width:100%;justify-content:space-between}
+  .live-board .metric:nth-child(2) {background:transparent}
+  .compare-title .picker {width:100%;justify-content:space-between;flex-wrap:wrap}
+  .compare-title select {min-width:0}
+  .vote-sheet table :is(th,td) {padding:5px 6px}
+  .vote-sheet th[scope=row] {white-space:normal;min-width:105px;text-align:left}
+  .vote-sheet th button {text-align:left}
+}
+.same-picks {display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:20px;align-items:center}
+.same-picks>div {display:grid;gap:4px}
+.same-picks span {font:13px var(--mono);text-transform:uppercase}
+.same-picks strong {font-size:22px;letter-spacing:-.04em;font-weight:550}
+.same-picks>div+div {border-left:3px solid #f4d35b;padding-left:16px}
+.same-picks>div:last-child {border-color:#6ac698}
+@media(max-width:800px){
+  .same-picks {grid-template-columns:1fr 1fr;gap:15px}
+  .same-picks>div:first-child {grid-column:1/-1}
+  .same-picks strong {font-size:18px}
+}
+@media(max-width:480px){.same-picks {grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1507,7 +1582,7 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g,
   c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c])
 const projects = [
 { id:'scout', name:'A&R radar', field:'Artist discovery', tech:'Python · Ranking',
-    description:'Find emerging artists outside the three major groups. Save a shortlist, invite a second scout and compare both rankings with AI.',
+    description:'Find emerging artists outside the three major groups. Build a shortlist, invite a group to score it live and compare everyone’s picks with AI.',
     question:'Who deserves a first listen, and what do we know about their recording deal?',
     scale:`${data.scout.artists.length} artists` },
   { id:'fans', name:'Fan retention', field:'Growth', tech:'Experiments',
@@ -2173,7 +2248,7 @@ const Learning = (() => {
 })()
 if(typeof module!=='undefined')module.exports=Learning
 
-// Only these three names are used. A review draft never writes to the personal list.
+// Room identities, guest drafts and the personal list use separate keys.
 const Sessions=(()=>{
   const weeks=[12,20,28,36], methods=['blend','net','peers'], passes=[5,20,60,160]
   const uint=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
@@ -2197,6 +2272,26 @@ const Sessions=(()=>{
       if(value===null)store.removeItem(version+key)
       else store.setItem(version+key,JSON.stringify(value))
     }catch{blocked=true}
+  }
+  // A browser has a different random edit key for every room. Keep keys
+  // out of links, exports and rating snapshots. Re-read across open tabs.
+  function rooms(){
+    if(!blocked)memory.delete('rooms')
+    const rows=read('rooms')
+    const current=Array.isArray(rows)?rows.filter(r=>r&&Panel.roomId(r.id)&&
+      typeof r.key==='string'&&/^[0-9a-f]{64}$/.test(r.key)&&Number.isSafeInteger(r.until)&&
+      r.until>Date.now()&&[12,20,28,36].includes(r.week)&&Number.isInteger(r.size)&&r.size>0&&r.size<=240):[]
+    if(Array.isArray(rows)&&current.length<rows.length)write('rooms',current)
+    return current
+  }
+  function rememberRoom(r){
+    const list=rooms().filter(x=>x.id!==r.id)
+    if(r.key)list.unshift(r)
+    write('rooms',list)
+    return !blocked
+  }
+  function newKey(){
+    return Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('')
   }
   function snapshot(s,saved,ratings){
     const {week,predictor,preset,custom,weights,view,order,id}=s
@@ -2311,7 +2406,7 @@ const Sessions=(()=>{
     const sorted=entries.filter(r=>r[field]!==null).sort((a,b)=>b[field]-a[field]||a.id-b.id)
     return sorted.map((r,i)=>({...r,rank:sorted.findIndex(x=>x[field]===r[field])+1}))
   }
-  return {columns,fromCSV,status,restore,save,training,saveTraining,snapshot,validate,pack,unpack,draft,saveDraft,wasRevealed,ranked}
+  return {rooms,rememberRoom,newKey,canStore:()=>!blocked,columns,fromCSV,status,restore,save,training,saveTraining,snapshot,validate,pack,unpack,draft,saveDraft,wasRevealed,ranked}
 })()
 if(typeof module!=='undefined')module.exports=Sessions
 
@@ -2585,7 +2680,7 @@ const ShortlistView=(()=>{
   const flag=r=>tag(result(r),r.row.hit===null?'':r.row.hit?'good':'warn')
 
   function empty(){
-    return `<section class="panel short-empty"><div>
+    return Room.recent()+`<section class="panel short-empty"><div>
       <span class="eyebrow">Forecast room &nbsp; / &nbsp; A&amp;R</span>
       <h2>Your picks vs. the model</h2>
       <p>Star an artist in Scout to compare your listening priorities with the AI’s eight-week growth forecast. You can also start with ten fictional artists and change their scores.</p>
@@ -2705,9 +2800,11 @@ const ShortlistView=(()=>{
   function render({s,board,selected,run,sleeve,card}){
     const n=board.mine.length
     const count=board.all.filter(r=>r.valid).length
-    return `<div class="short-heading"><div><span class="eyebrow">Forecast room · Shortlist</span>
+    return Room.recent()+`<div class="short-heading"><div><span class="eyebrow">Forecast room · Shortlist</span>
       <strong>${board.all.length} saved · ${n} forecast${n===1?'':'s'}</strong></div>
-      <div class="short-actions"><button class="primary" data-action="invite">${icon('share')} Invite a scorer</button>
+      <div class="short-actions">
+        ${Room.available()?`<button class="primary" data-action="new-room">${icon('share')} Start a live room</button>`:''}
+        <button class="${Room.available()?'link':'primary'}" data-action="invite">${Room.available()?'Send a snapshot':'Invite a scorer'}</button>
         ${n?`<button class="link" data-control="outcomes" value="${s.outcomes?0:1}">${s.outcomes?'Hide results':'Reveal results'}</button>`:''}
       <button class="secondary" data-action="scout-csv" ${!count?'disabled':''}>${icon('download')} Export shortlist</button></div>
     </div>
@@ -3227,12 +3324,15 @@ const Scout = (() => {
       <p>Both lists rank only eligible, forecastable picks. Equal values share a rank, then artist IDs order ties. The difference counts places. Growth probabilities describe this simulation only.</p>
       <code>fieldwork/scout.py · web/music.js · web/shortlist.js</code>`
   }
+  function roomSeed(){
+    const {board,run}=shortlist()
+    return {week:s.week,method:s.predictor,...(run?{seed:run.seed,epochs:run.epochs}:Sessions.training()),
+      entries:board.all.map(r=>({id:r.id,host:r.priority}))}
+  }
   function invite(){
     if(!saved.size)return
-    const {board,run}=shortlist()
-    const session={week:s.week,method:s.predictor,...(run?{seed:run.seed,epochs:run.epochs}:Sessions.training()),
-      entries:board.all.map(r=>({id:r.id,host:r.priority}))}
-    const encoded=Sessions.pack(session)
+    const {board}=shortlist()
+    const encoded=Sessions.pack(roomSeed())
     share('scout/session/'+encoded,`Week ${s.week} · ${saved.size} artists · ${board.mine.length} forecasts. Anyone with this link can read this week’s scores and model settings. Your guest scores independently before the page shows your picks. Ask them to copy the results link back to you.`,'Invite a scorer')
   }
   function link(){
@@ -3241,7 +3341,7 @@ const Scout = (() => {
     if(s.tab==='Scout'&&s.query===person(s.id)?.id)return 'scout/'+s.query+'/'+s.week
     return 'scout'
   }
-  return {render,set,action,method,focus,stop,link,openList,shortlist,sleeve,invite,count:()=>saved.size,has:id=>saved.has(id),dossier:open=>{s.showDossier=open},
+  return {render,set,action,method,focus,stop,link,openList,shortlist,sleeve,invite,roomSeed,count:()=>saved.size,has:id=>saved.has(id),dossier:open=>{s.showDossier=open},
     reset:()=>{stop();s={...defaults(),...preferences(),week:saved.size?s.week:36}}}
 })()
 
@@ -4237,21 +4337,21 @@ const Review=(()=>{
   const snapshot=()=>({...session,entries:session.entries.map((r,i)=>({...r,guest:ratings[i]}))})
   const link=()=>session?'scout/session/'+(revealed?Sessions.pack(snapshot(),true):key):'scout/shortlist'
   const frame=()=>model.frames[model.weeks.indexOf(session.week)]
-  function progress(){
+  function progress(ratings,live){
     const count=ratings.filter(n=>n!==null).length
-    return `<div class="between"><b>${count} / ${ratings.length} scored</b><small>${Sessions.status()}</small></div>
+    return `<div class="between"><b>${count} / ${ratings.length} scored</b><small>${live||Sessions.status()}</small></div>
       <div class="review-meter"><i style="width:${100*count/ratings.length}%"></i></div>`
   }
-  function grade(){
-    const {id}=session.entries[cursor], a=model.artists[id],row=frame()[id]
+  function grade(session,ratings,cursor,live=''){
+    const {id}=session.entries[cursor], a=model.artists[id],row=model.frames[model.weeks.indexOf(session.week)][id]
     const series=a.weekly.slice(session.week-12,session.week)
     const details=[['Listeners',row.listeners?num(row.listeners):'—'],['Repeat fans',a.repeat+'%'],['Save rate',(a.saves/10).toFixed(1)+'%'],['Momentum',row.raw?row.raw[0]+'%':'—']]
     const list=session.entries.map((r,i)=>`<button data-control="slot" value="${i}" aria-pressed="${cursor===i}">
       <span>${name(r.id)}</span><b>${ratings[i]??'—'}</b></button>`).join('')
     return `<section id="round" class="round">
-      <div class="toolbar"><div><span class="eyebrow">Guest review / Week ${session.week}</span><h2>Who would you back?</h2></div>
+      ${live?'':`<div class="toolbar"><div><span class="eyebrow">Guest review / Week ${session.week}</span><h2>Who would you back?</h2></div>
         <a class="link" href="#scout/shortlist">My own shortlist ${icon('arrow',16)}</a></div>
-      <p class="round-intro">Score the same ${ratings.length} artist${ratings.length===1?'':'s'} from 0 to 100 for listening priority. The host’s scores and AI forecasts stay hidden until you finish.</p>
+      <p class="round-intro">Score the same ${ratings.length} artist${ratings.length===1?'':'s'} from 0 to 100 for listening priority. The host’s scores and AI forecasts stay hidden until you finish.</p>`}
       <div class="review-grid">
         <section class="panel blind-card">
           <div class="artist-line">${Scout.sleeve(id)}<div><small>${a.genre} · ${a.market} · ${row.status}</small><h2>${a.name}</h2></div></div>
@@ -4268,10 +4368,10 @@ const Review=(()=>{
           </div>
         </section>
         <aside class="panel guest-queue">
-          <div data-live="review-progress">${progress()}</div>
+          <div data-live="review-progress">${progress(ratings,live)}</div>
           <div class="review-roster scroll" data-live="review-queue">${list}</div>
-          <p class="hint">A dash means unscored. Save the starting score to give an artist 50. Your ratings stay on this browser until you choose to share a results link.</p>
-          <button class="link" data-action="wipe-review">Start review over</button>
+          ${live?`<p class="hint">Adjust a score or save 50 to share it automatically. The host sees each update. When you finish, everyone who has scored all artists can see the comparison.</p>`:`<p class="hint">A dash means unscored. Save the starting score to give an artist 50. Your ratings stay on this browser until you choose to share a results link.</p>
+          <button class="link" data-action="wipe-review">Start review over</button>`}
         </aside>
       </div></section>`
   }
@@ -4288,8 +4388,8 @@ const Review=(()=>{
     results={entries,ranks}
     return results
   }
-  function lanes(ranks){
-    const cols=['host','guest','ai'], n=ratings.length
+  function lanes(ranks,chosen=selected,n=ratings.length,middle='Guest'){
+    const cols=['host','guest','ai']
     const right=field=>new Map(ranks[field].map((r,i)=>[r.id,i]))
     const arcs=[]
     for(const [col,field] of cols.slice(1).entries()){
@@ -4298,38 +4398,39 @@ const Review=(()=>{
         if(!target.has(r.id))return
         const from=i*40+20,to=target.get(r.id)*40+20
         arcs.push({id:r.id,path:`<path data-artist-id="${r.id}" d="M${col*37+26} ${from} C${col*37+31.5} ${from} ${col*37+31.5} ${to} ${col*37+37} ${to}"
-          class="${selected===r.id?'focus-line':''}" vector-effect="non-scaling-stroke"/>`})
+          class="${chosen===r.id?'focus-line':''}" vector-effect="non-scaling-stroke"/>`})
       })
     }
-    const links=arcs.sort((a,b)=>Number(a.id===selected)-Number(b.id===selected)).map(a=>a.path).join('')
-    return `<div class="lanes-box"><div class="lane-head"><b>Host</b><b>Guest</b><b>AI lift</b></div>
+    const links=arcs.sort((a,b)=>Number(a.id===chosen)-Number(b.id===chosen)).map(a=>a.path).join('')
+    return `<div class="lanes-box"><div class="lane-head"><b>Host</b><b>${middle}</b><b>AI lift</b></div>
       <div class="scroll lane-scroll"><div class="lanes" style="--rows:${n}">
       <svg viewBox="0 0 100 ${40*n}" preserveAspectRatio="none" aria-hidden="true">${links}</svg>
-      ${cols.map(field=>`<div>${ranks[field].map(r=>`<button data-control="highlight" data-artist-id="${r.id}" value="${r.id}" aria-pressed="${selected===r.id}">
-        <small>#${r.rank}</small><span>${name(r.id)}</span><b>${field==='ai'?percent(r.ai):r[field]}</b></button>`).join('')}
+      ${cols.map(field=>`<div>${ranks[field].map(r=>`<button data-control="highlight" data-artist-id="${r.id}" value="${r.id}" aria-pressed="${chosen===r.id}">
+        <small>#${r.rank}</small><span>${name(r.id)}</span><b>${field==='ai'?percent(r.ai):Number(r[field].toFixed(1))}</b></button>`).join('')}
         ${!ranks[field].length?'<small>No scores available</small>':''}</div>`).join('')}
       </div></div><p>Select an artist to trace the rankings. Ties share a rank. Only available forecasts appear in the AI list.</p></div>`
   }
 
-  function later({entries,ranks}){
-    const available=new Set(entries.filter(r=>r.ai!==null&&r.host!==null).map(r=>r.id))
+  function later({entries,ranks},week=session.week,expanded=replay,middle='Guest'){
+    const observations=model.frames[model.weeks.indexOf(week)]
+    const available=new Set(entries.filter(r=>r.ai!==null&&r.host!==null&&r.guest!==null).map(r=>r.id))
     if(!available.size)return `<p class="panel">No shared forecast pool this week. Try the same artists at a later checkpoint for a three-way replay.</p>`
     const n=Math.min(3,available.size)
     const column=(field,title)=>{
       const picks=ranks[field].filter(r=>available.has(r.id)).slice(0,n)
-      const known=picks.filter(r=>frame()[r.id].hit!==null)
-      const hits=known.filter(r=>frame()[r.id].hit)
+      const known=picks.filter(r=>observations[r.id].hit!==null)
+      const hits=known.filter(r=>observations[r.id].hit)
       return `<div><div class="between"><b>${title}</b><small>${hits.length} / ${known.length} hits</small></div>
         ${picks.map(r=>{
-          const hit=frame()[r.id].hit
+          const hit=observations[r.id].hit
           return `<div class="between"><span>${name(r.id)}</span>${tag(hit===null?'Unknown':hit?'Lift':'Miss',hit===null?'':hit?'good':'warn')}</div>`
         }).join('')}</div>`
     }
     return `<section class="panel play-round"><div class="between"><h2>Whose picks grew?</h2>
-      <button class="secondary" data-control="replay">${replay?'Hide outcomes':'Reveal next 8 weeks'} ${icon(replay?'up':'next',16)}</button></div>
+      <button class="secondary" data-control="replay">${expanded?'Hide outcomes':'Reveal next 8 weeks'} ${icon(expanded?'up':'next',16)}</button></div>
       <p class="hint">Compare the top ${n} from each ranking across ${available.size} artists with all three scores. A hit beats the recent median by 20% and 1,000 listeners in at least five of eight weeks.</p>
-      ${replay?`<div class="hit-grid">${column('host','Host')}${column('guest','Guest')}${column('ai','AI')}</div>
-        <p class="hint">Week ${session.week+8} · Artist IDs settle ties at the cutoff. Missing outcomes are skipped. The replay uses fictional follow-up data.</p>`:''}
+      ${expanded?`<div class="hit-grid">${column('host','Host')}${column('guest',middle)}${column('ai','AI')}</div>
+        <p class="hint">Week ${week+8} · Artist IDs settle ties at the cutoff. Missing outcomes are skipped. The replay uses fictional follow-up data.</p>`:''}
       </section>`
   }
   function summary(){
@@ -4345,7 +4446,8 @@ const Review=(()=>{
       <div class="toolbar"><div><span class="eyebrow">Week ${session.week} · ${entries.length} artists · ${Shortlist.methods[session.method]}</span>
         <h2>Three sets of picks</h2></div>
         <div class="short-actions">${session.reply?'':'<button class="link" data-control="revise">Edit my scores</button>'}
-          <button class="primary" data-action="return-link">${icon('share')} Share results</button></div></div>
+          ${Room.available()?`<button class="primary" data-action="new-room">Start a live room ${icon('next')}</button>`:''}
+          <button class="secondary" data-action="return-link">${icon('share')} Share results</button></div></div>
       <p class="round-intro">${session.reply?'This snapshot includes the host and guest scores.':'Send the results link back to the host so they can see the comparison.'} Both people rated listening priority. AI estimates the chance of sustained eight-week growth.</p>
       <div class="panel metrics">
         ${metric('Host’s first pick',label(ranks.host),lead(ranks.host,'host'))}
@@ -4371,7 +4473,7 @@ const Review=(()=>{
   function render(){
     if(!session)return `<section class="panel"><h2>Incomplete review link</h2>
       <p>Open the full link from the host. Your own shortlist is unchanged.</p><a href="#scout/shortlist" class="link">My shortlist ${icon('next')}</a></section>`
-    return revealed?summary():grade()
+    return revealed?summary():grade(session,ratings,cursor)
   }
   function set(k,v){
     if(!session)return
@@ -4420,7 +4522,418 @@ const Review=(()=>{
     open(payload)
     return {entries:compare().entries,week:session.week,path:link()}
   }
-  return {open,render,set,action,method,link,completed}
+  return {open,render,set,action,method,link,completed,grade,lanes,later,roomSeed:()=>session}
+})()
+
+// The host is a separate baseline. Every guest has one current score per
+// artist. Missing cells are absent from both the average and the spread.
+const Panel=(()=>{
+  const roomId=id=>typeof id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id)
+  const integer=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max
+  const validScore=x=>integer(x,100)
+  function valid(r,id){
+    if(!r||r.id!==id||!roomId(id)||![12,20,28,36].includes(r.week)||
+      !Array.isArray(r.ids)||r.ids.length<1||r.ids.length>240||
+      !r.ids.every((v,i)=>integer(v,239)&&(!i||r.ids[i-1]<v))||
+      !Number.isSafeInteger(r.until)||!Number.isSafeInteger(r.rev)||r.rev<1||
+      !(r.role===null||integer(r.role,24)))return false
+    const vector=a=>Array.isArray(a)&&a.length===r.ids.length&&a.every(x=>x===null||validScore(x))
+    if(r.role?!vector(r.own):r.own!==null)return false
+    const visible=r.role===0||r.own?.every(validScore)
+    if(!visible)return !r.panel
+    const p=r.panel
+    return !!p&&vector(p.host)&&['blend','net','peers'].includes(p.method)&&
+      [5,20,60,160].includes(p.epochs)&&integer(p.seed,4294967295)&&Array.isArray(p.guests)&&
+      p.guests.length<=24&&p.guests.every(vector)&&(!r.role||r.own.every((x,i)=>x===p.guests[r.role-1]?.[i]))
+  }
+  function ballot(session){
+    const {week,epochs,seed,method}=session
+    const sorted=session.entries.slice().sort((a,b)=>a.id-b.id)
+    return {week,epochs,seed,method,ids:sorted.map(r=>r.id),host:sorted.map(r=>r.host)}
+  }
+  function scores({ids,panel},forecast,member=0){
+    return ids.map((id,i)=>{
+      const raw=panel.guests.map(a=>a[i])
+      const points=raw.filter(validScore)
+      const count=points.length
+      const average=count?points.reduce((a,b)=>a+b,0)/count:null
+      return {id,host:panel.host[i],guest:member?raw[member-1]:average,ai:forecast.get(id)??null,
+        average,count,raw,spread:count>1?Math.max(...points)-Math.min(...points):null}
+    })
+  }
+  // Compare on common support, even while a ballot is incomplete.
+  function overlap(ranks){
+    const available=new Set(ranks.guest.filter(r=>r.host!==null&&r.ai!==null).map(r=>r.id))
+    const k=Math.min(3,available.size)
+    const top=field=>ranks[field].filter(r=>available.has(r.id)).slice(0,k)
+    const first=top('guest')
+    const same=field=>first.filter(r=>top(field).some(x=>r.id===x.id)).map(r=>r.id)
+    return {k,size:available.size,host:same('host'),ai:same('ai')}
+  }
+  return {roomId,validScore,valid,ballot,scores,overlap}
+})()
+if(typeof module!=='undefined')module.exports=Panel
+
+// Live rooms are the only networked feature. A socket only says that the
+// revision changed. Every read and edit goes through the server's role check.
+const RoomSync=(()=>{
+  const endpoint='https://fieldwork-scout-rooms.pages.dev/v1'
+  const possible=()=>location.protocol==='https:'&&!!window.crypto?.getRandomValues
+  async function post(command){
+    const controller=new AbortController()
+    const timer=setTimeout(()=>controller.abort(),12000)
+    try{
+      const res=await fetch(endpoint,{method:'POST',credentials:'omit',redirect:'error',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify(command),signal:controller.signal})
+      if(!res.ok)throw Object.assign(new Error('Room service'),{status:res.status})
+      return await res.json()
+    }finally{clearTimeout(timer)}
+  }
+  async function create(ballot){
+    const key=Sessions.newKey()
+    const {id,until}=await post({op:'create',ballot,key})
+    if(!Panel.roomId(id)||!Number.isSafeInteger(until))throw Error('Invalid room')
+    Sessions.rememberRoom({id,key,until,role:0,week:ballot.week,size:ballot.ids.length})
+    return id
+  }
+
+  function connect(id,update){
+    const prior=Sessions.rooms().find(x=>x.id===id)
+    const key=prior?.key||Sessions.newKey()
+    const pending=new Map((Array.isArray(prior?.pending)?prior.pending:[]).filter(t=>
+      Array.isArray(t)&&Number.isInteger(t[0])&&t[0]>=0&&t[0]<prior.size&&Panel.validScore(t[1])))
+    let view,ws,timer,backoff=0,desired=0,running=false,stopped=false,connected=false
+    let state='Connecting',fatal=''
+    function remember(){
+      if(!view)return
+      Sessions.rememberRoom({id,key,week:view.week,size:view.ids.length,until:view.until,role:view.role,pending:[...pending]})
+    }
+    function publish(){
+      if(!stopped)update({view,pending:new Map(pending),state,fatal})
+    }
+    function schedule(delay){
+      clearTimeout(timer)
+      if(!stopped)timer=setTimeout(sync,delay)
+    }
+    function changed(){
+      if(stopped||document.hidden)return
+      if(!running)schedule(40)
+    }
+    function watch(){
+      if(ws||stopped||document.hidden||!window.WebSocket)return
+      try{
+        const socket=new WebSocket(endpoint.replace('https:','wss:'),['fieldwork-v1',id])
+        ws=socket
+        socket.onopen=()=>{
+          if(ws!==socket)return
+          connected=true
+          changed()
+        }
+        socket.onmessage=e=>{
+          if(ws!==socket||!/^\d+$/.test(e.data))return
+          desired=Number(e.data)
+          if(!desired||desired>view.rev)changed()
+        }
+        socket.onclose=()=>{
+          if(ws!==socket)return
+          ws=null;connected=false
+          if(!running)schedule(2500)
+        }
+      }catch{/* HTTPS polling remains available. */}
+    }
+    function end(message,forget){
+      fatal=message
+      if(forget)Sessions.rememberRoom({id})
+      publish()
+      close()
+    }
+    async function sync(){
+      if(stopped||running)return
+      running=true
+      const edit=pending.entries().next().value
+      const [slot,value]=edit||[]
+      let delay=5000
+      try{
+        const data=await post({id,key,op:edit?'rate':'read',slot,value})
+        if(stopped)return
+        if(!Panel.valid(data,id))throw Error('Incompatible room')
+        const repaint=!view||view.rev!==data.rev||!!edit
+        view=data
+        if(edit&&pending.get(slot)===value)pending.delete(slot)
+        if(repaint)remember()
+        backoff=0
+        watch()
+        const next=pending.size?'Saving':connected?'Live':'Auto-refresh'
+        if(repaint||next!==state){state=next;publish()}
+        delay=pending.size||desired>view.rev?50:connected?30000:5000
+      }catch(e){
+        if(stopped)return
+        if(e.status===410)return end('This room has expired or the host deleted it.',true)
+        if(e.status===409)return end('This room already has 24 scouts.',true)
+        if(e.status===400||e.status===403)return end('This room could not be opened. Check your link and use the public portfolio.',false)
+        state=pending.size?'Waiting to sync':'Reconnecting'
+        publish()
+        delay=Math.min(30000,1500*2**backoff++)
+      }finally{
+        running=false
+        if(!stopped&&(!document.hidden||pending.size))schedule(delay)
+      }
+    }
+    function visibility(){
+      if(document.hidden){
+        const prev=ws
+        ws=null;connected=false
+        prev?.close()
+        if(!pending.size)clearTimeout(timer)
+      }else changed()
+    }
+    function close(){
+      stopped=true
+      clearTimeout(timer)
+      ws?.close()
+      document.removeEventListener('visibilitychange',visibility)
+      window.removeEventListener('online',changed)
+    }
+    document.addEventListener('visibilitychange',visibility)
+    window.addEventListener('online',changed)
+    sync()
+    return {close,refresh:changed,
+      rate(slot,value){
+        if(!view||view.role===0||stopped)return
+        if((pending.get(slot)??view.own?.[slot])===value)return
+        pending.set(slot,value)
+        remember()
+        state='Saving'
+        publish()
+        if(!running)schedule(0)
+      },
+      async remove(){
+        if(view?.role!==0)return
+        await post({op:'delete',id,key})
+        end('You deleted this room. The invitation has stopped working.',true)
+      }
+    }
+  }
+  return {connect,create,possible}
+})()
+
+const Room=(()=>{
+  const model=data.scout
+  const alias=n=>'Scout '+String(n).padStart(2,'0')
+  const title=id=>id.slice(0,4).toUpperCase()
+  const when=ts=>new Date(ts).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})
+  const label=id=>model.artists[id].name
+  const display=n=>n===null?'—':Number(n.toFixed(1))
+  let id,connection,view,pending,state,fatal,editing,cursor,selected,replay,member,forecast,sharing
+  let previewing=false
+  const link=()=>fatal?'scout/shortlist':'scout/room/'+id
+  const available=()=>RoomSync.possible()
+  function invitation(){
+    share(link(),'Send this same link to everyone. Each browser gets a numbered scout seat. Scores update here automatically. Anyone with the link can join and see the full table after scoring. Keep this browser’s site data to retain your seat.','Invite your group')
+  }
+  function start(session){
+    if(!available()||!session?.entries.length)return
+    const ballot=Panel.ballot(session)
+    show('Start a live room?',`<p>Share one link for ${ballot.ids.length} artists at week ${ballot.week}. Your host scores and AI settings are fixed for this round. The room starts without guest scores.</p>
+      <p>Up to 24 guests can rate the artists. You’ll see each score as it arrives. Guests see each other’s ratings after finishing. Anyone with the link can join.</p>
+      <p class="hint">The room stores fictional artist IDs, ratings, forecast settings and random browser identifiers for seven days. Only this browser can delete the room early. Keep its site data to retain host access.</p>
+      <div class="short-actions room-choices"><button class="primary" data-create> Create room ${icon('next')}</button>
+      <button class="link" data-action="close">Cancel</button></div><p role="status"></p>`)
+    const button=$('[data-create]'),status=$('dialog [role=status]')
+    button.onclick=async()=>{
+      button.disabled=true
+      status.textContent='Creating room…'
+      try{
+        const room=await RoomSync.create(ballot)
+        if(!button.isConnected||!dialog.open)return
+        sharing=room
+        location.hash='scout/room/'+room
+      }catch(e){
+        button.disabled=false
+        status.textContent=e.status===429?'The room service is busy. Please try again later.':'Couldn’t reach the room service. Check your connection and retry.'
+      }
+    }
+  }
+  function recent(){
+    if(!available())return ''
+    const rooms=Sessions.rooms().filter(r=>r.role!==null)
+    if(!rooms.length)return ''
+    return `<details class="prior-rooms"><summary>My live rooms (${rooms.length})</summary>
+      <div>${rooms.map(r=>`<a href="#scout/room/${r.id}"><b>Room ${title(r.id)} · ${r.role===0?'Host':alias(Number(r.role))} ${icon('next',14)}</b>
+        <small>Week ${r.week} · ${r.size} artists · Until ${when(r.until)}</small></a>`).join('')}</div></details>`
+  }
+
+  function open(room){
+    id=room;view=null;pending=new Map();state='Connecting';fatal=''
+    editing=null;cursor=0;selected=null;replay=false;member=0;forecast=null;previewing=false
+    if(!Panel.roomId(id))fatal='Incomplete room link. Ask the host for the full invitation.'
+    else if(!available())fatal='Live rooms need the online portfolio. Open this invitation on the published site.'
+    else connection=RoomSync.connect(id,receive)
+    if(sharing&&sharing===id){sharing=null;invitation()}
+  }
+  function leave(){
+    connection?.close()
+    connection=null
+  }
+  function ratings(){
+    return view.ids.map((_,i)=>pending.get(i)??view.own?.[i]??null)
+  }
+  function receive(change){
+    const first=!view
+    const wasSaving=view&&!editing&&!view.panel
+    view=change.view
+    pending=change.pending
+    state=change.state
+    fatal=change.fatal
+    if(view&&first){
+      editing=!view.panel
+      cursor=Math.max(0,ratings().indexOf(null))
+      selected=view.ids[0]
+    }
+    if(!previewing||fatal)paint()
+    if((first&&view)||(wasSaving&&view?.panel))$('#lab').scrollIntoView({block:'start'})
+  }
+  function comparison(){
+    if(!forecast){
+      const {epochs,seed,method}=view.panel
+      forecast=new Map()
+      if(view.week>12)for(const r of Learning.fit(model,view.week,epochs,seed).rows)forecast.set(r.artist,r[method])
+    }
+    const entries=Panel.scores(view,forecast,member)
+    const ranks=Object.fromEntries(['host','guest','ai'].map(field=>[field,Sessions.ranked(entries,field)]))
+    return {entries,ranks}
+  }
+  function header(){
+    const host=view.role===0
+    const remote=state==='Live'||state==='Auto-refresh'
+    return `<div class="toolbar room-title">
+      <div><div class="eyebrow">Room ${title(id)} / Week ${view.week} / ${view.ids.length} artists</div>
+        <h2>${host?'The listening room':editing?'Who would you back?':'The group’s picks'}</h2></div>
+      <div class="short-actions">
+        <span class="live-state ${remote?'online':''}" role="status">${state}</span>
+        ${host?`<button class="primary" data-action="copy-room">${icon('share')} Invite group</button>`:
+          view.panel&&!editing?`<button class="secondary" data-control="revise">Edit my scores</button>`:''}
+      </div></div>
+      ${Sessions.canStore()?'':'<p class="room-notice">Storage is unavailable. This browser will lose your seat on refresh.</p>'}
+      ${state==='Waiting to sync'||state==='Reconnecting'?`<p class="room-notice">Connection interrupted. We’ll keep retrying. ${pending.size?'Your latest edits are waiting to be sent.':''}
+        <button class="link" data-action="retry-room">Retry now</button></p>`:''}`
+  }
+  function matrix(entries){
+    const guests=view.panel.guests
+    const cell=n=>n===null?'<td>—</td>':`<td><span style="background:hsl(${Math.round(14+n*1.4)} 65% ${Math.round(94-n*.22)}%)">${display(n)}</span></td>`
+    return `<section class="panel vote-sheet"><div class="between"><h2>Every scout’s scores</h2>
+      <button class="link" data-action="group-csv">${icon('download',16)} Export CSV</button></div>
+      <p class="hint">Each column is a browser. A dash means unscored. The group average includes every rating received for that artist, including zero. Host scores and AI forecasts stay separate.</p>
+      <div class="scroll"><table aria-label="Group ratings"><thead><tr>
+        <th scope="col">Artist</th><th scope="col">Host</th><th scope="col">Group</th><th scope="col">AI lift</th>
+        ${guests.map((a,i)=>`<th scope="col">${alias(i+1)}${view.role===i+1?' (you)':''}<small>${a.filter(Panel.validScore).length} / ${a.length}</small></th>`).join('')}
+        </tr></thead><tbody>${entries.slice().sort((a,b)=>(b.average??-1)-(a.average??-1)||a.id-b.id).map(r=>
+          `<tr ${selected===r.id?'class="chosen"':''}><th scope="row"><button data-control="highlight" value="${r.id}">${label(r.id)}</button></th>
+            ${cell(r.host)}${cell(r.average)}<td>${percent(r.ai)}</td>${r.raw.map(cell).join('')}</tr>`).join('')}</tbody></table></div></section>`
+  }
+  function agreement(ranks,middle){
+    const match=Panel.overlap(ranks)
+    if(match.size<2)return ''
+    const option=(field,title)=>`<div><span>${middle} + ${title}</span>
+      <strong>${match[field].length} / ${match.k} in common</strong>
+      <small>${match[field].map(label).join(' · ')||'No shared picks yet'}</small></div>`
+    return `<section class="panel same-picks"><div><h2>Shared favorites</h2>
+      <small>Top ${match.k} among ${match.size} artists with all three scores.</small></div>
+      ${option('host','Host')}${option('ai','AI')}</section>`
+  }
+  function board(){
+    const {entries,ranks}=comparison(),guests=view.panel.guests
+    const total=guests.length
+    const count=entries.reduce((n,r)=>n+r.count,0)
+    const done=guests.filter(a=>a.every(Panel.validScore)).length
+    const first=entries.slice().sort((a,b)=>(b.average??-1)-(a.average??-1)||a.id-b.id)[0]
+    const spread=entries.filter(r=>r.spread!==null).sort((a,b)=>b.spread-a.spread)[0]
+    const row=entries.find(r=>r.id===selected)
+    const middle=member?alias(member):'Group'
+    const lead=arr=>arr.length?label(arr[0].id):'Unavailable'
+    const pick=arr=>arr.length?arr[0].host+' / 100':'No host rating'
+    const ai=ranks.ai[0]
+    return `<section class="round live-board">
+      <div class="room-band">
+        <div><span class="eyebrow">${view.role===0?'Your host view':alias(view.role)+' · Your seat'}</span>
+          <strong>${total} scout${total===1?'':'s'} · ${count} rating${count===1?'':'s'}</strong>
+          <span>${total?done+' finished · '+(total-done)+' in progress':'Share the invitation to get the first ratings.'}</span></div>
+        <div class="seat-wave" aria-label="Completion by scout">${Array.from({length:24},(_,i)=>{
+          const votes=guests[i]?.filter(Panel.validScore).length||0
+          return `<i title="${alias(i+1)} · ${votes} of ${entries.length}"><b style="height:${votes?Math.max(6,100*votes/entries.length):0}%"></b></i>`
+        }).join('')}</div>
+        <div><span class="eyebrow">Biggest split</span>
+          ${spread?`<button class="link" data-control="highlight" value="${spread.id}">${label(spread.id)} ${icon('next',16)}</button>
+            <span>${spread.spread} points from low to high</span>`:'<span>Waiting for two ratings on one artist.</span>'}</div>
+      </div>
+      <div class="metrics">
+        ${metric('Host’s first pick',lead(ranks.host),pick(ranks.host))}
+        ${metric('Group’s first pick',total?label(first.id):'Waiting',total?display(first.average)+' / 100 · '+first.count+' rated':'Guests only')}
+        ${metric('AI’s first pick',lead(ranks.ai),ai?percent(ai.ai)+' chance of lift':'No eligible forecast')}</div>
+      <div class="between compare-title"><div><h2>Compare the picks</h2><small>${Shortlist.methods[view.panel.method]} · AI predicts sustained eight-week growth.</small></div>
+        ${select('member','Middle ranking',[[0,'Group average'],...guests.map((_,i)=>[i+1,alias(i+1)+(view.role===i+1?' (you)':'')])],member)}</div>
+      ${Review.lanes(ranks,selected,entries.length,middle)}
+      <div class="panel selected-review"><div class="artist-line">${Scout.sleeve(row.id)}
+        <div><small>${row.count} of ${total} guests scored</small><h2>${label(row.id)}</h2></div></div>
+        <div class="stat-strip"><span><small>Host</small><b>${display(row.host)}</b></span>
+        <span><small>${middle}</small><b>${display(row.guest)}</b></span><span><small>AI lift</small><b>${percent(row.ai)}</b></span></div></div>
+      ${agreement(ranks,middle)}
+      ${total?matrix(entries):''}
+      ${ranks.guest.length?Review.later({entries,ranks},view.week,replay,middle):''}
+      </section>`
+  }
+  function render(){
+    if(fatal)return `<section class="panel"><h2>Room unavailable</h2><p>${fatal}</p>
+      <a class="link" href="#scout/shortlist">My shortlist ${icon('next')}</a></section>`
+    if(!view)return `<section class="panel"><h2>Joining the listening room</h2><p role="status">${state}…</p>
+        <button class="link" data-action="retry-room">Retry now</button></section>`
+    const guest=`<p class="round-intro">${view.role?alias(view.role)+' · ':''}Scores are shared automatically with the host. Finish your list to see everyone’s picks. Keep using this browser to edit your scores.</p>`
+    const session={entries:view.ids.map(id=>({id})),week:view.week}
+    return `<section class="live-room">${header()}
+      ${editing?guest+Review.grade(session,ratings(),cursor,state):view.panel?board():'<div class="panel" role="status">Saving your last scores…</div>'}
+      <div class="room-bottom"><small>Expires ${when(view.until)} · 24 guest seats · Only the host can delete this room.</small>
+        <div class="short-actions"><a class="link" href="#scout/shortlist">My shortlist ${icon('next',16)}</a>
+          ${view.role===0?'<button class="link" data-action="end-room">Delete room</button>':''}</div></div></section>`
+  }
+  function set(k,v){
+    previewing=false
+    if(k==='highlight')selected=Number(v)
+    if(k==='member'){member=Number(v);replay=false}
+    if(k==='replay')replay=!replay
+    if(k==='revise'){editing=true;replay=false}
+    if(k==='slot')cursor=Number(v)
+    if(k==='guest')connection.rate(cursor,+v)
+    if(k==='advance'){
+      const marks=ratings()
+      if(marks[cursor]===null){marks[cursor]=50;connection.rate(cursor,50)}
+      const next=marks.findIndex((x,i)=>i>cursor&&x===null)
+      cursor=next<0?marks.indexOf(null):next
+      if(cursor<0){cursor=0;editing=false}
+    }
+  }
+  function action(k){
+    if(k==='retry-room')connection?.refresh()
+    if(k==='copy-room')invitation()
+    if(k==='group-csv'){
+      const {entries}=comparison()
+      const rows=entries.map(r=>[view.week,model.artists[r.id].id,label(r.id),r.host,r.average,r.count,r.ai,...r.raw].join(','))
+      download('group-W'+view.week+'.csv',['week,id,artist,host,group_mean,ratings,ai_probability,'+view.panel.guests.map((_,i)=>alias(i+1)).join(','),...rows].join('\n')+'\n','text/csv')
+    }
+    if(k==='end-room'&&view?.role===0){
+      show('Delete this room?',`<p>Everyone loses access and all room scores are deleted. Your private shortlist stays saved.</p>
+        <div class="short-actions room-choices"><button class="secondary" data-action="close">Cancel</button>
+        <button class="primary" data-remove>Delete for everyone</button></div><p role="status"></p>`)
+      const remove=$('[data-remove]'),status=$('dialog [role=status]')
+      remove.onclick=async()=>{
+        remove.disabled=true
+        try{await connection.remove();if(remove.isConnected)dialog.close()}
+        catch{status.textContent='Couldn’t confirm deletion. Please try again.';remove.disabled=false}
+      }
+    }
+  }
+  const method=()=>`<h3>One invitation, many independent ratings</h3><p>The host’s week, scoring snapshot and model settings stay fixed. The group ranks artists by the unrounded average of guest ratings received so far. A guest revising a score replaces that one cell. Missing values don’t count. Equal scores share a rank, then artist IDs settle ties for the replay.</p>
+    <p>Each browser has a separate edit key. Another browser looks like a new scout. The host sees scores as they arrive. Guests see the group once they finish scoring. Anyone with the link can join. A room expires seven days after creation.</p>`
+  return {open,leave,render,set,action,method,link,start,recent,available,invitation,preview:()=>{previewing=true}}
 })()
 
 const modules = { scout:Scout, fans:Fans, tour:Tour, deal:Deal, identity:Identity, sync:Sync,
@@ -4525,7 +5038,7 @@ function card(p, i) {
   return `<div class="crumb"><a href="#work">${icon('back')} All work</a>
     <div><button class="plain" data-action="share" value="${p.id}">${icon('share')} Share</button>
     <button class="plain" data-action="method">${icon('notes')} Method</button>
-    ${active===Review?'':`<button class="plain" data-action="reset">${icon('reset')} Reset</button>`}</div></div>
+    ${active===Review||active===Room?'':`<button class="plain" data-action="reset">${icon('reset')} Reset</button>`}</div></div>
     <div class="project-head"><div><div class="eyebrow">${String(i+1).padStart(2,"0")} &nbsp; / &nbsp; ${p.field}</div>
       <h1>${p.name}</h1><p>${p.question}</p></div>
       <div class="stamp">${Art.print(i)}</div>
@@ -4572,12 +5085,14 @@ function paint() {
   const group = k && [...document.querySelectorAll(`[data-control="${k}"]`)]
   const index = group ? group.indexOf(focus) : -1
   const top=$('.rank-frame,.review-table,.lane-scroll,.review-roster')?.scrollTop||0
+  const gridTop=$('.vote-sheet .scroll')?.scrollTop||0
   const pos = [...document.querySelectorAll('#lab .scroll')].map(x => x.scrollLeft)
   const move=captureMotion()
   $('#lab').innerHTML = active.render()
   move()
   const frame=$('.rank-frame,.review-table,.lane-scroll,.review-roster')
   if(frame)frame.scrollTop=top
+  if(gridTop&&$('.vote-sheet .scroll'))$('.vote-sheet .scroll').scrollTop=gridTop
   const shareButton=$('.crumb [data-action=share]')
   if(shareButton)shareButton.value=active.link?.()||route
   document.querySelectorAll('#lab .scroll').forEach((x,i) => x.scrollLeft = pos[i] || 0)
@@ -4591,6 +5106,7 @@ function paint() {
 
 function navigate() {
   if (dialog.open) dialog.close()
+  if(active===Room)Room.leave()
   active?.stop?.()
   const parts=location.hash.slice(1).split('/')
   const [id,code,week]=parts
@@ -4601,6 +5117,11 @@ function navigate() {
   if(id==='scout'&&code==='shortlist'){
     Scout.openList(week==='sample')
     if(week==='sample')history.replaceState(null,'','#scout/shortlist')
+    jumpTo='lab'
+  }
+  if(id==='scout'&&code==='room'){
+    active=Room
+    Room.open(parts.length===3?week:null)
     jumpTo='lab'
   }
   if(id==='scout'&&code==='session'){
@@ -4632,7 +5153,7 @@ function navigate() {
   motion()
   main.innerHTML = active ? card(projects[i],i) : route === 'methods' ? methods() : home()
   $('footer').innerHTML = `<span>Fieldwork &nbsp; / &nbsp; Engineering portfolio</span>
-    <span>100% synthetic data</span><button class="plain" data-action="top">Back to top ${icon('up',16)}</button>`
+    <span>${active===Room?'Fictional artists · Participant ratings':'100% synthetic data'}</span><button class="plain" data-action="top">Back to top ${icon('up',16)}</button>`
   paint()
   const section = jumpTo && document.getElementById(jumpTo)
   jumpTo = null
@@ -4652,8 +5173,8 @@ function handleControl(el) {
     history.replaceState(null,'','#'+Scout.link())
   }
   paint()
-  if(active===Review&&el.dataset.control==='highlight'&&!el.closest('.lanes'))$('.lanes-box')?.scrollIntoView({block:'center'})
-  if(active===Review&&['advance','revise','slot'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
+  if((active===Review||active===Room)&&el.dataset.control==='highlight'&&!el.closest('.lanes'))$('.lanes-box')?.scrollIntoView({block:'center'})
+  if((active===Review||active===Room)&&['advance','revise','slot'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
   if(['versus','case','inspect-profile','peek','cell'].includes(el.dataset.control))$('#lab').scrollIntoView({block:'start'})
   if(el.dataset.control==='to-list'||el.dataset.control==='example')$('#lab').scrollIntoView({block:'start'})
   const anchor = {review:'score-detail',pick:'dossier',dot:'dossier',row:'recording',inspect:'permission'}[el.dataset.control]
@@ -4706,8 +5227,13 @@ document.addEventListener('click', e => {
   switch (el.dataset.action) {
     case 'close': dialog.close(); break
     case 'motion': paused=!paused;motion();if(route==='scout')paint();break
+    case 'new-room': Room.start(active.roomSeed()); break
     case 'share':
-      if(active===Scout&&el.value==='scout/shortlist'&&Scout.count())Scout.invite()
+      if(active===Room&&el.value.startsWith('scout/room/'))Room.invitation()
+      else if(active===Scout&&el.value==='scout/shortlist'&&Scout.count()){
+        if(Room.available())Room.start(Scout.roomSeed())
+        else Scout.invite()
+      }
       else share(el.value)
       break
     case 'copy': {
@@ -4725,7 +5251,7 @@ document.addEventListener('click', e => {
       for(const a of dialog.querySelectorAll('.directory a'))a.hidden=!collections[+el.value][1].includes(a.hash.slice(1))
       break
     case 'run':
-      show('Run locally', `<p>Everything runs in your browser. Save the HTML file for offline use. Only the optional reading links need a connection.</p>
+      show('Run locally', `<p>Everything runs in your browser. Save the HTML file for offline use. Live rooms and optional reading links need a connection.</p>
         <h3>From the repository root</h3><p>Use Python 3.10+ for the models and Node.js 18+ for the JavaScript checks.</p>
         <pre>python3 -m fieldwork scout --limit 10
 python3 -m fieldwork report
@@ -4766,6 +5292,13 @@ document.addEventListener('input', e => {
   }
   if (!e.target.matches('input[type="range"]')) return
   const el = e.target
+  if(active===Room&&el.dataset.control==='guest'){
+    Room.preview()
+    const priority=el.value+' / 100'
+    el.setAttribute('aria-valuetext',priority)
+    el.closest('label').querySelector('output').value=priority
+    return
+  }
   active.set(el.dataset.control, el.value)
   const tmp = document.createElement('div')
   tmp.innerHTML = active.render()
