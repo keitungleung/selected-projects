@@ -82,10 +82,10 @@ python3 -m fieldwork study
 
 ## Optional browser verification
 
-The only optional test dependency is `playwright-core`. Use an installed Chrome browser. The preview generator also uses FFmpeg to turn three states each of the A&R radar and the ledger into two nine-second GIFs.
+Use Node 24 and an installed Chrome browser. The lockfile includes Playwright Core and the optional [Rooms test tools](../rooms/README.md). The preview generator also uses FFmpeg to turn three states each of the A&R radar and the ledger into two nine-second GIFs.
 
 ```sh
-npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.66.1
+npm ci --ignore-scripts
 make browser
 node tools/previews.cjs
 ```

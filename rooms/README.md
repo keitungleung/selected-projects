@@ -22,9 +22,11 @@ The GitHub workflow publishes only the verified HTML. The two service modules ar
 
 ## Verification
 
-Run `make check` for the ordinary offline regression and aggregation tests. The additional checks use Node 24, `ws` 8, `miniflare` 5.20261217.0 and `playwright-core` with Chrome. Install those optional test dependencies locally. The API check creates and deletes a temporary synthetic room, using the simulator unless `ROOM_API` is set to the gateway origin.
+Run `make check` for the ordinary offline regression and aggregation tests. Use Node 24 and run the following commands from the repository root. The browser checks require Chrome. The npm override keeps Miniflare on the same patched WebSocket library as the test client. The API check creates and deletes a temporary synthetic room, using the simulator unless `ROOM_API` is set to the gateway origin.
 
 ```sh
+npm ci --ignore-scripts
+npm audit
 node tests/rooms-api.mjs
 # With FIELDWORK_URL set to the published site, including the trailing slash
 node tests/rooms-browser.cjs --preview
