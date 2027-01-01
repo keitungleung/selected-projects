@@ -1,0 +1,14 @@
+{
+  "name": "fieldwork-test-tools",
+  "private": true,
+  "devDependencies": {
+    "miniflare": "5.20261217.0",
+    "playwright-core": "1.66.1",
+    "ws": "8.23.4"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "$ws"
+    }
+  }
+}
